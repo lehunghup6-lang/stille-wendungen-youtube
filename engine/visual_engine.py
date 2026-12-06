@@ -395,7 +395,7 @@ def build_particle_overlay_loop(particle_type: str, out_mp4: Path, duration_sec:
     Screen-blended over video scenes by FFmpeg (`-stream_loop -1`) -> living cinema atmosphere at 0 overhead!
     """
     n_frames = int(round(duration_sec * VIDEO_FPS))
-    rng = np.random.default_rng(101 + hash(particle_type) % 1000)
+    rng = np.random.default_rng(101 + sum(ord(c) for c in particle_type))
 
     # Render at half-res (640x360) for lightning speed (~1.5s) then smoothly upscale in FFmpeg
     pw, ph = VIDEO_WIDTH // 2, VIDEO_HEIGHT // 2
@@ -412,7 +412,7 @@ def build_particle_overlay_loop(particle_type: str, out_mp4: Path, duration_sec:
         rads = rng.uniform(1.4, 3.0, n_p)
     elif particle_type == "bokeh":
         vx = rng.uniform(-0.45, 0.45, n_p)
-        vy = rng.uniform(-0.35, -0.85, n_p)
+        vy = rng.uniform(-0.85, -0.35, n_p)
         rads = rng.uniform(5.0, 14.0, n_p)
     else:  # dust
         vx = rng.uniform(-0.35, 0.55, n_p)

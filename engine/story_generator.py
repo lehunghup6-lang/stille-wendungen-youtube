@@ -186,6 +186,8 @@ def _write_chapter_segments(
             "Baue am Ende dieses Kapitels eine natürliche Spannungspause (Mini-Cliffhanger) für den Kapitelwechsel ein."
         )
 
+    min_segs = 12 if target_words >= 250 else 5
+    max_segs = 17 if target_words >= 250 else 9
     prompt = f"""
 Schreibe jetzt KAPITEL {chapter_idx + 1} von {total_chapters} der deutschen Hörgeschichte "{bp['title_de']}".
 
@@ -195,18 +197,18 @@ RAHMEN:
 - Gegenspieler: {bp.get('antagonist_name')}
 - Kapitel-Titel: {chapter.get('title_de')}
 - Handlung dieses Kapitels: {chapter.get('beat_summary_de')}
-- Zielumfang dieses Kapitels: ca. {target_words} Wörter (aufgeteilt in 8 bis 14 natürliche Sprech-Abschnitte).
+- PFLICHTUMFANG dieses Kapitels: MINDESTENS {target_words} bis {int(target_words * 1.22)} Wörter (aufgeteilt in {min_segs} bis {max_segs} ausführliche Sprech-Abschnitte — NICHT zu kurz fassen!).
 - Verfügbare Szenen-IDs für dieses Kapitel (gleichmäßig verwenden): {scene_indices}
 
 {special_rule}
 
 STILREGELN:
-- Schreibe wie ein lebendiges deutsches Hörspiel/Hörbuch: klare, flüssige Sätze, echte Emotionen, konkrete kleine Alltagsdetails (Kaffeetasse, Regengeräusch, Stempel, Ausdruck, Blickkontakt).
-- Baue echte wörtliche Rede ein und markiere sie mit `speaker`:
+- Schreibe wie ein lebendiges, atmosphärisches deutsches Hörspiel/Hörbuch: ausführliche Szenenbilder, innere Gedanken, echte Spannung, konkrete Alltagsdetails (Kaffeetasse, Regengeräusch, Aktenstempel, Blickkontakt, Stille im Raum).
+- Baue echte, mehrzeilige wörtliche Rede ein und markiere sie mit `speaker`:
   - `"narrator"` für Erzähltext
   - `"male"` für wörtliche Rede einer männlichen Figur (ohne Anführungszeichen vorlesen lassen, Text einfach natürlich sprechen)
   - `"female"` für wörtliche Rede einer weiblichen Figur
-- Jeder Abschnitt (`text`) hat 15 bis 55 Wörter (perfekt für flüssiges Sprach-Timing & Untertitel).
+- Jeder Abschnitt (`text`) hat 26 bis 55 Wörter (2 bis 3 flüssige Sätze pro Abschnitt — perfekt für ruhiges Hörbuch-Timing!).
 - `emotion`: `"calm"`, `"tense"`, `"reveal"` oder `"warm"`.
 - VERBOTEN: {', '.join(GERMAN_AI_CLICHES[:6])}.
 
@@ -222,34 +224,72 @@ Gib EXAKT dieses JSON-Objekt zurück:
   ]
 }}
 """
-    out = call_gemini_json(prompt, system_instruction=SYSTEM_GERMAN_AUTHOR, temperature=0.76, max_output_tokens=4096)
+    out = call_gemini_json(prompt, system_instruction=SYSTEM_GERMAN_AUTHOR, temperature=0.76, max_output_tokens=6144)
     segs = out.get("segments") if isinstance(out, dict) else out
     if not isinstance(segs, list) or not segs:
         raise RuntimeError(f"Empty segments for chapter {chapter_idx + 1}")
 
-    cleaned: list[dict[str, Any]] = []
-    for i, seg in enumerate(segs):
-        txt = _sanitize_for_safety(_clean_text(str(seg.get("text", ""))))
-        if len(txt) < 8:
-            continue
-        spk = str(seg.get("speaker", "narrator")).lower().strip()
-        if spk not in ("narrator", "male", "female"):
-            spk = "narrator"
-        emo = str(seg.get("emotion", "calm")).lower().strip()
-        if emo not in ("calm", "tense", "reveal", "warm"):
-            emo = "calm"
-        # Enforce balanced visual scene pacing across each chapter so no single scene lingers too long
-        s_idx = scene_indices[min((i * len(scene_indices)) // max(1, len(segs)), len(scene_indices) - 1)]
-        cleaned.append(
-            {
-                "chapter_idx": chapter_idx,
-                "chapter_title": str(chapter.get("title_de", f"Kapitel {chapter_idx + 1}")),
-                "speaker": spk,
-                "emotion": emo,
-                "scene_idx": s_idx,
-                "text": txt,
-            }
+    def _clean_batch(raw_list: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        res_list: list[dict[str, Any]] = []
+        for seg in raw_list:
+            txt = _sanitize_for_safety(_clean_text(str(seg.get("text", ""))))
+            if len(txt) < 8:
+                continue
+            spk = str(seg.get("speaker", "narrator")).lower().strip()
+            if spk not in ("narrator", "male", "female"):
+                spk = "narrator"
+            emo = str(seg.get("emotion", "calm")).lower().strip()
+            if emo not in ("calm", "tense", "reveal", "warm"):
+                emo = "calm"
+            res_list.append(
+                {
+                    "chapter_idx": chapter_idx,
+                    "chapter_title": str(chapter.get("title_de", f"Kapitel {chapter_idx + 1}")),
+                    "speaker": spk,
+                    "emotion": emo,
+                    "scene_idx": scene_indices[0],
+                    "text": txt,
+                }
+            )
+        return res_list
+
+    cleaned = _clean_batch(segs)
+    ch_words = sum(len(s["text"].split()) for s in cleaned)
+
+    # Deterministic mid-roll duration safeguard: expand briefly if LLM under-shot long-form chapter length
+    if target_words >= 240 and ch_words < int(target_words * 0.78):
+        deficit = max(140, target_words - ch_words + 60)
+        tail_ctx = " ".join(s["text"] for s in cleaned[-3:])[-360:]
+        extra_rule = (
+            "Schließe danach mit einem 120–150 Wörter langen persönlichen Schlussgedanken des Erzählers und einer Frage an die Zuschauer ab."
+            if is_last
+            else "Baue am Ende eine leise, packende Spannungspause vor dem nächsten Kapitel auf."
         )
+        cont_prompt = f"""
+Setze KAPITEL {chapter_idx + 1} ("{chapter.get('title_de')}") der Geschichte "{bp['title_de']}" nahtlos fort.
+Bisheriger letzter Absatz dieses Kapitels: "{tail_ctx}"
+
+Schreibe jetzt noch 6 bis 9 ausführliche Sprech-Abschnitte (insgesamt MINDESTENS {deficit} Wörter) mit tieferem Dialog, konkreten Beobachtungen und emotionaler Spannung, die direkt an diesen Moment anschließen.
+{extra_rule}
+Verwende speaker ("narrator", "male", "female") und emotion ("calm", "tense", "reveal", "warm").
+Gib EXAKT dieses JSON-Objekt zurück: {{"segments": [{{"speaker": "narrator", "emotion": "tense", "text": "..."}}]}}
+"""
+        try:
+            extra_out = call_gemini_json(
+                cont_prompt,
+                system_instruction=SYSTEM_GERMAN_AUTHOR,
+                temperature=0.76,
+                max_output_tokens=4096,
+            )
+            extra_segs = extra_out.get("segments") if isinstance(extra_out, dict) else extra_out
+            if isinstance(extra_segs, list) and extra_segs:
+                cleaned.extend(_clean_batch(extra_segs))
+        except Exception as exc:
+            print(f"  [Story] Non-fatal chapter {chapter_idx + 1} expansion skip: {exc}", flush=True)
+
+    # Enforce balanced visual scene pacing across each chapter so no single scene lingers too long
+    for i, item in enumerate(cleaned):
+        item["scene_idx"] = scene_indices[min((i * len(scene_indices)) // max(1, len(cleaned)), len(scene_indices) - 1)]
     return cleaned
 
 
@@ -269,8 +309,8 @@ def generate_german_story(
         recent_titles=recent_titles or [],
     )
     chapters = bp["chapters"]
-    # German narration at -3% rate speaks ~148-155 words/minute + chapter pauses
-    total_target_words = max(210, int(round(target_minutes * 150)))
+    # German narration at -3% rate speaks ~138-148 words/minute; target 160 wpm request so real audio hits 11-14 min reliably
+    total_target_words = max(210, int(round(target_minutes * 160)))
     words_per_ch = max(95, total_target_words // max(1, len(chapters)))
 
     all_segments: list[dict[str, Any]] = []
