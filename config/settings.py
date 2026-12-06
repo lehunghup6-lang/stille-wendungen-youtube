@@ -262,14 +262,38 @@ DAILY_SLOTS_4 = [
     },
 ]
 
-# Safe Warm-up Ramp (controlled via GitHub Repo Variable STORY_WARMUP_STAGE)
+# Fast 6-Day Auto-Warmup Ramp for Aged Verified Channel (controlled via STORY_WARMUP_STAGE)
+# Set STORY_WARMUP_STAGE=auto to ramp automatically from STORY_START_DATE_UTC without manual edits!
 WARMUP_ACTIVE_SLOTS = {
-    "paused": [],             # Cooldown / pre-OAuth hold -> skips gracefully (0 quota)
-    "warmup1": [3],           # Days 1-5:   1 Long/day (Prime Evening) -> 2,150 units/day
-    "warmup2": [2, 3],        # Days 6-12:  2 Long/day -> 4,300 units/day
-    "warmup3": [1, 3, 4],     # Days 13-20: 3 Long/day -> 6,450 units/day
-    "full": [1, 2, 3, 4],     # Day 21+:    4 Long/day -> 8,600 / 10,000 units/day!
+    "paused": [],             # Manual hold -> skips gracefully (0 quota)
+    "warmup1": [3],           # Days 1-2: 1 Long/day (Prime Evening 23:00 VN) -> 2,150 units/day
+    "warmup2": [2, 3],        # Days 3-4: 2 Long/day (18:00, 23:00 VN)        -> 4,300 units/day
+    "warmup3": [1, 3, 4],     # Days 5-6: 3 Long/day (13:30, 23:00, 02:30 VN) -> 6,450 units/day
+    "full": [1, 2, 3, 4],     # Day 7+:   4 Long/day (Full DACH Prime-Time)   -> 8,600 / 10,000 units/day!
 }
+
+
+def resolve_effective_warmup_stage(stage_env: str, start_date_utc: str, today_utc: str) -> tuple[str, list[int]]:
+    """Resolve effective stage & active slots. Supports 'auto' fast 6-day ramp from STORY_START_DATE_UTC."""
+    st = (stage_env or "auto").strip().lower()
+    if st != "auto":
+        return st, list(WARMUP_ACTIVE_SLOTS.get(st, WARMUP_ACTIVE_SLOTS["full"]))
+    if not start_date_utc:
+        return "full", list(WARMUP_ACTIVE_SLOTS["full"])
+    from datetime import date
+
+    d_start = date.fromisoformat(start_date_utc)
+    d_today = date.fromisoformat(today_utc)
+    delta = (d_today - d_start).days
+    if delta < 0:
+        return "pre_launch", []
+    if delta < 2:
+        return "auto->warmup1 (Day 1-2: 1/day)", list(WARMUP_ACTIVE_SLOTS["warmup1"])
+    if delta < 4:
+        return "auto->warmup2 (Day 3-4: 2/day)", list(WARMUP_ACTIVE_SLOTS["warmup2"])
+    if delta < 6:
+        return "auto->warmup3 (Day 5-6: 3/day)", list(WARMUP_ACTIVE_SLOTS["warmup3"])
+    return "auto->full (Day 7+: 4/day)", list(WARMUP_ACTIVE_SLOTS["full"])
 
 # Gemini Free Tier Verified Models (fastest reliable JSON models first; slow/hanging models last)
 GEMINI_MODELS = [

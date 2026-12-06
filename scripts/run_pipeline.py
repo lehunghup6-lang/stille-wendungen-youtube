@@ -28,7 +28,7 @@ from config.settings import (
     DAILY_SLOTS_4,
     JOBS_DIR,
     TARGET_MINUTES_DEFAULT,
-    WARMUP_ACTIVE_SLOTS,
+    resolve_effective_warmup_stage,
 )
 from bots.quality_critic_bot import (
     audit_and_heal_script,
@@ -58,8 +58,7 @@ def main() -> None:
     ap.add_argument("--ignore-warmup", action="store_true", help="Bypass STORY_WARMUP_STAGE slot guard")
     args = ap.parse_args()
 
-    warmup_stage = os.environ.get("STORY_WARMUP_STAGE", "warmup1").strip().lower()
-    active_slots = WARMUP_ACTIVE_SLOTS.get(warmup_stage, WARMUP_ACTIVE_SLOTS["full"])
+    warmup_stage = os.environ.get("STORY_WARMUP_STAGE", "auto").strip().lower()
     start_date_utc = os.environ.get("STORY_START_DATE_UTC", "").strip()
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
@@ -71,13 +70,15 @@ def main() -> None:
         )
         return
 
+    effective_stage, active_slots = resolve_effective_warmup_stage(warmup_stage, start_date_utc, today_utc)
     if not args.ignore_warmup and args.slot not in active_slots:
         print(
-            f"[Warmup Guard] Stage='{warmup_stage}' active slots={active_slots}. "
-            f"Skipping Slot {args.slot} gracefully (0 quota used).",
+            f"[Warmup Guard] Stage='{effective_stage}' (env='{warmup_stage}', launch='{start_date_utc}') "
+            f"active slots={active_slots}. Skipping Slot {args.slot} gracefully (0 quota used).",
             flush=True,
         )
         return
+    print(f"  [Warmup] Effective stage: {effective_stage} | Active slots today: {active_slots}", flush=True)
 
     slot_cfg = next(s for s in DAILY_SLOTS_4 if s["slot"] == args.slot)
     pillar = slot_cfg["pillar"]
