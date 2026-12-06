@@ -16,24 +16,28 @@ Engineering architecture built specifically for GitHub Actions `ubuntu-latest` (
 from __future__ import annotations
 
 import json
+import os
 import subprocess
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
 from config.settings import FONTS_DIR, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH
 
+_LOG_LOCK = threading.Lock()
+
 
 def _run_ffmpeg(cmd: list[str], log_path: Path) -> None:
-    with open(log_path, "ab") as lf:
-        lf.write(("\n>>> " + " ".join(cmd) + "\n").encode("utf-8", errors="ignore"))
-        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=lf)
+    res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    with _LOG_LOCK:
+        with open(log_path, "ab") as lf:
+            lf.write(("\n>>> " + " ".join(cmd) + "\n").encode("utf-8", errors="ignore"))
+            if res.stderr:
+                lf.write(res.stderr)
     if res.returncode != 0:
-        tail = ""
-        try:
-            tail = log_path.read_text(encoding="utf-8", errors="ignore")[-1200:]
-        except Exception:
-            pass
+        tail = (res.stderr or b"").decode("utf-8", errors="ignore")[-1200:]
         raise RuntimeError(f"FFmpeg failed (code {res.returncode}). Log tail:\n{tail}")
 
 
@@ -79,7 +83,7 @@ def _render_scene_clip(
         "-i", str(img_path),
         "-vf", vf,
         "-t", f"{dur_sec:.3f}",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "19", "-threads", "1",
         "-pix_fmt", "yuv420p", "-an",
         str(out_mp4),
     ]
@@ -98,7 +102,7 @@ def _render_chapter_card_clip(card_png: Path, dur_sec: float, out_mp4: Path, log
         "-loop", "1", "-framerate", str(VIDEO_FPS), "-i", str(card_png),
         "-t", f"{dur_sec:.3f}",
         "-vf", vf,
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "19", "-threads", "1",
         "-pix_fmt", "yuv420p", "-an",
         str(out_mp4),
     ]
@@ -154,24 +158,35 @@ def render_story_video_16x9(
     if ordered_pieces and abs(sum_dur - total_dur) > 0.05:
         ordered_pieces[-1]["dur"] = max(1.0, ordered_pieces[-1]["dur"] + (total_dur - sum_dur))
 
-    print(f"  [Render] Rendering {len(ordered_pieces)} 24fps cinema clips ({total_dur / 60:.2f} min total)...", flush=True)
-    concat_lines: list[str] = []
+    max_workers = max(1, min(4, os.cpu_count() or 2))
+    print(f"  [Render] Rendering {len(ordered_pieces)} 24fps cinema clips in parallel ({max_workers} workers, {total_dur / 60:.2f} min total)...", flush=True)
+    clip_tasks: list[tuple[int, dict[str, Any], int, Path]] = []
     scene_motion_counter = 0
     for idx, piece in enumerate(ordered_pieces):
         clip_p = clips_dir / f"part_{idx:03d}.mp4"
+        m_idx = scene_motion_counter
+        if piece["kind"] != "card":
+            scene_motion_counter += 1
+        clip_tasks.append((idx, piece, m_idx, clip_p))
+
+    def _build_one(task: tuple[int, dict[str, Any], int, Path]) -> Path:
+        _idx, piece, m_idx, clip_p = task
         if piece["kind"] == "card":
             cidx = int(piece["chapter_idx"])
             card_img = Path(chapter_cards.get(str(cidx)) or chapter_cards.get(cidx) or "")
             if card_img.exists():
-                _render_chapter_card_clip(card_img, float(piece["dur"]), clip_p, log_path)
-            else:
-                first_img = Path(next(iter(scene_files.values()))["path"])
-                _render_scene_clip(first_img, float(piece["dur"]), scene_motion_counter, clip_p, log_path)
-        else:
-            s_idx = int(piece["scene_idx"])
-            sc_meta = scene_files.get(str(s_idx)) or scene_files.get(s_idx) or next(iter(scene_files.values()))
-            _render_scene_clip(Path(sc_meta["path"]), float(piece["dur"]), scene_motion_counter, clip_p, log_path)
-            scene_motion_counter += 1
+                return _render_chapter_card_clip(card_img, float(piece["dur"]), clip_p, log_path)
+            first_img = Path(next(iter(scene_files.values()))["path"])
+            return _render_scene_clip(first_img, float(piece["dur"]), m_idx, clip_p, log_path)
+        s_idx = int(piece["scene_idx"])
+        sc_meta = scene_files.get(str(s_idx)) or scene_files.get(s_idx) or next(iter(scene_files.values()))
+        return _render_scene_clip(Path(sc_meta["path"]), float(piece["dur"]), m_idx, clip_p, log_path)
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        rendered_paths = list(pool.map(_build_one, clip_tasks))
+
+    concat_lines: list[str] = []
+    for clip_p in rendered_paths:
         safe_clip = str(clip_p.resolve()).replace("\\", "/").replace("'", "'\\''")
         concat_lines.append(f"file '{safe_clip}'")
 

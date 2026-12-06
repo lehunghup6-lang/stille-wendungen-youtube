@@ -20,6 +20,7 @@ import requests
 from config.settings import GEMINI_MODELS, LOCAL_GEMINI_KEY_IDS, STATE_DIR
 
 _KEY_CURSOR = 0
+_SKIPPED_MODELS: set[str] = set()
 
 
 def load_gemini_keys() -> list[str]:
@@ -99,7 +100,7 @@ def call_gemini_json(
     system_instruction: str = "",
     temperature: float = 0.72,
     max_output_tokens: int = 8192,
-    timeout: int = 90,
+    timeout: int = 45,
 ) -> Any:
     """Call Gemini REST API expecting valid JSON, rotating cleanly across models & keys."""
     global _KEY_CURSOR
@@ -110,9 +111,12 @@ def call_gemini_json(
         )
 
     last_err: Exception | None = None
-    for model in GEMINI_MODELS:
-        for attempt in range(min(len(keys), 4)):
-            key = keys[(_KEY_CURSOR + attempt) % len(keys)]
+    active_models = [m for m in GEMINI_MODELS if m not in _SKIPPED_MODELS] or list(GEMINI_MODELS)
+    for model in active_models:
+        consecutive_timeouts = 0
+        for attempt in range(min(len(keys), 3)):
+            key_idx = (_KEY_CURSOR + attempt) % len(keys)
+            key = keys[key_idx]
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
             payload: dict[str, Any] = {
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -136,7 +140,7 @@ def call_gemini_json(
                     timeout=timeout,
                 )
                 if resp.status_code == 200:
-                    _KEY_CURSOR = (_KEY_CURSOR + attempt + 1) % len(keys)
+                    _KEY_CURSOR = (key_idx + 1) % len(keys)
                     body = resp.json()
                     cand = (body.get("candidates") or [{}])[0]
                     parts = (cand.get("content") or {}).get("parts") or []
@@ -147,14 +151,26 @@ def call_gemini_json(
 
                 if resp.status_code in (429, 503, 500):
                     last_err = RuntimeError(f"HTTP {resp.status_code} ({model}): {resp.text[:220]}")
-                    time.sleep(1.5 + attempt * 0.8)
+                    print(f"  [Gemini] {model} key#{key_idx} HTTP {resp.status_code}, rotating...", flush=True)
+                    time.sleep(1.2 + attempt * 0.6)
                     continue
                 if resp.status_code == 404:
                     last_err = RuntimeError(f"Model unavailable {model}: HTTP 404")
+                    _SKIPPED_MODELS.add(model)
                     break
                 last_err = RuntimeError(f"HTTP {resp.status_code} ({model}): {resp.text[:220]}")
+                print(f"  [Gemini] {model} key#{key_idx} HTTP {resp.status_code}, rotating...", flush=True)
+            except requests.exceptions.Timeout as exc:
+                last_err = exc
+                consecutive_timeouts += 1
+                print(f"  [Gemini] {model} key#{key_idx} timeout ({timeout}s), rotating...", flush=True)
+                if consecutive_timeouts >= 2:
+                    _SKIPPED_MODELS.add(model)
+                    print(f"  [Gemini] Circuit-breaker: skipping slow model '{model}' for rest of run.", flush=True)
+                    break
             except Exception as exc:
                 last_err = exc
-                time.sleep(1.0)
+                print(f"  [Gemini] {model} key#{key_idx} err ({type(exc).__name__}), rotating...", flush=True)
+                time.sleep(0.8)
 
     raise RuntimeError(f"All Gemini keys/models failed. Last error: {last_err}")

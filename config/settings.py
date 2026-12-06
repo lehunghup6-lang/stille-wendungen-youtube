@@ -234,12 +234,12 @@ WARMUP_ACTIVE_SLOTS = {
     "full": [1, 2, 3, 4],     # Day 21+:    4 Long/day -> 8,600 / 10,000 units/day!
 }
 
-# Gemini Free Tier Verified Models (from global gemini-api-keys skill)
+# Gemini Free Tier Verified Models (fastest reliable JSON models first; slow/hanging models last)
 GEMINI_MODELS = [
-    "gemini-3.5-flash",
-    "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
     "gemini-3-flash-preview",
+    "gemini-3.5-flash",
 ]
 LOCAL_GEMINI_KEY_IDS = ["key_10", "key_11", "key_13", "key_09", "key_02"]
 
