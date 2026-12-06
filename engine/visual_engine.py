@@ -47,6 +47,8 @@ BAD_IMAGE_TOKENS = (
     "nazi", "swastika", "hitler", "corpse", "blood", "weapon", "nsfw", "nude",
     "cartoon", "meme", "screenshot", "qr_code", "barcode", "newspaper_scan",
     "ipod", "iphone", "brand", "flatlay", "packaging", "magazine", "advert",
+    "sepia", "historic", "archive", "vintage", "monochrome", "black_and_white",
+    "postcard", "engraving", "lithograph", "189", "190", "191", "192", "193", "194",
 )
 
 PILLAR_REAL_PHOTO_QUERIES: dict[str, list[str]] = {
@@ -148,7 +150,10 @@ def _is_aesthetic_photo(im: Image.Image, url: str) -> bool:
     if mean_l < 0.11 or mean_l > 0.88 or std_l < 0.075:
         return False
     sat = (arr.max(axis=2) - arr.min(axis=2)).mean()
-    if float(sat) < 0.05:
+    # Reject monochrome & old sepia archive scans (sepia has low R-G/G-B color spread vs blue channel)
+    rg_diff = np.abs(arr[:, :, 0] - arr[:, :, 1]).mean()
+    gb_diff = np.abs(arr[:, :, 1] - arr[:, :, 2]).mean()
+    if float(sat) < 0.085 or (float(rg_diff) < 0.03 and float(gb_diff) < 0.06):
         return False
     return True
 
@@ -193,6 +198,9 @@ def generate_cloudflare_flux(prompt: str, out_jpg: Path, *, steps: int = 4, time
         im = Image.open(io.BytesIO(img_bytes)).convert("RGB")
         if min(im.width, im.height) < 512:
             return False
+        # Trim 4% outer margin so illustration/comic styles NEVER leave white paper borders on edges
+        mx, my = max(8, int(im.width * 0.04)), max(8, int(im.height * 0.04))
+        im = im.crop((mx, my, im.width - mx, im.height - my))
         im = _fit_16x9_cinematic(im)
         out_jpg.parent.mkdir(parents=True, exist_ok=True)
         im.save(str(out_jpg), "JPEG", quality=92, optimize=True)
@@ -532,13 +540,14 @@ def prepare_all_visuals(script: dict[str, Any], timeline: dict[str, Any], job_di
 
         scene_files[s_idx] = {"scene_idx": s_idx, "path": str(out_jpg), "source": source}
 
-    # Build raw 16:9 Thumbnail Hero Image (1 Flux image -> total 6 Flux images/video!)
+    # Build raw 16:9 Thumbnail Hero Image (1 Flux image, strictly single-subject right-third composition!)
     thumb_raw = vis_dir / "thumbnail_raw.jpg"
     thumb_prompt = (
         f"{script.get('thumbnail_prompt_en', scenes[0].get('prompt_en', ''))}, "
-        f"{char_bible}, dramatic European thriller cinema key art, high-contrast warm and cool rim lighting, "
-        "expressive face positioned cleanly on the right half of a wide 16:9 frame, moody dark atmospheric space on the left half, "
-        "ultra sharp editorial photography, strictly zero text, no words, no letters, no watermark"
+        "single dramatic close-up portrait of one protagonist positioned strictly on the right third of a wide 16:9 frame, "
+        "dark moody out-of-focus atmospheric background filling the entire left half, "
+        "full-bleed edge-to-edge European prestige cinema photography, high-contrast warm and cool rim lighting, "
+        "strictly NO split screen, NO second face, NO white border, NO frame, NO comic panel, strictly zero text, no letters, no watermark"
     )
     thumb_src = "cloudflare_flux"
     if not generate_cloudflare_flux(thumb_prompt, thumb_raw, steps=4):

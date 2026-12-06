@@ -208,11 +208,27 @@ def build_editorial_thumbnail_16x9(
     eyebrow = str(pcfg["eyebrow_de"])
 
     raw = Image.open(raw_bg_path).convert("RGB")
+    # Trim 3% outer margin to eliminate any accidental bright edge/frame artifacts
+    mx, my = max(6, int(raw.width * 0.03)), max(6, int(raw.height * 0.03))
+    if raw.width > 400 and raw.height > 240:
+        raw = raw.crop((mx, my, raw.width - mx, raw.height - my))
+
+    # Smart Left-vs-Right Subject Saliency Check: if main face/subject landed on Left,
+    # horizontally mirror the zero-text background so subject sits cleanly on Right behind 0 text!
+    probe = np.asarray(raw.resize((160, 90)), dtype=np.float32) / 255.0
+    lum = 0.299 * probe[:, :, 0] + 0.587 * probe[:, :, 1] + 0.114 * probe[:, :, 2]
+    grad = np.abs(np.diff(lum, axis=1, prepend=lum[:, :1])) + np.abs(np.diff(lum, axis=0, prepend=lum[:1, :]))
+    saliency = lum * 0.45 + grad * 2.2
+    left_energy = float(saliency[12:78, 12:68].mean())
+    right_energy = float(saliency[12:78, 92:148].mean())
+    if left_energy > right_energy * 1.06:
+        raw = ImageOps.mirror(raw)
+
     # Editorial pop so eyes, lighting & expression grab attention even at 120px mobile preview!
     raw = ImageEnhance.Contrast(raw).enhance(1.12)
     raw = ImageEnhance.Color(raw).enhance(1.10)
     raw = ImageEnhance.Sharpness(raw).enhance(1.14)
-    bg = ImageOps.fit(raw, (W, H), method=Image.Resampling.LANCZOS, centering=(0.42, 0.38))
+    bg = ImageOps.fit(raw, (W, H), method=Image.Resampling.LANCZOS, centering=(0.46, 0.38))
 
     # Silky exponential left-side scrim (power 1.48 tinted cleanly — preserves right half 100% crisp!)
     xx = np.linspace(0.0, 1.0, W, dtype=np.float32)[None, :]
