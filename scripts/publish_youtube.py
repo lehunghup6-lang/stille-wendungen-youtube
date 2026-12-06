@@ -87,7 +87,7 @@ def run_oauth_login() -> None:
 def load_registry() -> dict[str, Any]:
     if REGISTRY_VIDEOS_JSON.exists():
         try:
-            return json.loads(REGISTRY_VIDEOS_JSON.read_text(encoding="utf-8"))
+            return json.loads(REGISTRY_VIDEOS_JSON.read_text(encoding="utf-8-sig"))
         except Exception:
             pass
     return {"episode_counter": 0, "videos": []}
@@ -104,7 +104,7 @@ def _ensure_playlist(yt, pillar: str) -> str | None:
     cache: dict[str, str] = {}
     if PLAYLIST_CACHE_JSON.exists():
         try:
-            cache = json.loads(PLAYLIST_CACHE_JSON.read_text(encoding="utf-8"))
+            cache = json.loads(PLAYLIST_CACHE_JSON.read_text(encoding="utf-8-sig"))
         except Exception:
             cache = {}
     if title in cache:

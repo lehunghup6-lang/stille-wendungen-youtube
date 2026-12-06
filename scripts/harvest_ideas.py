@@ -80,7 +80,7 @@ DEFAULT_VN_WATCHLIST: dict[str, Any] = {
 def load_story_bank() -> list[dict[str, Any]]:
     if STORY_BANK_JSON.exists():
         try:
-            data = json.loads(STORY_BANK_JSON.read_text(encoding="utf-8"))
+            data = json.loads(STORY_BANK_JSON.read_text(encoding="utf-8-sig"))
             if isinstance(data, list) and data:
                 return data
         except Exception:
@@ -170,7 +170,7 @@ def harvest_and_refill(min_per_pillar: int = 5) -> int:
     """Harvest fresh VN/Reddit conflict motifs + auto-refill low pillars via Gemini (3-Layer Dedup)."""
     if not VN_WATCHLIST_JSON.exists():
         VN_WATCHLIST_JSON.write_text(json.dumps(DEFAULT_VN_WATCHLIST, ensure_ascii=False, indent=2), encoding="utf-8")
-    watchlist = json.loads(VN_WATCHLIST_JSON.read_text(encoding="utf-8"))
+    watchlist = json.loads(VN_WATCHLIST_JSON.read_text(encoding="utf-8-sig"))
     bank = load_story_bank()
     known = _all_known_texts(bank)
 
