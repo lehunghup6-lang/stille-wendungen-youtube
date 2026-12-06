@@ -190,5 +190,115 @@
     "conflict_motif": "Ein Autohändler versucht, einer älteren Witwe einen versteckten Unfallwagen zum Neupreis anzudrehen – er bemerkt zu spät, dass ihr stiller Begleiter ein vereidigter Kfz-Gutachter ist.",
     "status": "new",
     "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "scout_1796537687_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Nornwerk",
+    "source_video_id": "J64Id1htQT0",
+    "source_views": 345056,
+    "outlier_ratio": 21.94,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Eine alte, im Grundbuchamt München II hinterlegte Dienstbarkeit aus dem Jahr 1954 macht den angeblichen Millionenverkauf der Geschwister sofort ungültig.",
+    "plot_beats_5act": [
+      "Akt 1: Die Testamentseröffnung im Notariat am Promenadeplatz in München, bei der die Geschwister die fleißige Protagonistin offen verspotten.",
+      "Akt 2: Die arroganten Brüder feiern bereits den Verkauf des gesamten Grundbesitzes an einen großen Projektentwickler.",
+      "Akt 3: Die Protagonistin sucht im Stadtarchiv und Grundbuchamt nach den historischen Akten des Anwesens.",
+      "Akt 4: Beim finalen Notartermin legt sie das juristisch wasserdichte Dokument vor, das den Notar zum Stoppen des gesamten Verkaufsprozesses zwingt.",
+      "Akt 5: Die Geschwister stehen vor einem riesigen Schadensersatzanspruch des Investors, während die Protagonistin ihr rechtmäßiges Erbe absichert."
+    ],
+    "conflict_motif": "Beim Notartermin in München lachen drei Geschwister über ein vermeintlich wertloses Konvolut aus alten Bauplänen, während die jüngste Schwester längst das im Grundbuch verankerte Vorverkaufsrecht besitzt.",
+    "status": "new",
+    "added_at": "2026-12-06T06:14:47.641081+00:00"
+  },
+  {
+    "id": "scout_1796537687_1",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Secret Life Stories",
+    "source_video_id": "mvThceIOKFY",
+    "source_views": 17076,
+    "outlier_ratio": 11.38,
+    "viral_score": 90,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Das digitale, manipulationssichere Änderungsprotokoll im SAP-System des Unternehmens weist sekundengenau nach, wer die Freigabe des fehlerhaften Bauteils erteilt hat.",
+    "plot_beats_5act": [
+      "Akt 1: Öffentliche Rüge vor der gesamten Belegschaft in der Firmenzentrale in Stuttgart-Vaihingen.",
+      "Akt 2: Der Abteilungsleiter versucht, den Ingenieur mit einer schnellen Abmahnung zum freiwilligen Austritt zu drängen.",
+      "Akt 3: Der Ingenieur sichert heimlich die IT-Protokolle und das originale Freigabedokument über den externen Datenschutzbeauftragten.",
+      "Akt 4: In der Krisensitzung mit dem Vorstand präsentiert er die exakten Zeitstempel und entlarvt den wahren Schuldigen.",
+      "Akt 5: Der Chef wird fristlos entlassen, und der Ingenieur erhält die Leitung der Entwicklungsabteilung übertragen."
+    ],
+    "conflict_motif": "In einer Stuttgarter Automobil-Zulieferfirma schiebt der Hauptabteilungsleiter die Schuld für einen schweren Millionenverlust auf den treuesten Ingenieur – bis dieser das originale Revisionsprotokoll vorlegt.",
+    "status": "new",
+    "added_at": "2026-12-06T06:14:47.641081+00:00"
+  },
+  {
+    "id": "scout_1796537687_2",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Die Rache im Verborgenen",
+    "source_video_id": "RL2HvGm7Xmg",
+    "source_views": 32731,
+    "outlier_ratio": 7.5,
+    "viral_score": 94,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Die vermeintlich zahlungsunfähige Tochter legt den notariell beglaubigten Mehrheitsanteil vor, den sie Monate zuvor legal vom Hauptgläubiger erworben hat.",
+    "plot_beats_5act": [
+      "Akt 1: Das herablassende Abendessen in Hamburg-Blankenese, bei dem der Vater öffentlich verkündet, die Tochter enterbt zu haben.",
+      "Akt 2: Die arrogant lächelnden Verwandten stoßen auf den angeblichen Reichtum des Bruders an.",
+      "Akt 3: Die Tochter bleibt vollkommen ruhig und holt die versiegelten Dokumente aus ihrer Aktentasche.",
+      "Akt 4: Sie legt den Schuldtitel und die Abtretungsurkunde vor, womit sie rechtlich die Haupteigentümerin der Holding geworden ist.",
+      "Akt 5: Die Verwandten begreifen das Ausmaß, während die Tochter das Unternehmen fortan eigenständig nach ihren Werten führt."
+    ],
+    "conflict_motif": "Beim traditionellen Familientreffen in einer Hamburger Villa verkündet der Senior stolz den Verkauf des gesamten Firmenimperiums an einen Investor – und dass die jahrelang treusorgende Tochter leer ausgeht.",
+    "status": "new",
+    "added_at": "2026-12-06T06:14:47.641081+00:00"
+  },
+  {
+    "id": "scout_1796537687_3",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Dưới Mái Làng Quê",
+    "source_video_id": "SVr4XlhLF2Q",
+    "source_views": 32157,
+    "outlier_ratio": 15.25,
+    "viral_score": 88,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Ein legal erlangter Handelsregisterauszug und die Bilanz des Steuerberaters beweisen die verheimlichte Gewinnverlagerung auf ein Nebenkonto.",
+    "plot_beats_5act": [
+      "Akt 1: Der scheinbar aussichtslose Gerichtstermin am Amtsgericht Köln, bei dem der Mann seine Frau finanziell ruinieren will.",
+      "Akt 2: Der Ehemann gibt sich arrogant und prahlt vor den Augen des Richters mit seiner angeblichen Zahlungsunfähigkeit.",
+      "Akt 3: Die Frau reicht über ihren Anwalt die vollständigen Unterlagen des zertifizierten Steuerberaters ein.",
+      "Akt 4: Der Richter prüft die lückenlosen Belege über verschleierte Firmentransaktionen der letzten drei Jahre.",
+      "Akt 5: Das Gericht korrigiert den Unterhalt drastisch nach oben, während der Ex-Mann die Gerichtskosten allein tragen muss."
+    ],
+    "conflict_motif": "Kurz vor der offiziellen Scheidung in Köln triumphiert der untreue Ehemann vor dem Anwalt und behauptet, seine Frau habe keinen Anspruch auf das gemeinsame Vermögen – bis sie das versteckte Firmenkonto offenlegt.",
+    "status": "new",
+    "added_at": "2026-12-06T06:14:47.641081+00:00"
+  },
+  {
+    "id": "scout_1796537687_4",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Cold Karma",
+    "source_video_id": "2TGQN5eG5yQ",
+    "source_views": 21607,
+    "outlier_ratio": 10.58,
+    "viral_score": 91,
+    "hook_archetype": "countdown_to_notary",
+    "twist_mechanism": "Der Grundbuchauszug zeigt, dass die Immobilie längst im Rahmen einer geordneten Schenkung auf die vermeintlich arme Niece überschrieben wurde.",
+    "plot_beats_5act": [
+      "Akt 1: Ein gemütliches Wiener Kaffeehaus, in dem der Schwager seine Pläne zur schnellen Luxussanierung des Zinshauses ausbreitet.",
+      "Akt 2: Er macht sich über die anwesende Niece lustig, die als einfache Bibliothekarin arbeitet.",
+      "Akt 3: Die Niece lässt sich den Notarvertrag des vermeintlichen Verkaufs reichen und prüft die Klauseln.",
+      "Akt 4: Am nächsten Tag erscheint sie zusammen mit dem zuständigen Grundbuchsbeamten direkt im Notariat.",
+      "Akt 5: Der Schwager muss blamabel einsehen, dass sein Maklervertrag rechtlich null und nichtig ist."
+    ],
+    "conflict_motif": "In Wien prahlt der Schwager beim Sonntagskaffee großspurig damit, das historische Zinshaus der Familie günstig zu verscherbeln – ohne zu wissen, dass die vermeintliche Mieterin im Dachgeschoss die eingetragene Eigentümerin ist.",
+    "status": "new",
+    "added_at": "2026-12-06T06:14:47.641081+00:00"
   }
 ]

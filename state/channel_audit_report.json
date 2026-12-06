@@ -1,0 +1,24 @@
+{
+  "audited_at_utc": "2026-12-06T06:14:48.415385+00:00",
+  "channel_health_score": 100,
+  "total_published_videos": 0,
+  "recent_window": 0,
+  "avg_recent_qc_score": 100.0,
+  "watchlist_active_channels": 37,
+  "story_bank_unused_total": 29,
+  "story_bank_unused_by_pillar": {
+    "arbeitsplatz": 7,
+    "familie_erbe": 9,
+    "ehe_verrat": 7,
+    "nachbarschaft_alltag": 6
+  },
+  "diversity_check": {
+    "pillars": {},
+    "art_styles": {},
+    "thumbnail_styles": {},
+    "voice_casts": {},
+    "back_to_back_template_repeats": 0
+  },
+  "top_analytics_pillar": {},
+  "flags": []
+}

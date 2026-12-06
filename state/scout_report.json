@@ -1,0 +1,62 @@
+{
+  "run_at_utc": "2026-12-06T06:14:47.703162+00:00",
+  "watchlist_channels": 37,
+  "new_channels_promoted": [
+    "ARD Marktcheck",
+    "Im Namen der Gerechtigkeit",
+    "hessenschau",
+    "Erfolgsfuchs"
+  ],
+  "unique_outliers_found": 109,
+  "captions_mined": 0,
+  "new_blueprints_added": 5,
+  "total_bank_size": 29,
+  "unused_by_pillar": {
+    "arbeitsplatz": 7,
+    "familie_erbe": 9,
+    "ehe_verrat": 7,
+    "nachbarschaft_alltag": 6
+  },
+  "top_added_samples": [
+    {
+      "id": "scout_1796537687_0",
+      "pillar": "familie_erbe",
+      "viral_score": 92,
+      "source_channel": "Nornwerk",
+      "source_views": 345056,
+      "conflict_motif": "Beim Notartermin in München lachen drei Geschwister über ein vermeintlich wertloses Konvolut aus alten Bauplänen, während die jüngste Schwester längst das im Grundbuch verankerte Vorverkaufsrecht besitzt."
+    },
+    {
+      "id": "scout_1796537687_1",
+      "pillar": "arbeitsplatz",
+      "viral_score": 90,
+      "source_channel": "Secret Life Stories",
+      "source_views": 17076,
+      "conflict_motif": "In einer Stuttgarter Automobil-Zulieferfirma schiebt der Hauptabteilungsleiter die Schuld für einen schweren Millionenverlust auf den treuesten Ingenieur – bis dieser das originale Revisionsprotokoll vorlegt."
+    },
+    {
+      "id": "scout_1796537687_2",
+      "pillar": "familie_erbe",
+      "viral_score": 94,
+      "source_channel": "Die Rache im Verborgenen",
+      "source_views": 32731,
+      "conflict_motif": "Beim traditionellen Familientreffen in einer Hamburger Villa verkündet der Senior stolz den Verkauf des gesamten Firmenimperiums an einen Investor – und dass die jahrelang treusorgende Tochter leer ausgeht."
+    },
+    {
+      "id": "scout_1796537687_3",
+      "pillar": "ehe_verrat",
+      "viral_score": 88,
+      "source_channel": "Dưới Mái Làng Quê",
+      "source_views": 32157,
+      "conflict_motif": "Kurz vor der offiziellen Scheidung in Köln triumphiert der untreue Ehemann vor dem Anwalt und behauptet, seine Frau habe keinen Anspruch auf das gemeinsame Vermögen – bis sie das versteckte Firmenkonto offenlegt."
+    },
+    {
+      "id": "scout_1796537687_4",
+      "pillar": "familie_erbe",
+      "viral_score": 91,
+      "source_channel": "Cold Karma",
+      "source_views": 21607,
+      "conflict_motif": "In Wien prahlt der Schwager beim Sonntagskaffee großspurig damit, das historische Zinshaus der Familie günstig zu verscherbeln – ohne zu wissen, dass die vermeintliche Mieterin im Dachgeschoss die eingetragene Eigentümerin ist."
+    }
+  ]
+}
