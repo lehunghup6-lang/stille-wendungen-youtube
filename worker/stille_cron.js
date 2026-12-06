@@ -22,9 +22,11 @@ const PRODUCTION_SLOTS_UTC = {
 const RADAR_ANALYTICS_UTC = "05:00";
 
 function utcSlotKey(ms) {
-  const d = new Date(ms);
+  // Round to nearest 30 minutes so ±15m edge jitter across hour boundaries (e.g. 10:59:59) never misses a slot
+  const rounded = Math.round(ms / (30 * 60 * 1000)) * (30 * 60 * 1000);
+  const d = new Date(rounded);
   const hh = String(d.getUTCHours()).padStart(2, "0");
-  const mm = d.getUTCMinutes() < 15 ? "00" : d.getUTCMinutes() < 45 ? "30" : "00";
+  const mm = String(d.getUTCMinutes()).padStart(2, "0");
   return `${hh}:${mm}`;
 }
 
@@ -50,7 +52,33 @@ async function dispatchWorkflow(env, workflowFile, inputs = null) {
 }
 
 export default {
-  async fetch(_request, env) {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.method === "POST" && url.pathname === "/test-trigger") {
+      const auth = (request.headers.get("Authorization") || "").trim();
+      if (!env.GH_TOKEN || auth !== `Bearer ${env.GH_TOKEN}`) {
+        return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), {
+          status: 401,
+          headers: { "content-type": "application/json; charset=utf-8" },
+        });
+      }
+      const body = await request.json().catch(() => ({}));
+      const wf = body.workflow || "weekly_radar_and_analytics.yml";
+      const allowed = new Set(["daily_story_production.yml", "weekly_radar_and_analytics.yml"]);
+      if (!allowed.has(wf)) {
+        return new Response(JSON.stringify({ ok: false, error: "invalid workflow" }), {
+          status: 400,
+          headers: { "content-type": "application/json; charset=utf-8" },
+        });
+      }
+      const inputs = body.inputs || null;
+      const code = await dispatchWorkflow(env, wf, inputs);
+      return new Response(
+        JSON.stringify({ ok: true, dispatched: wf, inputs, github_http_status: code, at_utc: new Date().toISOString() }, null, 2),
+        { headers: { "content-type": "application/json; charset=utf-8" } }
+      );
+    }
+
     return new Response(
       JSON.stringify(
         {
@@ -58,6 +86,7 @@ export default {
           status: "active",
           repo: REPO,
           now_utc: new Date().toISOString(),
+          next_rounded_slot_utc: utcSlotKey(Date.now()),
           production_slots_utc: PRODUCTION_SLOTS_UTC,
           radar_analytics_utc: RADAR_ANALYTICS_UTC,
           has_token: Boolean(env.GH_TOKEN),

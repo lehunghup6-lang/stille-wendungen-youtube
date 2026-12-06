@@ -36,7 +36,12 @@ on:
         default: "12"
         type: string
       ignore_warmup:
-        description: "Bypass STORY_WARMUP_STAGE slot guard"
+        description: "Bypass STORY_WARMUP_STAGE and STORY_START_DATE_UTC guards"
+        required: false
+        default: false
+        type: boolean
+      test_short:
+        description: "Fast ~1.2 min 2-chapter smoke test mode"
         required: false
         default: false
         type: boolean
@@ -85,6 +90,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           STORY_WARMUP_STAGE: ${{ vars.STORY_WARMUP_STAGE || 'warmup1' }}
+          STORY_START_DATE_UTC: ${{ vars.STORY_START_DATE_UTC || '' }}
           STORY_NOTIFY_SUBSCRIBERS: ${{ vars.STORY_NOTIFY_SUBSCRIBERS || '0' }}
           STORY_UPLOAD_SRT: ${{ vars.STORY_UPLOAD_SRT || '1' }}
           STORY_MAX_FLUX_SCENES: ${{ vars.STORY_MAX_FLUX_SCENES || '8' }}
@@ -95,7 +101,10 @@ jobs:
           MINS="${{ github.event.inputs.target_minutes || '12' }}"
           EXTRA=""
           if [ "${{ github.event.inputs.ignore_warmup }}" = "true" ]; then
-            EXTRA="--ignore-warmup"
+            EXTRA="$EXTRA --ignore-warmup"
+          fi
+          if [ "${{ github.event.inputs.test_short }}" = "true" ]; then
+            EXTRA="$EXTRA --test-short"
           fi
           echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
           python -m scripts.run_pipeline \
@@ -104,6 +113,21 @@ jobs:
             --publish-mode "$PUB_MODE" \
             --target-minutes "$MINS" \
             $EXTRA
+
+      - name: Upload Dry-Run QC Artifacts (Thumbnail + 3x3 Contact Sheet + Report)
+        if: github.event.inputs.backend == 'dry-run'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-qc-slot-${{ github.event.inputs.slot || '3' }}
+          path: |
+            jobs/*/thumbnail_1280x720.jpg
+            jobs/*/thumbnail_variant_*.jpg
+            jobs/*/qc_sheet_3x3.jpg
+            jobs/*/qc_report.json
+            jobs/*/description.txt
+            jobs/*/script.json
+          retention-days: 3
+          if-no-files-found: ignore
 
       - name: Sync registry & story bank state [skip ci]
         run: |

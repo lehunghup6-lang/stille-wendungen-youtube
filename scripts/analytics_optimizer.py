@@ -18,13 +18,24 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 def sync_analytics() -> dict[str, Any]:
+    yt = _load_youtube_client()
+    ch_resp = yt.channels().list(part="snippet,statistics", mine=True).execute()
+    ch_items = ch_resp.get("items", [])
+    if ch_items:
+        ch = ch_items[0]
+        print(
+            f"  [Analytics] YouTube OAuth OK -> {ch.get('id')} | "
+            f"{ch.get('snippet', {}).get('title')} ({ch.get('snippet', {}).get('customUrl')}) | "
+            f"subs={ch.get('statistics', {}).get('subscriberCount')}",
+            flush=True,
+        )
+
     reg = load_registry()
     videos = [v for v in reg.get("videos", []) if v.get("video_id")]
     if not videos:
-        print("  [Analytics] No published videos yet.", flush=True)
+        print("  [Analytics] No published videos yet (auth verified cleanly).", flush=True)
         return {}
 
-    yt = _load_youtube_client()
     by_id = {v["video_id"]: v for v in videos}
     ids = list(by_id.keys())
 

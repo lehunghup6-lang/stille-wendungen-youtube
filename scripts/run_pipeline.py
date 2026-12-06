@@ -55,6 +55,17 @@ def main() -> None:
 
     warmup_stage = os.environ.get("STORY_WARMUP_STAGE", "warmup1").strip().lower()
     active_slots = WARMUP_ACTIVE_SLOTS.get(warmup_stage, WARMUP_ACTIVE_SLOTS["full"])
+    start_date_utc = os.environ.get("STORY_START_DATE_UTC", "").strip()
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    if not args.ignore_warmup and args.backend == "api" and start_date_utc and today_utc < start_date_utc:
+        print(
+            f"[Launch Date Guard] Today={today_utc} UTC < STORY_START_DATE_UTC={start_date_utc}. "
+            f"Skipping Slot {args.slot} gracefully until launch date (0 quota used).",
+            flush=True,
+        )
+        return
+
     if not args.ignore_warmup and args.slot not in active_slots:
         print(
             f"[Warmup Guard] Stage='{warmup_stage}' active slots={active_slots}. "
