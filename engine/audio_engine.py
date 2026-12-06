@@ -275,8 +275,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Narrator,Be Vietnam Pro,33,&H00F8FAFC,&H00FFFFFF,&H00080A10,&HB4080A10,-1,0,0,0,100,100,0.4,0,3,9,0,2,88,88,36,1
-Style: Dialogue,Be Vietnam Pro,33,&H00A5F3FC,&H00FFFFFF,&H00080A10,&HB4080A10,-1,-1,0,0,100,100,0.4,0,3,9,0,2,88,88,36,1
+Style: Narrator,Be Vietnam Pro,35,&H00F8FAFC,&H00FFFFFF,&H30080A10,&H30080A10,-1,0,0,0,100,100,0.4,0,3,10,0,2,88,88,36,1
+Style: Dialogue,Be Vietnam Pro,35,&H00A5F3FC,&H00FFFFFF,&H30080A10,&H30080A10,-1,-1,0,0,100,100,0.4,0,3,10,0,2,88,88,36,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

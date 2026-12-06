@@ -23,9 +23,46 @@ for _d in (CONFIG_DIR, ENGINE_DIR, SCRIPTS_DIR, STATE_DIR, JOBS_DIR, ASSETS_DIR,
 
 STORY_BANK_JSON = STATE_DIR / "story_bank.json"
 VN_WATCHLIST_JSON = STATE_DIR / "vn_watchlist.json"
+CHANNEL_WATCHLIST_JSON = STATE_DIR / "channel_watchlist.json"
+SCOUT_REPORT_JSON = STATE_DIR / "scout_report.json"
+CHANNEL_AUDIT_REPORT_JSON = STATE_DIR / "channel_audit_report.json"
 REGISTRY_VIDEOS_JSON = STATE_DIR / "registry_videos.json"
 PLAYLIST_CACHE_JSON = STATE_DIR / "playlist_cache.json"
 GROWTH_INSIGHTS_JSON = STATE_DIR / "growth_insights.json"
+
+# Rotating Story Hook Archetypes (adapted from youtube-channel-factory 21 Hooks — never repeat back-to-back!)
+HOOK_ARCHETYPES: list[dict[str, str]] = [
+    {
+        "id": "in_medias_res_humiliation",
+        "name": "In Medias Res — Öffentliche Demütigung",
+        "instruction_de": "Beginne mitten im exakten Moment der Demütigung oder Ungerechtigkeit mit einem direkten, scharfen Satz der Gegenseite — sofortige Gänsehaut in den ersten 10 Sekunden.",
+    },
+    {
+        "id": "the_hidden_document",
+        "name": "Das verborgene Dokument",
+        "instruction_de": "Beginne mit einem einzelnen konkreten Gegenstand oder Satz auf einem Dokument (Grundbuchauszug, Aktennotiz, Kontoauszug, Vertragsklausel), dessen Bedeutung erst am Ende explodiert.",
+    },
+    {
+        "id": "calm_contrast_number",
+        "name": "Zahlen-Kontrast & Stille",
+        "instruction_de": "Eröffne mit einem harten Zahlen-Kontrast (z. B. 11 Jahre Treue gegen 4 Minuten Kündigungsgespräch; 280.000 Euro gegen einen 12-Euro-Kaffee), ohne zu übertreiben.",
+    },
+    {
+        "id": "overheard_truth",
+        "name": "Zufällig mitgehörter Verrat",
+        "instruction_de": "Beginne genau in der Sekunde, in der die Hauptfigur hinter einer halb offenen Tür oder über eine versehentliche Sprachnachricht die wahre Absicht der anderen hört.",
+    },
+    {
+        "id": "unpopular_quiet_choice",
+        "name": "Die ungewöhnliche, ruhige Reaktion",
+        "instruction_de": "Beginne damit, dass alle im Raum Schreien oder Tränen erwarteten — doch die Hauptfigur lächelte nur, nahm ihren Mantel und tat etwas völlig Unerwartetes.",
+    },
+    {
+        "id": "countdown_to_notary",
+        "name": "Countdown vor dem entscheidenden Termin",
+        "instruction_de": "Beginne 10 Minuten vor dem entscheidenden Termin (Notar, Betriebsrat, Bank, Gericht), während der Gegenspieler noch siegessicher grinst.",
+    },
+]
 
 # Channel Identity (Pivoted Clean Brand Channel — UCkIJLb15aofJYJPBkdIvdWQ)
 CHANNEL_NAME = os.environ.get("YT_CHANNEL_NAME", "Stille Wendungen")

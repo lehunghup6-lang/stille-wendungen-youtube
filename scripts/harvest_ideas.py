@@ -255,6 +255,8 @@ def pick_next_seed(pillar: str) -> dict[str, Any]:
         avail = [x for x in bank if x.get("status") == "new"]
     if not avail:
         raise RuntimeError("Story bank depleted even after refill!")
+    # Prioritize highest AI Viral Gate score (Bot #1 scouted outlier blueprints first!)
+    avail.sort(key=lambda x: (int(x.get("viral_score") or 80), int(x.get("source_views") or 0)), reverse=True)
     return avail[0]
 
 

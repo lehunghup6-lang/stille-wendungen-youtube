@@ -124,6 +124,7 @@ jobs:
             jobs/*/thumbnail_variant_*.jpg
             jobs/*/qc_sheet_3x3.jpg
             jobs/*/qc_report.json
+            jobs/*/critic_report.json
             jobs/*/description.txt
             jobs/*/script.json
           retention-days: 3

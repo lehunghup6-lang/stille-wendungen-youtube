@@ -30,11 +30,16 @@ from config.settings import (
     TARGET_MINUTES_DEFAULT,
     WARMUP_ACTIVE_SLOTS,
 )
+from bots.quality_critic_bot import (
+    audit_and_heal_script,
+    audit_and_heal_thumbnail,
+    audit_final_video,
+)
 from engine.audio_engine import produce_master_audio
 from engine.story_generator import format_seo_aeo_description, generate_german_story
 from engine.thumbnail_maker import build_editorial_thumbnail_16x9
 from engine.video_renderer import render_story_video_16x9
-from engine.visual_engine import prepare_all_visuals
+from engine.visual_engine import generate_cloudflare_flux, prepare_all_visuals
 from scripts.harvest_ideas import pick_next_seed
 from scripts.qc_gate import run_qc_audit
 from scripts.publish_youtube import load_registry, publish_episode
@@ -102,23 +107,53 @@ def main() -> None:
         recent_titles=recent_titles,
     )
 
+    # 2B. BOT #2 — Pre-Production Script, Packaging & 7-Layer Anti-AI Critic (+ Auto-Heal!)
+    script, script_critic = audit_and_heal_script(script, reg.get("videos", []), job_dir)
+    if not script_critic["passed"]:
+        raise RuntimeError(
+            f"Quality Critic Bot BLOCKED script before render! Score={script_critic['score']} | "
+            f"Blockers={script_critic['deterministic']['blockers']}"
+        )
+
     # 3. Synthesize chunked multi-voice audio + procedural piano bed + -14 LUFS + SRT/ASS + Chapters
     timeline = produce_master_audio(script, job_dir)
     description = format_seo_aeo_description(script, timeline["chapters"])
     (job_dir / "description.txt").write_text(description, encoding="utf-8")
 
-    # 4. Prepare hybrid visuals (<=5 Flux + CC0 real European photos + Chapter Cards + Particles)
+    # 4. Prepare hybrid visuals (<=8 Flux + CC0 real European photos + Chapter Cards + Particles)
     visuals = prepare_all_visuals(script, timeline, job_dir)
 
-    # 5. Compose Editorial v7 16:9 Thumbnail
+    # 5. Compose Editorial v7.2 16:9 Thumbnail + BOT #2 Multimodal Vision Critic (+ Auto-Heal!)
+    thumb_out = job_dir / "thumbnail_1280x720.jpg"
     thumb_path = build_editorial_thumbnail_16x9(
         Path(visuals["thumbnail_raw"]),
         script["thumbnail_hook_de"],
         script["pillar"],
         script["thumbnail_style"],
-        job_dir / "thumbnail_1280x720.jpg",
+        thumb_out,
     )
-    print(f"  [Thumb] Built Editorial v7 ({script['thumbnail_style']}): {thumb_path.name}", flush=True)
+    print(f"  [Thumb] Built Editorial v7.2 ({script['thumbnail_style']}): {thumb_path.name}", flush=True)
+
+    def _rebuild_thumb_hero() -> Path:
+        retry_raw = job_dir / "visuals" / "thumbnail_raw_retry.jpg"
+        retry_prompt = (
+            f"{script.get('thumbnail_prompt_en', '')}, "
+            "ultra-clean single close-up human face on the far right third of a wide 16:9 cinema still, "
+            "deep dark softly blurred interior background filling the left half, high contrast dramatic lighting, "
+            "full-bleed edge-to-edge frame, strictly zero text, no letters, no watermark, no white border, no split screen"
+        )
+        if generate_cloudflare_flux(retry_prompt, retry_raw, steps=4):
+            return build_editorial_thumbnail_16x9(
+                retry_raw,
+                script["thumbnail_hook_de"],
+                script["pillar"],
+                script["thumbnail_style"],
+                thumb_out,
+                generate_ab_variants=False,
+            )
+        return thumb_out
+
+    thumb_path, thumb_critic = audit_and_heal_thumbnail(thumb_path, script, rebuild_fn=_rebuild_thumb_hero)
 
     # 6. Render 16:9 24fps Cinema Master MP4 natively via FFmpeg
     mp4_path = render_story_video_16x9(script, timeline, visuals, job_dir)
@@ -133,6 +168,19 @@ def main() -> None:
         job_dir,
         is_test_short=args.test_short,
     )
+
+    # 7B. BOT #2 — Final Video 3x3 Contact Sheet Multimodal Vision Audit & Publish Approval Gate
+    critic_report = audit_final_video(
+        qc,
+        job_dir / "qc_sheet_3x3.jpg",
+        script,
+        script_critic,
+        thumb_critic,
+        job_dir,
+    )
+    if not critic_report["publish_approved"]:
+        qc["passed"] = False
+        qc["blockers"] = list(qc.get("blockers") or []) + list(critic_report.get("hard_blockers") or ["Quality Critic Bot rejected video"])
 
     # 8. Publish (or dry-run report)
     res = publish_episode(

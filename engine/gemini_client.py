@@ -8,6 +8,7 @@ Never hardcodes API keys in source code.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -92,6 +93,87 @@ def _extract_json_block(text: str) -> Any:
         if m:
             return json.loads(m.group(1))
         raise
+
+
+def call_gemini_vision_json(
+    prompt: str,
+    image_path: Path,
+    *,
+    system_instruction: str = "",
+    temperature: float = 0.2,
+    max_output_tokens: int = 2048,
+    timeout: int = 45,
+) -> Any:
+    """Call Gemini Multimodal Vision REST API with a local JPG/PNG image, returning parsed JSON."""
+    global _KEY_CURSOR
+    keys = load_gemini_keys()
+    if not keys:
+        raise RuntimeError("No Gemini API key found for Vision audit.")
+    img_bytes = Path(image_path).read_bytes()
+    mime = "image/png" if str(image_path).lower().endswith(".png") else "image/jpeg"
+    b64_img = base64.b64encode(img_bytes).decode("ascii")
+
+    last_err: Exception | None = None
+    active_models = [m for m in GEMINI_MODELS if m not in _SKIPPED_MODELS] or list(GEMINI_MODELS)
+    for model in active_models:
+        consecutive_timeouts = 0
+        for attempt in range(min(len(keys), 3)):
+            key_idx = (_KEY_CURSOR + attempt) % len(keys)
+            key = keys[key_idx]
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            payload: dict[str, Any] = {
+                "contents": [
+                    {
+                        "role": "user",
+                        "parts": [
+                            {"text": prompt},
+                            {"inline_data": {"mime_type": mime, "data": b64_img}},
+                        ],
+                    }
+                ],
+                "generationConfig": {
+                    "temperature": temperature,
+                    "maxOutputTokens": max_output_tokens,
+                    "responseMimeType": "application/json",
+                },
+            }
+            if system_instruction.strip():
+                payload["systemInstruction"] = {"parts": [{"text": system_instruction.strip()}]}
+            try:
+                resp = requests.post(
+                    url,
+                    headers={"Content-Type": "application/json", "x-goog-api-key": key},
+                    json=payload,
+                    timeout=timeout,
+                )
+                if resp.status_code == 200:
+                    _KEY_CURSOR = (key_idx + 1) % len(keys)
+                    body = resp.json()
+                    cand = (body.get("candidates") or [{}])[0]
+                    parts = (cand.get("content") or {}).get("parts") or []
+                    raw_text = "".join(str(p.get("text", "")) for p in parts)
+                    if not raw_text.strip():
+                        raise ValueError(f"Empty vision response from {model}")
+                    return _extract_json_block(raw_text)
+                if resp.status_code in (429, 503, 500):
+                    last_err = RuntimeError(f"Vision HTTP {resp.status_code} ({model}): {resp.text[:180]}")
+                    time.sleep(1.2 + attempt * 0.6)
+                    continue
+                if resp.status_code == 404:
+                    _SKIPPED_MODELS.add(model)
+                    break
+                last_err = RuntimeError(f"Vision HTTP {resp.status_code} ({model}): {resp.text[:180]}")
+            except requests.exceptions.Timeout as exc:
+                last_err = exc
+                consecutive_timeouts += 1
+                if consecutive_timeouts >= 2:
+                    _SKIPPED_MODELS.add(model)
+                    break
+            except Exception as exc:
+                last_err = exc
+                time.sleep(0.8)
+
+    raise RuntimeError(f"All Gemini Vision keys/models failed. Last error: {last_err}")
 
 
 def call_gemini_json(

@@ -17,6 +17,7 @@ from config.settings import (
     ART_STYLES,
     CHANNEL_NAME,
     GERMAN_AI_CLICHES,
+    HOOK_ARCHETYPES,
     PILLAR_CONFIG,
     THUMBNAIL_STYLES,
     VOICE_CASTS,
@@ -64,6 +65,10 @@ def _build_blueprint(
     art_style = ART_STYLES[episode_index % len(ART_STYLES)]
     thumb_style = THUMBNAIL_STYLES[episode_index % len(THUMBNAIL_STYLES)]
     voice_cast = VOICE_CASTS[episode_index % len(VOICE_CASTS)]
+    # Rotate Hook Archetype cleanly (respect scouted hook_archetype if valid, else rotate deterministically)
+    hook_by_id = {h["id"]: h for h in HOOK_ARCHETYPES}
+    seed_hook_id = str(seed.get("hook_archetype") or "").strip()
+    hook_arch = hook_by_id.get(seed_hook_id) or HOOK_ARCHETYPES[episode_index % len(HOOK_ARCHETYPES)]
 
     # Decide number of chapters & visual scenes cleanly by target duration
     is_short_test = target_minutes <= 3.0
@@ -71,15 +76,24 @@ def _build_blueprint(
     n_scenes = 4 if is_short_test else max(10, min(16, int(round(target_minutes * 1.05))))
 
     avoid_str = "\n".join(f"- {t}" for t in recent_titles[-25:]) if recent_titles else "- (noch keine)"
+    scout_beats = seed.get("plot_beats_5act") or []
+    beats_hint = (
+        "\nDRAMATURGISCHES SKELETT (als Inspiration für die 5 Akte frei & originell auf Deutsch ausgestalten):\n"
+        + "\n".join(f"- {b}" for b in scout_beats[:5])
+        if scout_beats
+        else ""
+    )
+    twist_hint = f"\n- Legaler Wendepunkt-Hebel: {seed.get('twist_mechanism')}" if seed.get("twist_mechanism") else ""
 
     prompt = f"""
 Erstelle ein komplettes, zu 100 % eigenständiges deutsches Hörgeschichten-Konzept (DACH-Markt: Deutschland/Österreich/Schweiz) inspiriert NUR vom abstrakten Konflikt-Motiv unten.
 
 KONFLIKT-INSPIRATION (NICHT übersetzen — komplett neu in den deutschen Alltag verlegen):
-- Motiv: {seed.get('conflict_motif', '')}
+- Motiv: {seed.get('conflict_motif', '')}{twist_hint}
 - Kategorie-Pillar: {pillar} ({PILLAR_CONFIG[pillar]['eyebrow_de']})
+- Hook-Formel dieser Folge: {hook_arch['name']} — {hook_arch['instruction_de']}
 - Zieldauer: ca. {target_minutes:.0f} Minuten ({n_chapters} Kapitel, {n_scenes} 16:9-Szenenbilder)
-- Bildstil dieser Folge: {art_style['name']}
+- Bildstil dieser Folge: {art_style['name']}{beats_hint}
 
 BEREITS VERWENDETE TITEL (NICHT wiederholen):
 {avoid_str}
@@ -142,6 +156,7 @@ Gib EXAKT dieses JSON-Objekt zurück:
     bp["art_style"] = art_style
     bp["thumbnail_style"] = thumb_style
     bp["voice_cast"] = voice_cast
+    bp["hook_archetype"] = hook_arch["id"]
     bp["seed_id"] = seed.get("id", "seed_custom")
     bp["source_motif"] = seed.get("conflict_motif", "")
     bp["title_de"] = _clean_text(str(bp.get("title_de", "")))[:92]

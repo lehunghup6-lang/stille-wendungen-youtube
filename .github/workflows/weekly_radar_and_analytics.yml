@@ -1,12 +1,23 @@
-name: Weekly VN/Reddit Story Radar & YouTube Analytics Sync
+name: Weekly Story Scout Bot, Channel Quality Audit & YouTube Analytics
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 on:
   workflow_dispatch:
+    inputs:
+      discover_channels:
+        description: "Discover & promote up to 5 new breakout audio channels (0 YT API quota)"
+        required: false
+        default: true
+        type: boolean
+      max_new:
+        description: "Max new high-score (>=82) DACH story blueprints to add"
+        required: false
+        default: "10"
+        type: string
   schedule:
-    - cron: "0 5 * * 0"  # Sunday 05:00 UTC (12:00 VN)
+    - cron: "0 5 * * 0"  # Sunday 05:00 UTC (12:00 VN) — Weekly deep discovery & full channel audit
 
 concurrency:
   group: stille-wendungen-state-sync
@@ -16,9 +27,9 @@ permissions:
   contents: write
 
 jobs:
-  radar_and_analytics:
+  scout_and_audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,28 +46,38 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Install dependencies
+      - name: Install dependencies (incl. yt-dlp)
         run: pip install -q -r requirements.txt
 
-      - name: Harvest VN Audio & Reddit Conflict Outliers (0 YT Quota)
+      - name: BOT #1 — Multi-Channel High-View Audio Outlier Scout & Transcreator (0 YT Quota)
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
-        run: python -m scripts.harvest_ideas --harvest
+        run: |
+          DOW=$(date -u +%u)
+          DISC=""
+          if [ "${{ github.event.inputs.discover_channels }}" = "true" ] || [ "$DOW" = "7" ]; then
+            DISC="--discover-channels"
+          fi
+          MAX_NEW="${{ github.event.inputs.max_new || '10' }}"
+          python -m bots.story_scout_bot --scout $DISC --deep-channels 4 --max-new "$MAX_NEW"
 
       - name: Sync YouTube Analytics Self-Optimizer (1-2 YT Units)
         env:
           YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
         run: python -m scripts.analytics_optimizer || true
 
-      - name: Commit updated story bank & analytics [skip ci]
+      - name: BOT #2 — Weekly Channel-Wide Anti-AI & Anti-Template Quality Audit
+        run: python -m bots.quality_critic_bot --audit-channel
+
+      - name: Commit updated watchlist, story bank & audit reports [skip ci]
         run: |
           git config user.name "stille-wendungen-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in state/story_bank.json state/registry_videos.json state/growth_insights.json state/vn_watchlist.json; do
+          for f in state/story_bank.json state/channel_watchlist.json state/scout_report.json state/channel_audit_report.json state/registry_videos.json state/growth_insights.json; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(radar): weekly story bank & analytics sync [skip ci]"
+            git commit -m "chore(bots): sync scouted blueprints, watchlist & channel audit [skip ci]"
             git pull --rebase origin main || true
             git push origin HEAD:main
           fi
