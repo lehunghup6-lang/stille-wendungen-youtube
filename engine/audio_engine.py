@@ -265,7 +265,12 @@ def _write_subtitles(timed_segments: list[dict[str, Any]], srt_path: Path, ass_p
 
     srt_path.write_text("\n".join(srt_rows), encoding="utf-8")
 
-    # Cinema clean 1-line subtitle band at bottom of 1280x720 (MarginV=34, subtle dark outline box)
+    # Scale subtitle typography cleanly to 1080p or 720p
+    sub_scale = VIDEO_HEIGHT / 720.0
+    sub_fs = int(round(35 * sub_scale))
+    sub_out = int(round(10 * sub_scale))
+    sub_ml = int(round(88 * sub_scale))
+    sub_mv = int(round(36 * sub_scale))
     ass_header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {VIDEO_WIDTH}
@@ -275,8 +280,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Narrator,Be Vietnam Pro,35,&H00F8FAFC,&H00FFFFFF,&H30080A10,&H30080A10,-1,0,0,0,100,100,0.4,0,3,10,0,2,88,88,36,1
-Style: Dialogue,Be Vietnam Pro,35,&H00A5F3FC,&H00FFFFFF,&H30080A10,&H30080A10,-1,-1,0,0,100,100,0.4,0,3,10,0,2,88,88,36,1
+Style: Narrator,Be Vietnam Pro,{sub_fs},&H00FFFFFF,&H00FFFFFF,&H24060812,&H24060812,-1,0,0,0,100,100,0.4,0,3,{sub_out},0,2,{sub_ml},{sub_ml},{sub_mv},1
+Style: Dialogue,Be Vietnam Pro,{sub_fs},&H00FFF099,&H00FFFFFF,&H24060812,&H24060812,-1,-1,0,0,100,100,0.4,0,3,{sub_out},0,2,{sub_ml},{sub_ml},{sub_mv},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

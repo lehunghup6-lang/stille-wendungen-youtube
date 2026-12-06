@@ -358,40 +358,44 @@ def build_chapter_card(
     tint = pcfg["tint"]
     accent = pcfg["tape_bg"]
 
+    sc = VIDEO_HEIGHT / 720.0
     yy, xx = np.mgrid[0:VIDEO_HEIGHT, 0:VIDEO_WIDTH].astype(np.float32)
-    d = np.clip(np.sqrt(((xx - VIDEO_WIDTH / 2.0) / 740.0) ** 2 + ((yy - VIDEO_HEIGHT / 2.0) / 460.0) ** 2), 0.0, 1.0)
+    d = np.clip(np.sqrt(((xx - VIDEO_WIDTH / 2.0) / (740.0 * sc)) ** 2 + ((yy - VIDEO_HEIGHT / 2.0) / (460.0 * sc)) ** 2), 0.0, 1.0)
     arr = np.zeros((VIDEO_HEIGHT, VIDEO_WIDTH, 3), dtype=np.uint8)
     for c in range(3):
         arr[:, :, c] = np.clip((tint[c] * 2.5 + 14) * (1.0 - d) + max(4, tint[c] // 2) * d, 0, 255).astype(np.uint8)
     im = Image.fromarray(arr)
     dr = ImageDraw.Draw(im)
 
-    # Subtle decorative top & bottom rule lines
+    # Subtle decorative top & bottom rule lines scaled for 1080p/720p
     cx = VIDEO_WIDTH // 2
-    dr.rectangle([cx - 64, 244, cx + 64, 249], fill=accent)
-    dr.rectangle([cx - 64, 488, cx + 64, 491], fill=(120, 130, 150))
+    rw = int(round(64 * sc))
+    dr.rectangle([cx - rw, int(round(244 * sc)), cx + rw, int(round(249 * sc))], fill=accent)
+    dr.rectangle([cx - rw, int(round(488 * sc)), cx + rw, int(round(491 * sc))], fill=(120, 130, 150))
 
-    f_kap = ImageFont.truetype(str(find_font_path("JetBrainsMono-Bold.ttf")), 28)
-    f_title = ImageFont.truetype(str(find_font_path("BarlowCondensed-ExtraBold.ttf")), 64)
+    f_kap = ImageFont.truetype(str(find_font_path("JetBrainsMono-Bold.ttf")), int(round(28 * sc)))
+    f_title = ImageFont.truetype(str(find_font_path("BarlowCondensed-ExtraBold.ttf")), int(round(64 * sc)))
 
     kap_txt = f"KAPITEL {chapter_num:02d}"
     kb = dr.textbbox((0, 0), kap_txt, font=f_kap)
-    dr.text((cx - (kb[2] - kb[0]) // 2, 272), kap_txt, font=f_kap, fill=accent)
+    dr.text((cx - (kb[2] - kb[0]) // 2, int(round(272 * sc))), kap_txt, font=f_kap, fill=accent)
 
     # Auto-fit chapter title cleanly
     title_clean = re.sub(r"\s+", " ", chapter_title).strip().upper()
-    sz = 64
-    while sz >= 34:
+    sz = int(round(64 * sc))
+    min_sz = int(round(34 * sc))
+    max_tw = int(round(1040 * sc))
+    while sz >= min_sz:
         f_try = ImageFont.truetype(str(find_font_path("BarlowCondensed-ExtraBold.ttf")), sz)
         tb = dr.textbbox((0, 0), title_clean, font=f_try)
-        if (tb[2] - tb[0]) <= 1040:
+        if (tb[2] - tb[0]) <= max_tw:
             f_title = f_try
             break
         sz -= 4
     tb = dr.textbbox((0, 0), title_clean, font=f_title)
     tx = cx - (tb[2] - tb[0]) // 2
-    ty = 342
-    dr.text((tx + 2, ty + 4), title_clean, font=f_title, fill=(0, 0, 0))
+    ty = int(round(342 * sc))
+    dr.text((tx + 3, ty + 5), title_clean, font=f_title, fill=(0, 0, 0))
     dr.text((tx, ty), title_clean, font=f_title, fill=(252, 248, 240))
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -487,16 +491,16 @@ def prepare_all_visuals(script: dict[str, Any], timeline: dict[str, Any], job_di
     scenes = script.get("scenes") or []
     ep_idx = int(script.get("episode_index", 0))
 
-    # ZERO-SLIDESHOW LIVING MOTION MODE (Default): 30fps Procedural ASMR Physics/Game Worlds + Story HUD!
+    # ZERO-SLIDESHOW LIVING MOTION MODE (Default): Native 1080p 30fps OpenCV HDR-Bloom Physics Worlds + Story HUD!
     # Spends ONLY 1 Cloudflare Flux image per video (~173 neurons) strictly on the 16:9 Editorial Thumbnail!
     if VISUAL_MODE == "physics_asmr_hud":
         chapters = timeline.get("chapters") or []
         total_ch = max(1, len(chapters))
         w_primary = PHYSICS_WORLDS[ep_idx % len(PHYSICS_WORLDS)]
         w_climax = PHYSICS_WORLDS[(ep_idx + 2) % len(PHYSICS_WORLDS)]
-        calm_pool = [w for w in PHYSICS_WORLDS if w["id"] in ("harmonic_pendulum_wave", "gravity_orbit_swarm")]
+        calm_pool = [w for w in PHYSICS_WORLDS if w["id"] in ("cyber_pendulum_harmony", "polygon_laser_spiro", "ivory_marble_cascade")]
         w_outro = calm_pool[ep_idx % len(calm_pool)]
-        if w_outro["id"] == w_climax["id"]:
+        if w_outro["id"] in (w_primary["id"], w_climax["id"]):
             w_outro = calm_pool[(ep_idx + 1) % len(calm_pool)]
 
         chapter_worlds: dict[str, dict[str, str]] = {}
@@ -516,7 +520,15 @@ def prepare_all_visuals(script: dict[str, Any], timeline: dict[str, Any], job_di
                     w = w_outro
             chapter_worlds[str(cidx)] = w
             hud_p = vis_dir / f"hud_ch_{cidx + 1:02d}.png"
-            build_chapter_hud_png(cidx, total_ch, str(ch.get("title_de", f"Kapitel {cidx + 1}")), pillar, w["name"], hud_p)
+            build_chapter_hud_png(
+                cidx,
+                total_ch,
+                str(ch.get("title_de", f"Kapitel {cidx + 1}")),
+                pillar,
+                w["name"],
+                hud_p,
+                is_light_world=(w.get("theme") == "light"),
+            )
             chapter_huds[str(cidx)] = str(hud_p)
             if cidx > 0:
                 cp = vis_dir / f"chapter_{cidx + 1:02d}.png"

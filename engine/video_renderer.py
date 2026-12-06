@@ -151,12 +151,12 @@ def render_story_video_16x9(
             body_start = float(c_card_e)
 
         body_dur = max(1.0, ch_end - body_start)
-        w_meta = chapter_worlds.get(str(cidx)) or chapter_worlds.get(cidx) or {"id": "territory_color_war"}
+        w_meta = chapter_worlds.get(str(cidx)) or chapter_worlds.get(cidx) or {"id": "neon_territory_clash"}
         ordered_pieces.append(
             {
                 "kind": "physics",
                 "chapter_idx": cidx,
-                "world_id": str(w_meta.get("id", "territory_color_war")),
+                "world_id": str(w_meta.get("id", "neon_territory_clash")),
                 "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
                 "start_sec": body_start,
                 "dur": body_dur,
@@ -186,7 +186,7 @@ def render_story_video_16x9(
                 # Fallback to physics if card missing
                 f0 = max(0, int(piece["start_sec"] * VIDEO_FPS))
                 f1 = max(f0 + 2, min(len(full_env), int((piece["start_sec"] + piece["dur"]) * VIDEO_FPS)))
-                physics_jobs.append((idx, ("harmonic_pendulum_wave", pillar, float(piece["dur"]), 777 + idx, str(clip_p), full_env[f0:f1].tolist(), None)))
+                physics_jobs.append((idx, ("cyber_pendulum_harmony", pillar, float(piece["dur"]), 777 + idx, str(clip_p), full_env[f0:f1].tolist(), None)))
         else:
             f0 = max(0, int(piece["start_sec"] * VIDEO_FPS))
             f1 = max(f0 + 2, min(len(full_env), int((piece["start_sec"] + piece["dur"]) * VIDEO_FPS)))
@@ -247,11 +247,17 @@ def render_story_video_16x9(
     ass_esc = _escape_ffmpeg_path(ass_path)
     fonts_esc = _escape_ffmpeg_path(FONTS_DIR)
 
+    # Scale HUD waveform & gold progress bar proportionally for 1080p / 720p
+    sc = VIDEO_HEIGHT / 720.0
+    ww, wh = int(round(190 * sc)), int(round(30 * sc))
+    wx, wy = int(round(32 * sc)), VIDEO_HEIGHT - int(round(48 * sc))
+    pbar_h = max(4, int(round(4.5 * sc)))
+
     filter_complex = (
-        f"[1:a]showwaves=s=190x30:mode=cline:rate={VIDEO_FPS}:colors=0xE8C26A@0.85:scale=sqrt[wave];"
-        f"[0:v][wave]overlay=x=32:y={VIDEO_HEIGHT - 46}:shortest=1[v_wave];"
-        f"color=c=0xE8C26A@0.92:s={VIDEO_WIDTH}x4:r={VIDEO_FPS}:d={total_dur:.3f}[pbar];"
-        f"[v_wave][pbar]overlay=x='-W+(W*t/{total_dur:.3f})':y={VIDEO_HEIGHT - 4}:shortest=1[v_prog];"
+        f"[1:a]showwaves=s={ww}x{wh}:mode=cline:rate={VIDEO_FPS}:colors=0xFFD740@0.92:scale=sqrt[wave];"
+        f"[0:v][wave]overlay=x={wx}:y={wy}:shortest=1[v_wave];"
+        f"color=c=0xFFD740@0.96:s={VIDEO_WIDTH}x{pbar_h}:r={VIDEO_FPS}:d={total_dur:.3f}[pbar];"
+        f"[v_wave][pbar]overlay=x='-W+(W*t/{total_dur:.3f})':y={VIDEO_HEIGHT - pbar_h}:shortest=1[v_prog];"
         f"[v_prog]ass=filename='{ass_esc}':fontsdir='{fonts_esc}',scale=out_range=tv,format=yuv420p[v_out]"
     )
 
@@ -262,7 +268,7 @@ def render_story_video_16x9(
         "-filter_complex", filter_complex,
         "-map", "[v_out]", "-map", "1:a",
         "-t", f"{total_dur:.3f}",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
         "-r", str(VIDEO_FPS), "-pix_fmt", "yuv420p", "-color_range", "tv",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-movflags", "+faststart",

@@ -114,11 +114,11 @@ jobs:
             --target-minutes "$MINS" \
             $EXTRA
 
-      - name: Upload Dry-Run QC Artifacts (Thumbnail + 3x3 Contact Sheet + Report)
-        if: github.event.inputs.backend == 'dry-run'
+      - name: Upload QC & Critic Audit Artifacts (Thumbnail + 3x3 Contact Sheet + Reports)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dry-run-qc-slot-${{ github.event.inputs.slot || '3' }}
+          name: qc-audit-slot-${{ github.event.inputs.slot || '3' }}
           path: |
             jobs/*/thumbnail_1280x720.jpg
             jobs/*/thumbnail_variant_*.jpg
@@ -127,6 +127,16 @@ jobs:
             jobs/*/critic_report.json
             jobs/*/description.txt
             jobs/*/script.json
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Upload Dry-Run Full 1080p MP4 Artifact
+        if: github.event.inputs.backend == 'dry-run'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-mp4-slot-${{ github.event.inputs.slot || '3' }}
+          path: |
+            jobs/*/*.mp4
           retention-days: 3
           if-no-files-found: ignore
 

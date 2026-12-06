@@ -73,9 +73,9 @@ YT_CATEGORY_ID = "24"  # Entertainment (Hörgeschichten / Drama Storytelling)
 DEFAULT_LANGUAGE = "de"
 MADE_FOR_KIDS = False
 
-# Video Spec (16:9 HD 720p @ 30fps — Living Physics/Arcade ASMR + Story HUD, 0% static AI slideshow!)
-VIDEO_WIDTH = int(os.environ.get("STORY_VIDEO_WIDTH", "1280"))
-VIDEO_HEIGHT = int(os.environ.get("STORY_VIDEO_HEIGHT", "720"))
+# Video Spec (TRUE NATIVE FULL HD 1920x1080 @ 30fps — OpenCV HDR-Bloom Physics ASMR + Story HUD!)
+VIDEO_WIDTH = int(os.environ.get("STORY_VIDEO_WIDTH", "1920"))
+VIDEO_HEIGHT = int(os.environ.get("STORY_VIDEO_HEIGHT", "1080"))
 VIDEO_FPS = int(os.environ.get("STORY_VIDEO_FPS", "30"))
 VISUAL_MODE = os.environ.get("STORY_VISUAL_MODE", "physics_asmr_hud").strip().lower()
 TARGET_MINUTES_DEFAULT = float(os.environ.get("STORY_TARGET_MINUTES", "12.0"))
