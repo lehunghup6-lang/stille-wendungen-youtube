@@ -1,0 +1,62 @@
+name: Weekly VN/Reddit Story Radar & YouTube Analytics Sync
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 0"  # Sunday 05:00 UTC (12:00 VN)
+
+concurrency:
+  group: stille-wendungen-state-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  radar_and_analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Pull latest main
+        run: git pull --ff-only origin main
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Harvest VN Audio & Reddit Conflict Outliers (0 YT Quota)
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        run: python -m scripts.harvest_ideas --harvest
+
+      - name: Sync YouTube Analytics Self-Optimizer (1-2 YT Units)
+        env:
+          YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
+        run: python -m scripts.analytics_optimizer || true
+
+      - name: Commit updated story bank & analytics [skip ci]
+        run: |
+          git config user.name "stille-wendungen-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in state/story_bank.json state/registry_videos.json state/growth_insights.json state/vn_watchlist.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(radar): weekly story bank & analytics sync [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi

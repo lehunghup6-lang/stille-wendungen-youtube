@@ -1,0 +1,119 @@
+name: Daily German 16:9 Audio-Cinema Production (Up to 4 Long Videos/Day)
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  # Triggered on exact second 24/7 by Cloudflare Cron Worker `stille-wendungen-cron`
+  # 4 DACH Prime-Time Slots:
+  #   Slot 1 @ 06:30 UTC (07:30-08:30 DE) -> arbeitsplatz
+  #   Slot 2 @ 11:00 UTC (12:00-13:00 DE) -> familie_erbe
+  #   Slot 3 @ 16:00 UTC (17:00-18:00 DE) -> ehe_verrat
+  #   Slot 4 @ 19:30 UTC (20:30-21:30 DE) -> nachbarschaft_alltag
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Daily Slot 1..4 (each has unique Pillar, Art Style, Voice Cast & Thumbnail Style)"
+        required: true
+        default: "3"
+        type: choice
+        options: ["1", "2", "3", "4"]
+      backend:
+        description: "Upload backend"
+        required: true
+        default: "api"
+        type: choice
+        options: ["api", "dry-run"]
+      publish_mode:
+        description: "YouTube visibility"
+        required: true
+        default: "public"
+        type: choice
+        options: ["public", "unlisted"]
+      target_minutes:
+        description: "Target duration in minutes (11-14 recommended for mid-roll RPM)"
+        required: false
+        default: "12"
+        type: string
+      ignore_warmup:
+        description: "Bypass STORY_WARMUP_STAGE slot guard"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: stille-wendungen-state-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Pull latest main & registry state
+        run: git pull --ff-only origin main
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install FFmpeg & Python dependencies (always latest edge-tts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fontconfig
+          pip install -q -r requirements.txt
+          pip install -q --upgrade edge-tts
+
+      - name: Run German Audio-Cinema Pipeline
+        id: run_pipe
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STORY_WARMUP_STAGE: ${{ vars.STORY_WARMUP_STAGE || 'warmup1' }}
+          STORY_NOTIFY_SUBSCRIBERS: ${{ vars.STORY_NOTIFY_SUBSCRIBERS || '0' }}
+          STORY_UPLOAD_SRT: ${{ vars.STORY_UPLOAD_SRT || '1' }}
+          STORY_MAX_FLUX_SCENES: ${{ vars.STORY_MAX_FLUX_SCENES || '8' }}
+        run: |
+          SLOT="${{ github.event.inputs.slot || '3' }}"
+          BACKEND="${{ github.event.inputs.backend || 'api' }}"
+          PUB_MODE="${{ github.event.inputs.publish_mode || 'public' }}"
+          MINS="${{ github.event.inputs.target_minutes || '12' }}"
+          EXTRA=""
+          if [ "${{ github.event.inputs.ignore_warmup }}" = "true" ]; then
+            EXTRA="--ignore-warmup"
+          fi
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
+          python -m scripts.run_pipeline \
+            --slot "$SLOT" \
+            --backend "$BACKEND" \
+            --publish-mode "$PUB_MODE" \
+            --target-minutes "$MINS" \
+            $EXTRA
+
+      - name: Sync registry & story bank state [skip ci]
+        run: |
+          git config user.name "stille-wendungen-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in state/registry_videos.json state/story_bank.json state/playlist_cache.json state/growth_insights.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): sync after slot ${{ steps.run_pipe.outputs.slot || '3' }} [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi

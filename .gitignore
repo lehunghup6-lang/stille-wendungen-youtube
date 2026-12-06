@@ -1,0 +1,32 @@
+# Personal docs (never push to public GitHub execution repo)
+README.md
+*.md
+docs/
+
+# Runtime & heavy media outputs (NEVER commit to GitHub!)
+jobs/
+output/
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.mp3
+*.aac
+*.ass
+*.srt
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+
+# Sensitive tokens & credentials
+state/client_secrets.json
+state/yt_oauth_token.json
+state/yt_oauth_token.b64
+state/cloudflare.local.json
+state/gemini.local.json
+worker/.dev.vars
+worker/node_modules/
+.wrangler/

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "seed_arb_01",
+    "pillar": "arbeitsplatz",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Eine neidische Kollegin schreddert absichtlich meine Beförderungsakte vor dem Vorstandsgespräch – doch sie ahnt nicht, dass eine digitale Prüfspur existiert und der neue Geschäftsführer mich seit Jahren kennt.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_arb_02",
+    "pillar": "arbeitsplatz",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Mein Abteilungsleiter präsentiert meinen sechs Monate lang ausgearbeiteten Jahresbericht als seine eigene Idee vor dem Kunden – während ich still die Live-Daten im Anhang korrigiere, die nur ich erklären kann.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_arb_03",
+    "pillar": "arbeitsplatz",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Nach acht Jahren Überstunden werde ich wegen der Nichte des Chefs ohne Abfindung vor die Tür gesetzt – drei Wochen später ruft mich der größte Stammkunde an, der nur meinetwegen geblieben war.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_arb_04",
+    "pillar": "arbeitsplatz",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Die Personalchefin demütigt mich beim Vorstellungsgespräch wegen meines schlichten Mantels und meiner Herkunft – bis am nächsten Morgen der neue Hauptinvestor der Firma im Konferenzraum erscheint.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_arb_05",
+    "pillar": "arbeitsplatz",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Mein Teamleiter verweigert mir den Urlaub zur Hochzeit meiner Schwester und droht mit Abmahnung – ich befolge jede Klausel meines Arbeitsvertrags wortwörtlich und bringe das gesamte Quartalsprojekt zum Stillstand.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_arb_06",
+    "pillar": "arbeitsplatz",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Ein Praktikant wird monatelang für die Fehler der Lieblingstochter des Filialleiters verantwortlich gemacht – bis eine unerwartete interne Revision durch den Betriebsrat jede einzelne E-Mail aufdeckt.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_fam_01",
+    "pillar": "familie_erbe",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Meine ältere Schwester drängt mich jahrelang allein zur Pflege unseres kranken Vaters, erscheint erst beim Notartermin mit einem neuen Anwalt – und erfährt dort, wem das Haus schon seit fünf Jahren rechtmäßig gehört.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_fam_02",
+    "pillar": "familie_erbe",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Beim 70. Geburtstag unserer Mutter verspotten meine wohlhabenden Brüder mein bescheidenes Geschenk vor vierzig Gästen – bis meine Mutter den Umschlag öffnet, der den wahren Kaufvertrag ihres Hauses enthält.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_fam_03",
+    "pillar": "familie_erbe",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Mein Onkel tauscht heimlich den Schlüssel zum Ferienhaus am Bodensee aus und behauptet, mein Anteil sei wertlos – ohne zu wissen, dass ich das Grundbuchamt längst eingeschaltet habe.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_fam_04",
+    "pillar": "familie_erbe",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Zehn Jahre lang finanziere ich still die Ausbildung meines jüngeren Bruders, bis seine Verlobte mich von der Hochzeitsfeier auslädt, weil ich 'nicht ins elegante Bild passe'.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_fam_05",
+    "pillar": "familie_erbe",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Mein Vater überschreibt die Familienbäckerei meinem Bruder und hinterlässt mir angeblich nur einen alten Werkzeugkoffer – darin liegt ein Dokument, das die ganze Familie sprachlos macht.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_fam_06",
+    "pillar": "familie_erbe",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Bei der Testamentseröffnung grinst mein Cousin siegessicher über seinen riesigen Erbanteil – bis der Notar den letzten Absatz über die geheimen Schulden und die Bedingungsklausel vorliest.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_ehe_01",
+    "pillar": "ehe_verrat",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Meine Schwiegermutter verlangt, dass ich meine Wohnung verkaufe, um die Schulden ihres Sohnes zu begleichen – doch beim Termin bei der Bank stellt sich heraus, auf wessen Namen das geheime Sparkonto wirklich läuft.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_ehe_02",
+    "pillar": "ehe_verrat",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Mein Mann reicht kurz nach dem Verkauf unserer gemeinsamen Firma die Scheidung ein und behauptet vor Gericht, ich hätte nie zum Erfolg beigetragen – bis mein Anwalt die Original-Patente vorlegt.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_ehe_03",
+    "pillar": "ehe_verrat",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Am Abend vor unserem zehnten Hochzeitstag höre ich zufällig über die Babyphone-App, wie mein Partner und seine beste Freundin über meinen bevorstehenden Auszug lachen – ich packe nicht, sondern rufe meine Anwältin an.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_ehe_04",
+    "pillar": "ehe_verrat",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Die Familie meines Verlobten schickt mir vor der Hochzeit einen demütigenden Ehevertrag – sie ahnen nicht, dass ich selbst die stille Teilhaberin des Unternehmens bin, das ihnen ihren Kredit gewährt hat.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_ehe_05",
+    "pillar": "ehe_verrat",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Fünf Jahre lang bezahle ich still alle Rechnungen, während mein Mann behauptet, er sei kurz vor der Insolvenz – ein versehentlich geöffneter Reisebeleg aus Zürich enthüllt sein Doppelleben.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_ehe_06",
+    "pillar": "ehe_verrat",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Meine Schwiegermutter räumt während meines Urlaubs mein Arbeitszimmer leer und verschenkt das Erbstück meiner Großmutter – mein ruhiger Besuch bei der Polizei und Versicherung ändert alles.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_nac_01",
+    "pillar": "nachbarschaft_alltag",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Unser arroganter neuer Nachbar reißt ohne Genehmigung unsere 40 Jahre alte Gartenhecke heraus, um seine Luxusgarage zu erweitern – eine Vermessung des Katasteramts kostet ihn ein Vermögen.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_nac_02",
+    "pillar": "nachbarschaft_alltag",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Der wohlhabende Stammgast im Restaurant behandelt die ältere Kellnerin vor allen wie Luft und weigert sich zu zahlen – bis der Restaurantbesitzer aus der Küche kommt und eine alte Wahrheit enthüllt.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_nac_03",
+    "pillar": "nachbarschaft_alltag",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Mein Vermieter kündigt mir wegen angeblichen Eigenbedarfs, um die Altbauwohnung für das Doppelte an einen Bekannten zu vermieten – ein halbes Jahr später liefert eine einfache Meldeauskunft den klaren Beweis.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_nac_04",
+    "pillar": "nachbarschaft_alltag",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Im Zug erster Klasse beschwert sich ein Geschäftsmann lautstark über einen schlicht gekleideten Rentner neben sich und lässt ihn umsetzen – zwei Stunden später sitzt genau dieser Rentner als Vorsitzender im Aufsichtsrat.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_nac_05",
+    "pillar": "nachbarschaft_alltag",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Die Nachbarin parkt wochenlang absichtlich unsere Hofeinfahrt zu und lacht über unsere höflichen Zettel – bis der Lieferdienst einer Baufirma und das Ordnungsamt gleichzeitig vor der Tür stehen.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  },
+  {
+    "id": "seed_nac_06",
+    "pillar": "nachbarschaft_alltag",
+    "source": "vn_audio_motif",
+    "conflict_motif": "Ein Autohändler versucht, einer älteren Witwe einen versteckten Unfallwagen zum Neupreis anzudrehen – er bemerkt zu spät, dass ihr stiller Begleiter ein vereidigter Kfz-Gutachter ist.",
+    "status": "new",
+    "added_at": "2026-12-06T04:33:32.985700+00:00"
+  }
+]

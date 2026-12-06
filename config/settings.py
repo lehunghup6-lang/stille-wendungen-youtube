@@ -1,0 +1,290 @@
+"""Central configuration for Stille Wendungen — Automated German (DACH) 16:9 Audio-Cinema Studio.
+
+Cross-platform deterministic settings (Windows local dev + Ubuntu GitHub Actions).
+Target market: Germany, Austria, Switzerland (DACH — ~80M YouTube audience, Tier-1 RPM).
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+CONFIG_DIR = ROOT_DIR / "config"
+ENGINE_DIR = ROOT_DIR / "engine"
+SCRIPTS_DIR = ROOT_DIR / "scripts"
+STATE_DIR = ROOT_DIR / "state"
+JOBS_DIR = ROOT_DIR / "jobs"
+ASSETS_DIR = ROOT_DIR / "assets"
+BRAND_DIR = ASSETS_DIR / "brand"
+FONTS_DIR = ASSETS_DIR / "fonts"
+
+for _d in (CONFIG_DIR, ENGINE_DIR, SCRIPTS_DIR, STATE_DIR, JOBS_DIR, ASSETS_DIR, BRAND_DIR, FONTS_DIR):
+    _d.mkdir(parents=True, exist_ok=True)
+
+STORY_BANK_JSON = STATE_DIR / "story_bank.json"
+VN_WATCHLIST_JSON = STATE_DIR / "vn_watchlist.json"
+REGISTRY_VIDEOS_JSON = STATE_DIR / "registry_videos.json"
+PLAYLIST_CACHE_JSON = STATE_DIR / "playlist_cache.json"
+GROWTH_INSIGHTS_JSON = STATE_DIR / "growth_insights.json"
+
+# Channel Identity (Pivoted Clean Brand Channel — UCkIJLb15aofJYJPBkdIvdWQ)
+CHANNEL_NAME = os.environ.get("YT_CHANNEL_NAME", "Stille Wendungen")
+CHANNEL_HANDLE = os.environ.get("YT_CHANNEL_HANDLE", "@StilleWendungen")
+CHANNEL_ID = os.environ.get("YT_CHANNEL_ID", "UCkIJLb15aofJYJPBkdIvdWQ")
+CHANNEL_TAGLINE_DE = "WAHRE WENDUNGEN  •  HÖRGESCHICHTEN & LEBENSDRAMEN"
+YT_CATEGORY_ID = "24"  # Entertainment (Hörgeschichten / Drama Storytelling)
+DEFAULT_LANGUAGE = "de"
+MADE_FOR_KIDS = False
+
+# Video Spec (16:9 Cinema 720p @ 24fps — crisp, ~120-195 MB for 12-14 min, renders in 3-5 min on GitHub Actions)
+VIDEO_WIDTH = int(os.environ.get("STORY_VIDEO_WIDTH", "1280"))
+VIDEO_HEIGHT = int(os.environ.get("STORY_VIDEO_HEIGHT", "720"))
+VIDEO_FPS = int(os.environ.get("STORY_VIDEO_FPS", "24"))
+TARGET_MINUTES_DEFAULT = float(os.environ.get("STORY_TARGET_MINUTES", "12.0"))
+MIN_YPP_MIDROLL_SEC = 510.0  # 8:30 hard floor so mid-roll ads are ALWAYS unlocked (> 8:00)
+
+# Pivot Protection: Do NOT notify old off-niche subscribers (171 AntiRap/puzzle subs) during channel pivot!
+# Flip STORY_NOTIFY_SUBSCRIBERS=1 once channel reaches 1,000+ genuine German storytelling subscribers.
+NOTIFY_SUBSCRIBERS = os.environ.get("STORY_NOTIFY_SUBSCRIBERS", "0").strip() in ("1", "true", "yes")
+
+# Cloudflare Workers AI Dedicated Account #2 Free Tier Budget (10,000 neurons/day):
+# 8 Flux scene illustrations + 1 Flux thumbnail = 9 Flux imgs/video x ~173 neurons = ~1,557 neurons/video.
+# At 4 Long videos/day -> only ~6,228 / 10,000 neurons/day (~38% free daily headroom!).
+# Remaining scenes per video use aesthetic-filtered real European CC0 photography (0 neurons!).
+MAX_FLUX_SCENES_PER_VIDEO = int(os.environ.get("STORY_MAX_FLUX_SCENES", "8"))
+
+# 4 Core German DACH Pillars -> 4 YouTube Playlists (High-RPM 35-65 Audience)
+PILLAR_CONFIG: dict[str, dict[str, object]] = {
+    "arbeitsplatz": {
+        "playlist_title": "Büro, Karriere & Stille Gerechtigkeit",
+        "playlist_desc": "Packende Hörgeschichten über Bürointrigen, unterschätzte Mitarbeiter, Karriere-Sabotage und kluge, legale Wendungen am Arbeitsplatz.",
+        "eyebrow_de": "BÜRO & KARRIERE",
+        "lead_grad": ((255, 255, 255), (206, 218, 234)),
+        "accent_grad": ((186, 230, 253), (14, 165, 233)),
+        "tape_bg": (56, 189, 248),
+        "tape_fg": (7, 14, 26),
+        "tint": (6, 12, 22),
+        "mood_key": "d_minor_tension",
+        "particle": "rain",
+    },
+    "familie_erbe": {
+        "playlist_title": "Familie, Erbe & Verborgene Wahrheiten",
+        "playlist_desc": "Emotionale Familiendramen rund um Testament, Notartermine, Familiengeheimnisse und späte Gerechtigkeit im deutschsprachigen Raum.",
+        "eyebrow_de": "FAMILIE & ERBE",
+        "lead_grad": ((255, 251, 235), (226, 214, 192)),
+        "accent_grad": ((254, 243, 180), (245, 168, 28)),
+        "tape_bg": (250, 204, 21),
+        "tape_fg": (12, 10, 8),
+        "tint": (14, 10, 8),
+        "mood_key": "a_minor_melancholy",
+        "particle": "dust",
+    },
+    "ehe_verrat": {
+        "playlist_title": "Liebe, Verrat & Der Moment Der Wahrheit",
+        "playlist_desc": "Tiefgründige Lebensgeschichten über gebrochenes Vertrauen, Schwiegermutter-Konflikte, leisen Abschied und einen starken Neuanfang.",
+        "eyebrow_de": "LIEBE & VERRAT",
+        "lead_grad": ((255, 255, 255), (222, 218, 228)),
+        "accent_grad": ((255, 130, 152), (225, 29, 72)),
+        "tape_bg": (225, 29, 72),
+        "tape_fg": (255, 255, 255),
+        "tint": (13, 8, 15),
+        "mood_key": "c_minor_drama",
+        "particle": "bokeh",
+    },
+    "nachbarschaft_alltag": {
+        "playlist_title": "Alltag, Nachbarn & Unerwartetes Karma",
+        "playlist_desc": "Geschichten mitten aus dem deutschen Alltag: arrogante Nachbarn, gierige Vermieter, leise Helden und unerwartetes Karma.",
+        "eyebrow_de": "ALLTAG & KARMA",
+        "lead_grad": ((255, 255, 255), (212, 228, 220)),
+        "accent_grad": ((167, 243, 208), (16, 185, 129)),
+        "tape_bg": (52, 211, 153),
+        "tape_fg": (6, 18, 14),
+        "tint": (6, 14, 12),
+        "mood_key": "e_minor_reflective",
+        "particle": "snow",
+    },
+}
+
+PILLAR_ORDER = ["arbeitsplatz", "familie_erbe", "ehe_verrat", "nachbarschaft_alltag"]
+
+# Verified Native German (DACH) Edge-TTS Multi-Voice Ensembles (0$ Free, Checked Live)
+VOICE_CASTS: list[dict[str, str]] = [
+    {
+        "id": "de_classic_warm",
+        "narrator": "de-DE-TanjaNeural",
+        "male": "de-DE-ChristophNeural",
+        "female": "de-AT-IngridNeural",
+        "rate_narrator": "-3%",
+        "rate_dialogue": "+0%",
+    },
+    {
+        "id": "de_deep_male",
+        "narrator": "de-DE-ChristophNeural",
+        "male": "de-AT-JonasNeural",
+        "female": "de-DE-TanjaNeural",
+        "rate_narrator": "-4%",
+        "rate_dialogue": "+1%",
+    },
+    {
+        "id": "dach_austrian_story",
+        "narrator": "de-AT-IngridNeural",
+        "male": "de-DE-ChristophNeural",
+        "female": "de-CH-LeniNeural",
+        "rate_narrator": "-2%",
+        "rate_dialogue": "+0%",
+    },
+    {
+        "id": "dach_swiss_crisp",
+        "narrator": "de-CH-LeniNeural",
+        "male": "de-CH-JanNeural",
+        "female": "de-DE-TanjaNeural",
+        "rate_narrator": "-3%",
+        "rate_dialogue": "+0%",
+    },
+]
+
+# 4 Rotating European Visual Art Styles (Eliminates "Factory Template" Risk for YPP)
+ART_STYLES: list[dict[str, str]] = [
+    {
+        "id": "oil_european",
+        "name": "Warm European Oil Illustration",
+        "prompt_suffix": (
+            "expressive modern European editorial oil painting illustration, warm moody Rembrandt window lighting, "
+            "rich painterly brushwork, atmospheric depth, subtle warm amber and deep slate shadows, wide 16:9 cinema composition, "
+            "strictly zero text, no words, no letters, no numbers, no watermark, no speech bubbles"
+        ),
+    },
+    {
+        "id": "noir_cinema",
+        "name": "Neo-Noir European Cinema",
+        "prompt_suffix": (
+            "cinematic neo-noir European drama film still, dramatic low-key lighting, cool slate blue shadows with warm practical lamp glow, "
+            "shallow depth of field 50mm lens, refined realistic atmosphere, wide 16:9 cinema frame, "
+            "strictly zero text, no words, no letters, no numbers, no watermark, no subtitles"
+        ),
+    },
+    {
+        "id": "watercolor_ink",
+        "name": "Graphic Novel Watercolor & Ink",
+        "prompt_suffix": (
+            "sophisticated Franco-German graphic novel illustration, delicate ink linework with moody atmospheric watercolor washes, "
+            "refined muted palette with dramatic golden light accents, wide 16:9 storytelling scene, "
+            "strictly zero text, no words, no letters, no numbers, no watermark, no comic panels"
+        ),
+    },
+    {
+        "id": "film_35mm",
+        "name": "35mm Prestige TV Drama",
+        "prompt_suffix": (
+            "prestige European television drama cinematography, authentic 35mm film grain, overcast natural northern European light, "
+            "expressive candid body language, realistic German architectural interior or street, wide 16:9 frame, "
+            "strictly zero text, no words, no letters, no numbers, no watermark, no logos"
+        ),
+    },
+]
+
+# 4 Editorial v7 Thumbnail Styles (Deterministic rotation by episode index % 4)
+THUMBNAIL_STYLES = ["cinema_gradient", "vox_highlight", "magazine_left", "clean_duo"]
+
+# 4-Slot Daily DACH Prime-Time Schedule (CET/CEST = UTC+1/+2)
+# EVERY slot uses a DIFFERENT Pillar, Art Style, Thumbnail Style, Voice Cast, Music Key & Particle Atmosphere!
+# Quota (4 Long/day): 4 x (1,600 upload + 50 thumb + 50 playlist + 50 comment + 400 SRT) = 8,600 / 10,000 units/day!
+# Cloudflare AI Budget: 4 x 6 Flux images x ~173 neurons = ~4,152 / 10,000 free neurons/day!
+DAILY_SLOTS_4 = [
+    {
+        "slot": 1,
+        "time_utc": "06:30",
+        "label_de": "07:30 CET / 08:30 CEST",
+        "label_vn": "13:30 GMT+7",
+        "pillar": "arbeitsplatz",
+        "audience_wave": "DACH Morning Commute (Bahn / Auto)",
+    },
+    {
+        "slot": 2,
+        "time_utc": "11:00",
+        "label_de": "12:00 CET / 13:00 CEST",
+        "label_vn": "18:00 GMT+7",
+        "pillar": "familie_erbe",
+        "audience_wave": "DACH Lunch Break & Home Listening",
+    },
+    {
+        "slot": 3,
+        "time_utc": "16:00",
+        "label_de": "17:00 CET / 18:00 CEST",
+        "label_vn": "23:00 GMT+7",
+        "pillar": "ehe_verrat",
+        "audience_wave": "DACH Prime Evening Commute & Dinner (#1 Peak)",
+    },
+    {
+        "slot": 4,
+        "time_utc": "19:30",
+        "label_de": "20:30 CET / 21:30 CEST",
+        "label_vn": "02:30 GMT+7 (+1)",
+        "pillar": "nachbarschaft_alltag",
+        "audience_wave": "DACH Late-Evening Sofa & Bedtime Audio (#2 Peak)",
+    },
+]
+
+# Safe Warm-up Ramp (controlled via GitHub Repo Variable STORY_WARMUP_STAGE)
+WARMUP_ACTIVE_SLOTS = {
+    "paused": [],             # Cooldown / pre-OAuth hold -> skips gracefully (0 quota)
+    "warmup1": [3],           # Days 1-5:   1 Long/day (Prime Evening) -> 2,150 units/day
+    "warmup2": [2, 3],        # Days 6-12:  2 Long/day -> 4,300 units/day
+    "warmup3": [1, 3, 4],     # Days 13-20: 3 Long/day -> 6,450 units/day
+    "full": [1, 2, 3, 4],     # Day 21+:    4 Long/day -> 8,600 / 10,000 units/day!
+}
+
+# Gemini Free Tier Verified Models (from global gemini-api-keys skill)
+GEMINI_MODELS = [
+    "gemini-3.5-flash",
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview",
+]
+LOCAL_GEMINI_KEY_IDS = ["key_10", "key_11", "key_13", "key_09", "key_02"]
+
+# Anti-AI Slop & Brand Safety Guards (German + General)
+GERMAN_AI_CLICHES = [
+    "tauchen wir ein",
+    "willkommen zurück auf meinem kanal",
+    "hallo zusammen und herzlich willkommen",
+    "vergiss nicht zu abonnieren",
+    "in der heutigen geschichte werden wir",
+    "wie ein leuchtfeuer der hoffnung",
+    "ein zeugnis dafür",
+    "ein faszinierendes kapitel",
+    "schnall dich an",
+    "zusammenfassend lässt sich sagen",
+    "im reich der",
+]
+
+AD_UNSAFE_TERMS = [
+    "selbstmord",
+    "suizid",
+    "umbringen",
+    "vergewaltigung",
+    "mordwaffe",
+    "blutbad",
+    "folter",
+    "drogendealer",
+    "kokain",
+    "heroin",
+    "pornografie",
+    "pädophil",
+    "nazi",
+    "hitler",
+    "terroranschlag",
+    "for kids",
+    "für kinder",
+    "kinderlied",
+]
+
+
+def find_font_path(filename: str) -> Path:
+    p = FONTS_DIR / filename
+    if p.exists():
+        return p
+    fallback = FONTS_DIR / "BeVietnamPro-ExtraBold.ttf"
+    if fallback.exists():
+        return fallback
+    raise FileNotFoundError(f"Font not found: {p}")

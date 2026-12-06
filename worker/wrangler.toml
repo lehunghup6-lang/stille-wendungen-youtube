@@ -1,0 +1,6 @@
+name = "stille-wendungen-cron"
+main = "stille_cron.js"
+compatibility_date = "2025-11-01"
+
+[triggers]
+crons = ["0,30 * * * *"]
