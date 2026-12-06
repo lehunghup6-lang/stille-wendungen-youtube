@@ -1,1 +1,20 @@
-{"episode_counter": 0, "videos": []}
+{
+  "episode_counter": 1,
+  "videos": [
+    {
+      "video_id": "lkwpPlzaBug",
+      "url": "https://www.youtube.com/watch?v=lkwpPlzaBug",
+      "published_at": "2026-12-06T07:19:46.956395+00:00",
+      "pillar": "arbeitsplatz",
+      "title_de": "SAP-Verrat: 11 Jahre Loyalität gegen 4 Minuten Kalkül",
+      "thumbnail_hook_de": "SAP PROTOKOLL",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_classic_warm",
+      "source_motif": "In einer Stuttgarter Automobil-Zulieferfirma schiebt der Hauptabteilungsleiter die Schuld für einen schweren Millionenverlust auf den treuesten Ingenieur – bis dieser das originale Revisionsprotokoll vorlegt.",
+      "duration_sec": 830.33,
+      "qc_score": 100,
+      "notify_subscribers": false
+    }
+  ]
+}

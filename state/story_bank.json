@@ -232,8 +232,10 @@
       "Akt 5: Der Chef wird fristlos entlassen, und der Ingenieur erhält die Leitung der Entwicklungsabteilung übertragen."
     ],
     "conflict_motif": "In einer Stuttgarter Automobil-Zulieferfirma schiebt der Hauptabteilungsleiter die Schuld für einen schweren Millionenverlust auf den treuesten Ingenieur – bis dieser das originale Revisionsprotokoll vorlegt.",
-    "status": "new",
-    "added_at": "2026-12-06T06:14:47.641081+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T06:14:47.641081+00:00",
+    "used_at": "2026-12-06T07:19:46.957035+00:00",
+    "video_id": "lkwpPlzaBug"
   },
   {
     "id": "scout_1796537687_2",
