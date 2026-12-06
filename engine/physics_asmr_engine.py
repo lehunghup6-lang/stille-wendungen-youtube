@@ -792,8 +792,16 @@ def _gen_gravity_orbit_swarm(n_frames: int, pal: dict[str, Any], seed: int, audi
             ax += dx * inv_d * f_pull - dy * inv_d * (f_pull * 0.42)
             ay += dy * inv_d * f_pull + dx * inv_d * (f_pull * 0.42)
 
-        vx = (vx + ax * dt) * 0.986
-        vy = (vy + ay * dt) * 0.986
+        vx = (vx + ax * dt) * 0.990
+        vy = (vy + ay * dt) * 0.990
+        # Gentle periodic re-bloom so particles never collapse into a tight clump over 3+ min acts!
+        if f > 0 and f % 12 == 0:
+            r_idx = (f // 12 * 13) % n_pt
+            sl = slice(r_idx, min(n_pt, r_idx + 12))
+            px[sl] = rng.uniform(70, SIM_W - 70, px[sl].shape).astype(np.float32)
+            py[sl] = rng.uniform(56, SIM_H - 74, py[sl].shape).astype(np.float32)
+            vx[sl] = rng.uniform(-75, 75, vx[sl].shape).astype(np.float32)
+            vy[sl] = rng.uniform(-75, 75, vy[sl].shape).astype(np.float32)
         px = np.clip(px + vx * dt, 24.0, SIM_W - 24.0)
         py = np.clip(py + vy * dt, 24.0, SIM_H - 64.0)
 
