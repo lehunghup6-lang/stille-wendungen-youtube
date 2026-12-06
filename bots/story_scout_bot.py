@@ -57,6 +57,12 @@ if hasattr(sys.stdout, "reconfigure"):
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
+NEWS_CHANNEL_RX = re.compile(
+    r"(?:\bard\b|\bzdf\b|\bwdr\b|\bndr\b|\bmdr\b|\bswr\b|\bbr24\b|tagesschau|hessenschau|marktcheck|"
+    r"\bvtv\b|\bhtv\b|\bbbc\b|\bcnn\b|\bnews\b|nachrichten|aktuelle stunde|spiegel tv|stern tv)",
+    re.IGNORECASE,
+)
+
 # Filter out supernatural/horror/fantasy/sleep-history/clickbait topics that break our realistic DACH drama brand
 OFF_NICHE_RX = re.compile(
     r"(?:trùng sinh|xuyên không|tu tiên|linh dị|ma quỷ|cương thi|tổng tài ác ma|hệ thống|dị năng|"
@@ -351,6 +357,8 @@ def discover_new_channels(wl: dict[str, Any], max_promote: int = 5) -> list[dict
                 m.group(1),
             ):
                 cname, cid = vm.group(1), vm.group(2)
+                if NEWS_CHANNEL_RX.search(cname):
+                    continue
                 if cid not in existing_ids and cid not in candidates:
                     candidates[cid] = {"channel_id": cid, "name": cname, "group": grp, "active": True}
         except Exception:
