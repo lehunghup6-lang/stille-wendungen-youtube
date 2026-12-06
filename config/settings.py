@@ -73,10 +73,11 @@ YT_CATEGORY_ID = "24"  # Entertainment (Hörgeschichten / Drama Storytelling)
 DEFAULT_LANGUAGE = "de"
 MADE_FOR_KIDS = False
 
-# Video Spec (16:9 Cinema 720p @ 24fps — crisp, ~120-195 MB for 12-14 min, renders in 3-5 min on GitHub Actions)
+# Video Spec (16:9 HD 720p @ 30fps — Living Physics/Arcade ASMR + Story HUD, 0% static AI slideshow!)
 VIDEO_WIDTH = int(os.environ.get("STORY_VIDEO_WIDTH", "1280"))
 VIDEO_HEIGHT = int(os.environ.get("STORY_VIDEO_HEIGHT", "720"))
-VIDEO_FPS = int(os.environ.get("STORY_VIDEO_FPS", "24"))
+VIDEO_FPS = int(os.environ.get("STORY_VIDEO_FPS", "30"))
+VISUAL_MODE = os.environ.get("STORY_VISUAL_MODE", "physics_asmr_hud").strip().lower()
 TARGET_MINUTES_DEFAULT = float(os.environ.get("STORY_TARGET_MINUTES", "12.0"))
 MIN_YPP_MIDROLL_SEC = 510.0  # 8:30 hard floor so mid-roll ads are ALWAYS unlocked (> 8:00)
 

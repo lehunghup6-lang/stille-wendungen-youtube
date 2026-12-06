@@ -227,8 +227,8 @@ Bewerte ehrlich (0-100):
 3. `human_naturalness`: Klingt das Deutsch authentisch, lebendig und menschlich (KEIN KI-Slop)? (0-100)
 4. `dach_authenticity`: Wirken Schauplatz, Dialoge und rechtliche Wendung glaubwürdig für Deutschland/Österreich/Schweiz? (0-100)
 5. `needs_title_or_hook_fix`: true/false (nur true wenn Titel/Thumbnail-Text schwach, zu lang oder zu ähnlich sind)
-6. `better_title_de`: Optional besserer deutscher Titel (45-68 Zeichen) falls nötig, sonst ""
-7. `better_thumbnail_hook_de`: Optional besserer 2-4 Wörter Thumbnail-Text (MAX 24 Zeichen, komplett anders als Titel) falls nötig, sonst ""
+6. `better_title_de`: Optional besserer deutscher Titel (45-68 Zeichen, 100 % fehlerfreie deutsche Rechtschreibung!) falls nötig, sonst ""
+7. `better_thumbnail_hook_de`: Optional besserer 2-4 Wörter Thumbnail-Text (MAX 24 Zeichen, 100 % fehlerfreie deutsche Rechtschreibung z. B. RACHE nicht RÄCHE, komplett anders als Titel) falls nötig, sonst ""
 8. `better_first_segment_de`: Optional schärferer Cold-Open-Eröffnungssatz falls der Anfang schwach/passiv ist, sonst ""
 9. `issues`: Liste konkreter Kritikpunkte (max 4)
 
@@ -501,16 +501,17 @@ def audit_final_video(
     }
     if qc_sheet_path.exists():
         prompt = f"""
-You are a YouTube YPP Broadcast Quality & Anti-AI Slop Inspector reviewing a 3x3 Contact Sheet of 9 evenly spaced frames from a 16:9 German storytelling video titled "{script.get('title_de')}".
+You are a YouTube YPP Broadcast Quality & Anti-AI Slop Inspector reviewing a 3x3 Contact Sheet of 9 evenly spaced frames from a 16:9 30fps German Audio-Storytelling video titled "{script.get('title_de')}".
+NOTE: This studio intentionally uses custom real-time 30fps procedural ASMR physics/arcade simulations (e.g. Territory Color Clash, Neon Brick Breaker, Concentric Neon Rings, Marble Peg Cascade, Harmonic Pendulum Wave, Gravity Orbit Swarm) paired with a frosted-glass Story Chapter HUD and bottom German subtitles — NOT static AI image slideshows!
 
 Inspect ALL 9 tiles carefully and return EXACT JSON:
 {{
-  "score": 0-100 integer overall video visual quality score,
-  "is_static_slideshow": true if almost all 9 frames show the exact same static image else false,
-  "has_color_tint_bug": true if frames have broken purple/magenta/neon green YUV color corruption else false,
-  "has_watermark_or_gibberish": true if obvious stock watermarks or AI gibberish text clutter scenes else false,
-  "subtitles_legible": true if bottom German subtitles look crisp, centered, and readable else false,
-  "visual_variety_score": 0-100 integer measuring visual richness & scene diversity across the 9 timestamps,
+  "score": 0-100 integer overall broadcast visual quality, polish & motion progression score,
+  "is_static_slideshow": true ONLY if the physics game/simulation is completely frozen identical pixels across all 9 frames else false,
+  "has_color_tint_bug": true if frames have broken magenta/green YUV corruption else false,
+  "has_watermark_or_gibberish": true if unintended watermarks or garbled text glitches clutter the screen else false,
+  "subtitles_legible": true if bottom German subtitles and top Chapter HUD are crisp, unobstructed, and readable else false,
+  "visual_variety_score": 0-100 integer measuring dynamic physics progression, act transitions, clean aesthetics & polish across the 9 timestamps,
   "issues": ["short issue strings, empty if clean"],
   "verdict": "1 sentence overall visual verdict"
 }}

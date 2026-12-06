@@ -35,8 +35,10 @@ from config.settings import (
     VIDEO_FPS,
     VIDEO_HEIGHT,
     VIDEO_WIDTH,
+    VISUAL_MODE,
     find_font_path,
 )
+from engine.physics_asmr_engine import PHYSICS_WORLDS, build_chapter_hud_png
 
 USER_AGENT = "StilleWendungenVisualEngine/1.0 (https://github.com/lehunghup6-lang)"
 FLUX_MODEL = "@cf/black-forest-labs/flux-1-schnell"
@@ -482,8 +484,86 @@ def prepare_all_visuals(script: dict[str, Any], timeline: dict[str, Any], job_di
     pcfg = PILLAR_CONFIG.get(pillar, PILLAR_CONFIG["arbeitsplatz"])
     art_suffix = (script.get("art_style") or {}).get("prompt_suffix", "")
     char_bible = script.get("character_bible_en", "")
-    scenes = script["scenes"]
+    scenes = script.get("scenes") or []
     ep_idx = int(script.get("episode_index", 0))
+
+    # ZERO-SLIDESHOW LIVING MOTION MODE (Default): 30fps Procedural ASMR Physics/Game Worlds + Story HUD!
+    # Spends ONLY 1 Cloudflare Flux image per video (~173 neurons) strictly on the 16:9 Editorial Thumbnail!
+    if VISUAL_MODE == "physics_asmr_hud":
+        chapters = timeline.get("chapters") or []
+        total_ch = max(1, len(chapters))
+        w_primary = PHYSICS_WORLDS[ep_idx % len(PHYSICS_WORLDS)]
+        w_climax = PHYSICS_WORLDS[(ep_idx + 2) % len(PHYSICS_WORLDS)]
+        calm_pool = [w for w in PHYSICS_WORLDS if w["id"] in ("harmonic_pendulum_wave", "gravity_orbit_swarm")]
+        w_outro = calm_pool[ep_idx % len(calm_pool)]
+        if w_outro["id"] == w_climax["id"]:
+            w_outro = calm_pool[(ep_idx + 1) % len(calm_pool)]
+
+        chapter_worlds: dict[str, dict[str, str]] = {}
+        chapter_huds: dict[str, str] = {}
+        chapter_cards: dict[int, str] = {}
+
+        for ch in chapters:
+            cidx = int(ch["chapter_idx"])
+            if total_ch <= 2:
+                w = w_primary if cidx == 0 else w_climax
+            else:
+                if cidx <= 1:
+                    w = w_primary
+                elif cidx <= 3:
+                    w = w_climax
+                else:
+                    w = w_outro
+            chapter_worlds[str(cidx)] = w
+            hud_p = vis_dir / f"hud_ch_{cidx + 1:02d}.png"
+            build_chapter_hud_png(cidx, total_ch, str(ch.get("title_de", f"Kapitel {cidx + 1}")), pillar, w["name"], hud_p)
+            chapter_huds[str(cidx)] = str(hud_p)
+            if cidx > 0:
+                cp = vis_dir / f"chapter_{cidx + 1:02d}.png"
+                build_chapter_card(cidx + 1, str(ch["title_de"]), pillar, cp)
+                chapter_cards[cidx] = str(cp)
+
+        # Build 1 crisp Flux hero image strictly for Editorial v7.2 Thumbnail (~173 neurons total!)
+        thumb_raw = vis_dir / "thumbnail_raw.jpg"
+        thumb_prompt = (
+            f"{script.get('thumbnail_prompt_en', (scenes[0].get('prompt_en', '') if scenes else ''))}, "
+            "single dramatic close-up portrait of one protagonist positioned strictly on the right third of a wide 16:9 frame, "
+            "dark moody out-of-focus atmospheric background filling the entire left half, "
+            "full-bleed edge-to-edge European prestige cinema photography, high-contrast warm and cool rim lighting, "
+            "strictly NO split screen, NO second face, NO white border, NO frame, NO comic panel, strictly zero text, no letters, no watermark"
+        )
+        flux_used = 0
+        thumb_src = "cloudflare_flux"
+        if generate_cloudflare_flux(thumb_prompt, thumb_raw, steps=4):
+            flux_used = 1
+        elif fetch_pollinations_fallback(thumb_prompt, thumb_raw, seed=900 + ep_idx):
+            thumb_src = "pollinations_flux"
+        else:
+            _render_procedural_mood_backdrop(thumb_raw, pcfg["tint"], seed=900 + ep_idx)
+            thumb_src = "procedural_backdrop"
+
+        manifest = {
+            "visual_mode": "physics_asmr_hud",
+            "primary_world": w_primary["id"],
+            "climax_world": w_climax["id"],
+            "outro_world": w_outro["id"],
+            "chapter_worlds": chapter_worlds,
+            "chapter_huds": chapter_huds,
+            "chapter_cards": chapter_cards,
+            "flux_images_used": flux_used,
+            "cc0_photos_used": 0,
+            "estimated_cf_neurons": flux_used * 173,
+            "thumbnail_raw": str(thumb_raw),
+            "thumbnail_raw_source": thumb_src,
+            "scenes": {},
+        }
+        (vis_dir / "visuals_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(
+            f"  [Visual] Ready (30fps Physics ASMR + Story HUD)! Worlds={w_primary['id']} -> {w_climax['id']} -> {w_outro['id']} | "
+            f"Flux={flux_used} (~{flux_used * 173} neurons, Thumbnail-only!).",
+            flush=True,
+        )
+        return manifest
 
     # Pick evenly spaced key scene indices for Cloudflare Flux AI (strictly capped at MAX_FLUX_SCENES_PER_VIDEO!)
     n_scenes = len(scenes)

@@ -1,30 +1,34 @@
-"""Stage 5 — Ultra-Fast FFmpeg Native 16:9 Cinema Renderer (1280x720 @ 24fps, 3-5 min for a 14-min Video!).
+"""Stage 5 — Ultra-Fast 30fps Living Physics/Arcade ASMR + Story HUD Master Renderer (0% Static Slideshow!).
 
-Engineering architecture built specifically for GitHub Actions `ubuntu-latest` (4 vCPU, 16GB RAM):
-  1. Never renders 20,000+ frames via Python PIL! Instead, each scene (45-60s) is rendered natively in C
-     via FFmpeg `zoompan` (alternating zoom-in, zoom-out, pan-left, pan-right) at 24fps.
-  2. Inserts clean 2.4s Prestige Chapter Cards at each Act break (natural Pattern Interrupts & Mid-roll cues).
-  3. Concatenates all scene & chapter clips seamlessly (zero re-sync drift against Audio Master Clock).
-  4. Final single-pass master composite adds:
-       - Looped 8-second procedural particle overlay (`rain / dust / bokeh / snow`) via `screen` blend
-       - Subtle bottom cinema gradient + audio-reactive ambient waveform strip (`showwaves`)
-       - Crisp 1-line German `.ass` subtitles burned cleanly in bottom safe zone
-       - Thin champagne-gold story progress bar along bottom edge
-       - `-map_metadata -1` (strips render fingerprints) + `+faststart` + `yuv420p`
-  5. Zero Windows `stderr=subprocess.PIPE` deadlocks (redirects cleanly to log file).
+Engineering architecture built for both Windows & Ubuntu GitHub Actions (4 vCPU, 16 GB RAM):
+  1. Computes exact 30fps Audio RMS envelope from `audio_master.wav` so all Physics Worlds pulse
+     organically in sync with German multi-voice narration & procedural piano score!
+  2. Renders each Act (Kapitel 1..5) in parallel across 4 CPU processes via `ProcessPoolExecutor`
+     using 3 escalating 30fps Physics/Arcade ASMR Worlds (Rising Tension -> Climax Twist -> Calm Outro)
+     with native 1280x720 frosted-glass Story HUD headers.
+  3. Interleaves 2.4s Prestige Chapter Cards between Acts as natural Pattern Interrupts & Mid-roll cues.
+  4. Final master composite pass adds:
+       - Subtle bottom-left live audio-reactive glowing waveform (`showwaves`)
+       - Animated champagne-gold story progress bar along bottom edge
+       - High-contrast 1-line German `.ass` subtitles (`Be Vietnam Pro`, size 35)
+       - Strict broadcast output: 1280x720 @ 30fps CFR, `yuv420p` TV range, AAC 192k 48kHz stereo,
+         `+faststart`, `-map_metadata -1` (strips render tool metadata).
 """
 from __future__ import annotations
 
-import json
 import os
 import subprocess
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+from scipy.io import wavfile
+
 from config.settings import FONTS_DIR, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH
+from engine.physics_asmr_engine import render_physics_act_clip
 
 _LOG_LOCK = threading.Lock()
 
@@ -42,53 +46,27 @@ def _run_ffmpeg(cmd: list[str], log_path: Path) -> None:
 
 
 def _escape_ffmpeg_path(p: Path) -> str:
-    # Escape backslashes & colons safely for FFmpeg libass filter on Windows and Linux
     s = str(p.resolve()).replace("\\", "/")
     s = s.replace(":", "\\:")
     s = s.replace("'", "\\'")
     return s
 
 
-def _render_scene_clip(
-    img_path: Path,
-    dur_sec: float,
-    motion_idx: int,
-    out_mp4: Path,
-    log_path: Path,
-) -> Path:
-    """Render 1 smooth 24fps Ken Burns 16:9 scene clip natively in FFmpeg."""
-    n_frames = max(VIDEO_FPS, int(round(dur_sec * VIDEO_FPS)))
-    # Pre-upscale slightly to 1600x900 before zoompan so sub-pixel motion stays razor sharp with zero jitter
-    m = motion_idx % 4
-    if m == 0:  # Slow zoom-in center
-        zp = f"z='1.0+0.12*(on/{n_frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-    elif m == 1:  # Slow zoom-out center
-        zp = f"z='1.12-0.12*(on/{n_frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-    elif m == 2:  # Smooth pan left -> right at gentle 1.10x zoom
-        zp = f"z='1.10':x='(iw-iw/zoom)*(on/{n_frames})':y='ih/2-(ih/zoom/2)'"
-    else:  # Smooth pan right -> left at gentle 1.10x zoom
-        zp = f"z='1.10':x='(iw-iw/zoom)*(1-on/{n_frames})':y='ih/2-(ih/zoom/2)'"
-
-    fade_in = "fade=t=in:st=0:d=0.45"
-    fade_out_st = max(0.2, dur_sec - 0.45)
-    fade_out = f"fade=t=out:st={fade_out_st:.3f}:d=0.45"
-
-    vf = (
-        f"scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900,"
-        f"zoompan={zp}:d={n_frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS},"
-        f"{fade_in},{fade_out},format=yuv420p"
-    )
-    cmd = [
-        "ffmpeg", "-y", "-hide_banner", "-loglevel", "warning",
-        "-i", str(img_path),
-        "-vf", vf,
-        "-t", f"{dur_sec:.3f}",
-        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "19", "-threads", "1",
-        "-pix_fmt", "yuv420p", "-an",
-        str(out_mp4),
-    ]
-    _run_ffmpeg(cmd, log_path)
-    return out_mp4
+def _extract_audio_envelope(wav_path: Path, fps: int = VIDEO_FPS) -> np.ndarray:
+    """Compute normalized [0..1] per-frame audio RMS envelope for reactive physics pulsing."""
+    sr, data = wavfile.read(str(wav_path))
+    arr = data.astype(np.float32) / 32768.0
+    if arr.ndim == 2:
+        arr = arr.mean(axis=1)
+    hop = max(1, int(round(sr / float(fps))))
+    n_frames = max(1, arr.size // hop)
+    blocks = arr[: n_frames * hop].reshape(n_frames, hop)
+    rms = np.sqrt(np.mean(blocks * blocks, axis=1) + 1e-10)
+    p95 = float(np.percentile(rms, 95)) if rms.size else 0.1
+    env = np.clip(rms / max(0.02, p95), 0.0, 1.0)
+    # Smooth envelope slightly so pulse feels silky rather than jittery
+    kernel = np.array([0.15, 0.25, 0.30, 0.20, 0.10], dtype=np.float32)
+    return np.convolve(env, kernel, mode="same").astype(np.float32)
 
 
 def _render_chapter_card_clip(card_png: Path, dur_sec: float, out_mp4: Path, log_path: Path) -> Path:
@@ -103,11 +81,26 @@ def _render_chapter_card_clip(card_png: Path, dur_sec: float, out_mp4: Path, log
         "-t", f"{dur_sec:.3f}",
         "-vf", vf,
         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "19", "-threads", "1",
-        "-pix_fmt", "yuv420p", "-an",
+        "-pix_fmt", "yuv420p", "-color_range", "tv", "-an",
         str(out_mp4),
     ]
     _run_ffmpeg(cmd, log_path)
     return out_mp4
+
+
+def _physics_worker_task(args: tuple[str, str, float, int, str, list[float], str | None]) -> str:
+    """Top-level picklable worker for ProcessPoolExecutor (Windows spawn + Linux fork safe)."""
+    world_id, pillar, dur_sec, seed, out_mp4_str, env_slice, hud_str = args
+    render_physics_act_clip(
+        world_id=world_id,
+        pillar=pillar,
+        dur_sec=dur_sec,
+        seed=seed,
+        out_mp4=Path(out_mp4_str),
+        audio_env=env_slice,
+        hud_png=Path(hud_str) if hud_str else None,
+    )
+    return out_mp4_str
 
 
 def render_story_video_16x9(
@@ -116,7 +109,7 @@ def render_story_video_16x9(
     visuals: dict[str, Any],
     job_dir: Path,
 ) -> Path:
-    """Build final broadcast-ready 16:9 MP4 synced to exact Audio Master Clock."""
+    """Build final broadcast-ready 16:9 30fps Living Physics ASMR + Story HUD MP4 synced to Audio Master Clock."""
     t_start = time.time()
     clips_dir = job_dir / "clips"
     clips_dir.mkdir(parents=True, exist_ok=True)
@@ -125,75 +118,120 @@ def render_story_video_16x9(
         log_path.unlink()
 
     total_dur = float(timeline["duration_sec"])
-    scene_files = visuals["scenes"]
+    master_wav = Path(timeline["master_wav"])
+    ass_path = Path(timeline["ass_path"])
+    pillar = str(script.get("pillar", "familie_erbe"))
+    ep_idx = int(script.get("episode_index", 0))
+
+    full_env = _extract_audio_envelope(master_wav, fps=VIDEO_FPS)
+    chapters = timeline.get("chapters") or []
     chapter_cards = visuals.get("chapter_cards") or {}
+    chapter_worlds = visuals.get("chapter_worlds") or {}
+    chapter_huds = visuals.get("chapter_huds") or {}
 
-    # Build flat ordered timeline pieces (interleaving Chapter Cards cleanly with Scene spans!)
-    card_windows: list[tuple[float, float, int]] = []
-    for ch in timeline["chapters"]:
-        if ch.get("card_start_sec") is not None and ch.get("card_end_sec") is not None:
-            card_windows.append((float(ch["card_start_sec"]), float(ch["card_end_sec"]), int(ch["chapter_idx"])))
-    card_windows.sort(key=lambda x: x[0])
-
-    raw_spans = list(timeline["scene_spans"])
+    # Build exact ordered timeline of Prestige Chapter Cards + 30fps Living Physics Acts
     ordered_pieces: list[dict[str, Any]] = []
-    for sp in raw_spans:
-        s0, s1 = float(sp["start_sec"]), float(sp["end_sec"])
-        s_idx = int(sp["scene_idx"])
-        # Split scene span if a chapter card falls at its start or inside it
-        cur = s0
-        for cs, ce, cidx in card_windows:
-            if ce <= cur + 0.05 or cs >= s1 - 0.05:
-                continue
-            if cs > cur + 0.15:
-                ordered_pieces.append({"kind": "scene", "scene_idx": s_idx, "dur": cs - cur})
-            if not any(p.get("kind") == "card" and p.get("chapter_idx") == cidx for p in ordered_pieces):
-                ordered_pieces.append({"kind": "card", "chapter_idx": cidx, "dur": ce - cs})
-            cur = max(cur, ce)
-        if s1 - cur > 0.15:
-            ordered_pieces.append({"kind": "scene", "scene_idx": s_idx, "dur": s1 - cur})
+    for i, ch in enumerate(chapters):
+        cidx = int(ch["chapter_idx"])
+        ch_start = float(ch["start_sec"])
+        ch_end = float(chapters[i + 1]["start_sec"]) if (i + 1 < len(chapters)) else total_dur
 
-    # Reconcile total clip duration cleanly with audio master length
+        c_card_s = ch.get("card_start_sec")
+        c_card_e = ch.get("card_end_sec")
+        body_start = ch_start
+        if c_card_s is not None and c_card_e is not None and float(c_card_e) > float(c_card_s) + 0.2:
+            ordered_pieces.append(
+                {
+                    "kind": "card",
+                    "chapter_idx": cidx,
+                    "start_sec": float(c_card_s),
+                    "dur": float(c_card_e) - float(c_card_s),
+                }
+            )
+            body_start = float(c_card_e)
+
+        body_dur = max(1.0, ch_end - body_start)
+        w_meta = chapter_worlds.get(str(cidx)) or chapter_worlds.get(cidx) or {"id": "territory_color_war"}
+        ordered_pieces.append(
+            {
+                "kind": "physics",
+                "chapter_idx": cidx,
+                "world_id": str(w_meta.get("id", "territory_color_war")),
+                "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
+                "start_sec": body_start,
+                "dur": body_dur,
+                "seed": 1000 + ep_idx * 97 + cidx * 17,
+            }
+        )
+
+    # Reconcile exact total length with master audio duration
     sum_dur = sum(p["dur"] for p in ordered_pieces)
     if ordered_pieces and abs(sum_dur - total_dur) > 0.05:
         ordered_pieces[-1]["dur"] = max(1.0, ordered_pieces[-1]["dur"] + (total_dur - sum_dur))
 
-    max_workers = max(1, min(4, os.cpu_count() or 2))
-    print(f"  [Render] Rendering {len(ordered_pieces)} 24fps cinema clips in parallel ({max_workers} workers, {total_dur / 60:.2f} min total)...", flush=True)
-    clip_tasks: list[tuple[int, dict[str, Any], int, Path]] = []
-    scene_motion_counter = 0
+    # Render Chapter Cards quickly via threads, and all heavy 30fps Physics Acts in parallel CPU processes!
+    physics_jobs: list[tuple[int, tuple[str, str, float, int, str, list[float], str | None]]] = []
+    card_jobs: list[tuple[int, Path, float, Path]] = []
+    part_paths: dict[int, Path] = {}
+
     for idx, piece in enumerate(ordered_pieces):
         clip_p = clips_dir / f"part_{idx:03d}.mp4"
-        m_idx = scene_motion_counter
-        if piece["kind"] != "card":
-            scene_motion_counter += 1
-        clip_tasks.append((idx, piece, m_idx, clip_p))
-
-    def _build_one(task: tuple[int, dict[str, Any], int, Path]) -> Path:
-        _idx, piece, m_idx, clip_p = task
+        part_paths[idx] = clip_p
         if piece["kind"] == "card":
             cidx = int(piece["chapter_idx"])
-            card_img = Path(chapter_cards.get(str(cidx)) or chapter_cards.get(cidx) or "")
-            if card_img.exists():
-                return _render_chapter_card_clip(card_img, float(piece["dur"]), clip_p, log_path)
-            first_img = Path(next(iter(scene_files.values()))["path"])
-            return _render_scene_clip(first_img, float(piece["dur"]), m_idx, clip_p, log_path)
-        s_idx = int(piece["scene_idx"])
-        sc_meta = scene_files.get(str(s_idx)) or scene_files.get(s_idx) or next(iter(scene_files.values()))
-        return _render_scene_clip(Path(sc_meta["path"]), float(piece["dur"]), m_idx, clip_p, log_path)
+            c_img = Path(chapter_cards.get(str(cidx)) or chapter_cards.get(cidx) or "")
+            if c_img.exists():
+                card_jobs.append((idx, c_img, float(piece["dur"]), clip_p))
+            else:
+                # Fallback to physics if card missing
+                f0 = max(0, int(piece["start_sec"] * VIDEO_FPS))
+                f1 = max(f0 + 2, min(len(full_env), int((piece["start_sec"] + piece["dur"]) * VIDEO_FPS)))
+                physics_jobs.append((idx, ("harmonic_pendulum_wave", pillar, float(piece["dur"]), 777 + idx, str(clip_p), full_env[f0:f1].tolist(), None)))
+        else:
+            f0 = max(0, int(piece["start_sec"] * VIDEO_FPS))
+            f1 = max(f0 + 2, min(len(full_env), int((piece["start_sec"] + piece["dur"]) * VIDEO_FPS)))
+            physics_jobs.append(
+                (
+                    idx,
+                    (
+                        piece["world_id"],
+                        pillar,
+                        float(piece["dur"]),
+                        int(piece["seed"]),
+                        str(clip_p),
+                        full_env[f0:f1].tolist(),
+                        str(piece["hud_png"]) if piece.get("hud_png") else None,
+                    ),
+                )
+            )
 
-    with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        rendered_paths = list(pool.map(_build_one, clip_tasks))
+    if card_jobs:
+        with ThreadPoolExecutor(max_workers=min(4, len(card_jobs))) as tpool:
+            list(tpool.map(lambda j: _render_chapter_card_clip(j[1], j[2], j[3], log_path), card_jobs))
 
-    concat_lines: list[str] = []
-    for clip_p in rendered_paths:
-        safe_clip = str(clip_p.resolve()).replace("\\", "/").replace("'", "'\\''")
+    max_procs = max(1, min(4, os.cpu_count() or 2, len(physics_jobs)))
+    print(
+        f"  [Render] Simulating {len(physics_jobs)} Living 30fps Physics Acts in parallel "
+        f"({max_procs} CPU processes, {total_dur / 60:.2f} min total)...",
+        flush=True,
+    )
+    t_sim = time.time()
+    if max_procs > 1:
+        with ProcessPoolExecutor(max_workers=max_procs) as ppool:
+            list(ppool.map(_physics_worker_task, [j[1] for j in physics_jobs]))
+    else:
+        for _idx, arg_t in physics_jobs:
+            _physics_worker_task(arg_t)
+    print(f"  [Render] Physics simulation & HD encode done in {time.time() - t_sim:.1f}s!", flush=True)
+
+    # Stream-copy concat all ordered clips
+    concat_lines = []
+    for idx in range(len(ordered_pieces)):
+        safe_clip = str(part_paths[idx].resolve()).replace("\\", "/").replace("'", "'\\''")
         concat_lines.append(f"file '{safe_clip}'")
-
     concat_txt = clips_dir / "concat_list.txt"
     concat_txt.write_text("\n".join(concat_lines) + "\n", encoding="utf-8")
 
-    # Fast stream-copy concat of identical-codec 24fps base video
     base_video = clips_dir / "base_concat.mp4"
     _run_ffmpeg(
         [
@@ -204,24 +242,15 @@ def render_story_video_16x9(
         log_path,
     )
 
-    # Final Master Composite Pass:
-    # Base Video + Screen-Blended Looped Particles + Subtle Audio Waveform + ASS Subtitles + Gold Progress Bar!
+    # Final Master Composite Pass: Audio-Reactive Waveform + Champagne Gold Progress Bar + High-Contrast German ASS Subtitles
     out_mp4 = job_dir / f"{job_dir.name}.mp4"
-    particle_mp4 = Path(visuals["particle_mp4"])
-    master_wav = Path(timeline["master_wav"])
-    ass_path = Path(timeline["ass_path"])
-
     ass_esc = _escape_ffmpeg_path(ass_path)
     fonts_esc = _escape_ffmpeg_path(FONTS_DIR)
 
-    # Subtle reactive audio waveform at bottom-left + animated 4px gold progress bar
-    # CRITICAL: Apply screen blend ONLY on Y luminance plane (c0_mode=screen, c1_expr=A, c2_expr=A)
-    # so U/V chroma planes stay 100% true-to-color (zero magenta YUV shift!) and output strict TV-range yuv420p.
     filter_complex = (
-        f"[0:v][2:v]blend=c0_mode=screen:c0_opacity=0.42:c1_expr=A:c2_expr=A:shortest=1[v_atm];"
-        f"[1:a]showwaves=s=180x28:mode=cline:rate={VIDEO_FPS}:colors=0xE8C26A@0.75:scale=sqrt[wave];"
-        f"[v_atm][wave]overlay=x=36:y={VIDEO_HEIGHT - 44}:shortest=1[v_wave];"
-        f"color=c=0xE8C26A@0.90:s={VIDEO_WIDTH}x4:r={VIDEO_FPS}:d={total_dur:.3f}[pbar];"
+        f"[1:a]showwaves=s=190x30:mode=cline:rate={VIDEO_FPS}:colors=0xE8C26A@0.85:scale=sqrt[wave];"
+        f"[0:v][wave]overlay=x=32:y={VIDEO_HEIGHT - 46}:shortest=1[v_wave];"
+        f"color=c=0xE8C26A@0.92:s={VIDEO_WIDTH}x4:r={VIDEO_FPS}:d={total_dur:.3f}[pbar];"
         f"[v_wave][pbar]overlay=x='-W+(W*t/{total_dur:.3f})':y={VIDEO_HEIGHT - 4}:shortest=1[v_prog];"
         f"[v_prog]ass=filename='{ass_esc}':fontsdir='{fonts_esc}',scale=out_range=tv,format=yuv420p[v_out]"
     )
@@ -230,7 +259,6 @@ def render_story_video_16x9(
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "warning",
         "-i", str(base_video),
         "-i", str(master_wav),
-        "-stream_loop", "-1", "-i", str(particle_mp4),
         "-filter_complex", filter_complex,
         "-map", "[v_out]", "-map", "1:a",
         "-t", f"{total_dur:.3f}",
@@ -241,7 +269,7 @@ def render_story_video_16x9(
         "-map_metadata", "-1",
         str(out_mp4),
     ]
-    print("  [Render] Running final cinema master composite (particles + waveform + German subtitles + progress bar)...", flush=True)
+    print("  [Render] Running final master composite (30fps waveform + German subtitles + gold progress bar)...", flush=True)
     _run_ffmpeg(cmd_master, log_path)
 
     mb = out_mp4.stat().st_size / (1024 * 1024)
