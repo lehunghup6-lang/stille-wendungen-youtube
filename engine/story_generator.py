@@ -100,7 +100,9 @@ BEREITS VERWENDETE TITEL (NICHT wiederholen):
 
 STRENGE REGELN FÜR PACKAGING & SEO/AEO:
 1. `title_de`: 48–68 Zeichen, packender Konflikt + offene Neugier-Lücke (Curiosity Gap), KEINE Episodennummer am Anfang!
-2. `thumbnail_hook_de`: NUR 2 bis 4 extrem starke deutsche Großbuchstaben-Wörter (max. 26 Zeichen gesamt), die den Titel ERGÄNZEN und NICHT wörtlich wiederholen! (z. B. "ICH SCHWIEG.", "FALSCHE AKTE.", "DER NOTAR LÄCHELTE", "SIE LACHEN NICHT MEHR").
+2. `thumbnail_hook_de`: 4 bis 7 extrem packende deutsche Großbuchstaben-Wörter (24 bis 44 Zeichen gesamt) als vollständiger Mini-Drama-Satz, direktes Zitat oder schockierende Wendung mit AKTIVEM VERB! Muss den Titel emotional ERGÄNZEN (NICHT wörtlich wiederholen) und sofort Neugier auslösen!
+   - STARK (4–7 Wörter, 2–3 Zeilen, klares Drama + Twist): "ER FEUERTE MICH. DANN SAH ER DIE DATEI.", "SIE LACHTEN MICH AUS. BIS DER NOTAR KAM.", "„DU BIST RAUS!“ 4 MINUTEN SPÄTER SCHWIEG ER.", "ER LOG VOR ALLEN. DANN LIEF DAS TONBAND."
+   - VERBOTEN (trockene 1–2-Wort-Substantive ohne Emotion/Verb): "SAP PROTOKOLL", "DAS TESTAMENT", "DER VERTRAG", "FALSCHE AKTE".
 3. `thumbnail_prompt_en`: Eine einzige packende 16:9-Szene auf Englisch — Hauptfigur mit starker Mimik auf der RECHTEN Bildhälfte (45–55%), linke Bildhälfte atmosphärisch dunkler und frei für den Titel, starkes filmisches Warm-Kalt-Licht, KEIN Text im Bild.
 4. `character_bible_en`: Kurze englische Beschreibung der 2 Hauptfiguren (Alter, Kleidung, Haare), damit alle {n_scenes} Szenenbilder visuell konsistent wirken.
 5. `chapters`: Exakt {n_chapters} Kapitel mit prägnantem deutschem Kapiteltitel und detailliertem Plot-Beat (bei 5 Kapiteln: 1=Ausgangslage & Demütigung, 2=Eskalation, 3=Verborgener Beweis/Wendepunkt, 4=Die kluge, legale Abrechnung, 5=Nachspiel & persönliche Einordnung des Erzählers).
@@ -160,7 +162,7 @@ Gib EXAKT dieses JSON-Objekt zurück:
     bp["seed_id"] = seed.get("id", "seed_custom")
     bp["source_motif"] = seed.get("conflict_motif", "")
     bp["title_de"] = _clean_text(str(bp.get("title_de", "")))[:92]
-    bp["thumbnail_hook_de"] = _clean_text(str(bp.get("thumbnail_hook_de", ""))).upper()[:32]
+    bp["thumbnail_hook_de"] = _clean_text(str(bp.get("thumbnail_hook_de", ""))).upper()[:48]
     return bp
 
 

@@ -162,8 +162,11 @@ def _deterministic_script_lint(
         warnings.append(f"Title length {len(title)} outside optimal 32-72 chars")
         score -= 5
     hw = hook_thumb.split()
-    if not (1 <= len(hw) <= 5) or len(hook_thumb) > 30:
-        warnings.append(f"Thumbnail hook '{hook_thumb}' exceeds 2-4 punchy words / 28 chars")
+    if len(hw) < 3 or len(hook_thumb) < 18:
+        warnings.append(f"Thumbnail hook '{hook_thumb}' too short/dry (<3 words / <18 chars) — needs 4-7 word emotional mini-drama for CTR")
+        score -= 8
+    elif len(hw) > 8 or len(hook_thumb) > 48:
+        warnings.append(f"Thumbnail hook '{hook_thumb}' too long (>8 words / >48 chars) — keep crisp 4-7 words for mobile legibility")
         score -= 6
 
     # 5. Multi-Voice Drama Ratio & Original Host Commentary (YPP Transformative Value!)
@@ -226,9 +229,9 @@ Bewerte ehrlich (0-100):
 2. `hook_strength`: Packt der Cold Open in 15 Sekunden ohne Begrüßung/Floskeln? (0-100)
 3. `human_naturalness`: Klingt das Deutsch authentisch, lebendig und menschlich (KEIN KI-Slop)? (0-100)
 4. `dach_authenticity`: Wirken Schauplatz, Dialoge und rechtliche Wendung glaubwürdig für Deutschland/Österreich/Schweiz? (0-100)
-5. `needs_title_or_hook_fix`: true/false (nur true wenn Titel/Thumbnail-Text schwach, zu lang oder zu ähnlich sind)
+5. `needs_title_or_hook_fix`: true/false (AUCH true wenn der Thumbnail-Text zu kurz/trocken ist wie ein 1-2-Wort-Substantiv z. B. "SAP PROTOKOLL" oder "DAS ERBE" ohne Verb/Emotion, ODER zu lang >46 Zeichen, ODER dem Titel zu ähnlich!)
 6. `better_title_de`: Optional besserer deutscher Titel (45-68 Zeichen, 100 % fehlerfreie deutsche Rechtschreibung!) falls nötig, sonst ""
-7. `better_thumbnail_hook_de`: Optional besserer 2-4 Wörter Thumbnail-Text (MAX 24 Zeichen, 100 % fehlerfreie deutsche Rechtschreibung z. B. RACHE nicht RÄCHE, komplett anders als Titel) falls nötig, sonst ""
+7. `better_thumbnail_hook_de`: Optional besserer 4-7 Wörter Thumbnail-Text (24-44 Zeichen, 100 % fehlerfreie deutsche Rechtschreibung, MUSS ein packender Mini-Drama-Satz oder direktes Zitat mit Verb & Twist sein, komplett anders als Titel — z. B. "ER FEUERTE MICH. DANN SAH ER DIE DATEI." oder "SIE LACHTEN MICH AUS. BIS DER NOTAR KAM.", NIEMALS nur 1-2 trockene Substantive!), sonst ""
 8. `better_first_segment_de`: Optional schärferer Cold-Open-Eröffnungssatz falls der Anfang schwach/passiv ist, sonst ""
 9. `issues`: Liste konkreter Kritikpunkte (max 4)
 
@@ -264,10 +267,13 @@ def audit_and_heal_script(
     llm = _llm_editorial_script_critic(script)
     healed_actions: list[str] = []
 
-    # Auto-heal packaging if duplicate/weak OR if LLM suggested sharper title/hook
+    # Auto-heal packaging if duplicate/too short/too long OR if LLM suggested sharper title/hook
+    cur_h = str(script.get("thumbnail_hook_de", "")).strip()
     need_pkg_fix = (
         det["title_thumb_overlap"] >= 0.60
-        or len(str(script.get("thumbnail_hook_de", ""))) > 28
+        or len(cur_h.split()) < 3
+        or len(cur_h) < 18
+        or len(cur_h) > 48
         or bool(llm.get("needs_title_or_hook_fix"))
     )
     if need_pkg_fix:
@@ -276,7 +282,7 @@ def audit_and_heal_script(
         if new_t and 30 <= len(new_t) <= 74:
             script["title_de"] = new_t
             healed_actions.append(f"Refined title -> '{new_t}'")
-        if new_h and 4 <= len(new_h) <= 28 and len(new_h.split()) <= 4:
+        if new_h and 16 <= len(new_h) <= 48 and 3 <= len(new_h.split()) <= 8:
             if _lexical_overlap(script["title_de"], new_h) < 0.55:
                 script["thumbnail_hook_de"] = new_h
                 healed_actions.append(f"Refined thumbnail hook -> '{new_h}'")
@@ -378,7 +384,7 @@ def _vision_audit_thumbnail(thumb_path: Path, script: dict[str, Any]) -> dict[st
     prompt = f"""
 You are a strict YouTube Thumbnail Art Director & CTR Critic for a German storytelling channel ("Stille Wendungen").
 Inspect this 1280x720 thumbnail paired with the German title: "{script.get('title_de')}"
-Expected German thumbnail text: "{script.get('thumbnail_hook_de')}"
+Expected German thumbnail text (intended 2-3 stacked two-tone high-CTR lines, 4-7 words): "{script.get('thumbnail_hook_de')}"
 
 Evaluate strictly and return EXACT JSON:
 {{

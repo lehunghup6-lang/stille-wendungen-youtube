@@ -23,27 +23,66 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 from config.settings import PILLAR_CONFIG, THUMBNAIL_STYLES, find_font_path
 
 
-def _split_balanced_lines(text: str, max_line_chars: int = 13, max_lines: int = 3) -> list[str]:
-    words = [w for w in (text or "").strip().upper().split() if w]
+def _split_balanced_lines(text: str, max_line_chars: int = 16, max_lines: int = 3) -> list[str]:
+    """Split a German storytelling hook into 2-3 dramatic balanced stacked lines.
+
+    Guarantees >=2 lines whenever >=2 words exist so 2-tone contrast (crisp White setup +
+    vivid Accent climax line) ALWAYS fires, while preferring natural clause breaks (. ! ? — :).
+    """
+    raw = (text or "").strip().upper()
+    if "|" in raw:
+        explicit = [p.strip() for p in raw.split("|") if p.strip()]
+        if explicit:
+            return explicit[:max_lines]
+
+    words = [w for w in raw.split() if w]
     if not words:
-        return ["STILLE WENDUNG"]
+        return ["ER LACHTE.", "BIS DIE WAHRHEIT KAM."]
     if len(words) == 1:
         return [words[0]]
-    if len(words) == 2 and len(" ".join(words)) > max_line_chars:
-        return words
+    if len(words) == 2:
+        return [words[0], words[1]]
 
-    lines: list[str] = []
-    cur = ""
-    for w in words:
-        cand = f"{cur} {w}".strip()
-        if cur and len(cand) > max_line_chars and len(lines) < max_lines - 1:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = cand
-    if cur:
-        lines.append(cur)
-    return lines[:max_lines]
+    n = len(words)
+    total_chars = len(" ".join(words))
+    # Choose ideal line count: 2 stacked giant lines for 3-4 short words; 3 stacked drama lines for 4-8 words
+    target_k = 3 if (n >= 5 or total_chars > max_line_chars + 4) else 2
+    target_k = min(max_lines, n, max(2, target_k))
+
+    def _score_partition(parts: list[str]) -> float:
+        lens = [len(p) for p in parts]
+        avg = sum(lens) / len(lens)
+        # Penalize overflowing max_line_chars + width imbalance
+        overflow = sum(max(0, L - max_line_chars) ** 2 * 4.0 for L in lens)
+        imbalance = sum((L - avg) ** 2 for L in lens) * 0.55
+        # Reward ending non-final lines on sentence/clause punctuation (. ! ? : —)
+        clause_bonus = 0.0
+        for p in parts[:-1]:
+            if p.endswith((".", "!", "?", ":", "—", "–", "“", '"')):
+                clause_bonus -= 28.0
+        # Slight penalty if the climax last line is a lonely tiny 2-3 char word (like "ER")
+        tiny_last = 26.0 if len(parts[-1]) <= 4 else 0.0
+        return overflow + imbalance + tiny_last + clause_bonus
+
+    best_parts: list[str] | None = None
+    best_cost = 1e18
+
+    # Exhaustive search over 2-line and 3-line splits (instant for <=10 words!)
+    if target_k == 2:
+        for i in range(1, n):
+            parts = [" ".join(words[:i]), " ".join(words[i:])]
+            c = _score_partition(parts)
+            if c < best_cost:
+                best_cost, best_parts = c, parts
+    else:
+        for i in range(1, n - 1):
+            for j in range(i + 1, n):
+                parts = [" ".join(words[:i]), " ".join(words[i:j]), " ".join(words[j:])]
+                c = _score_partition(parts)
+                if c < best_cost:
+                    best_cost, best_parts = c, parts
+
+    return best_parts or [" ".join(words)]
 
 
 def _fit_line_font(
@@ -213,16 +252,37 @@ def build_editorial_thumbnail_16x9(
     if raw.width > 400 and raw.height > 240:
         raw = raw.crop((mx, my, raw.width - mx, raw.height - my))
 
-    # Smart Left-vs-Right Subject Saliency Check: if main face/subject landed on Left,
-    # horizontally mirror the zero-text background so subject sits cleanly on Right behind 0 text!
-    probe = np.asarray(raw.resize((160, 90)), dtype=np.float32) / 255.0
-    lum = 0.299 * probe[:, :, 0] + 0.587 * probe[:, :, 1] + 0.114 * probe[:, :, 2]
-    grad = np.abs(np.diff(lum, axis=1, prepend=lum[:, :1])) + np.abs(np.diff(lum, axis=0, prepend=lum[:1, :]))
-    saliency = lum * 0.45 + grad * 2.2
-    left_energy = float(saliency[12:78, 12:68].mean())
-    right_energy = float(saliency[12:78, 92:148].mean())
-    if left_energy > right_energy * 1.06:
-        raw = ImageOps.mirror(raw)
+    # Smart Face-First Left-vs-Right Positioning: use OpenCV face detection FIRST so a bright sky/window
+    # on the right can NEVER trick saliency into leaving the protagonist's face on the left behind text!
+    mirrored = False
+    try:
+        import cv2
+
+        gray = cv2.cvtColor(np.asarray(raw), cv2.COLOR_RGB2GRAY)
+        casc_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+        det = cv2.CascadeClassifier(casc_path)
+        faces = det.detectMultiScale(gray, scaleFactor=1.12, minNeighbors=4, minSize=(int(raw.width * 0.08), int(raw.height * 0.12)))
+        if len(faces) == 0:
+            alt_path = cv2.data.haarcascades + "haarcascade_frontalface_alt2.xml"
+            faces = cv2.CascadeClassifier(alt_path).detectMultiScale(gray, scaleFactor=1.1, minNeighbors=3, minSize=(int(raw.width * 0.08), int(raw.height * 0.12)))
+        if len(faces) > 0:
+            # Pick the largest face; if its center is on the left half (<52% width), mirror cleanly to the right!
+            fx, fy, fw, fh = max(faces, key=lambda b: int(b[2]) * int(b[3]))
+            face_cx = (fx + fw * 0.5) / max(1, raw.width)
+            if face_cx < 0.52:
+                raw = ImageOps.mirror(raw)
+                mirrored = True
+        else:
+            # Fallback to high-frequency edge density (ignoring smooth bright sky luminance!)
+            probe = np.asarray(raw.resize((160, 90)), dtype=np.float32) / 255.0
+            lum = 0.299 * probe[:, :, 0] + 0.587 * probe[:, :, 1] + 0.114 * probe[:, :, 2]
+            grad = np.abs(np.diff(lum, axis=1, prepend=lum[:, :1])) + np.abs(np.diff(lum, axis=0, prepend=lum[:1, :]))
+            if float(grad[10:80, 8:72].mean()) > float(grad[10:80, 88:152].mean()) * 1.10:
+                raw = ImageOps.mirror(raw)
+                mirrored = True
+    except Exception:
+        pass
+    _ = mirrored
 
     # Editorial pop so eyes, lighting & expression grab attention even at 120px mobile preview!
     raw = ImageEnhance.Contrast(raw).enhance(1.12)
@@ -239,31 +299,31 @@ def build_editorial_thumbnail_16x9(
     comp = bg_arr * (1.0 - alpha) + tint_arr * alpha
     canvas = Image.fromarray(np.clip(comp, 0, 255).astype(np.uint8)).convert("RGBA")
 
-    # Style font & size budgets (matching stickmind-facts v7 golden ratios!)
+    # Style font & size budgets (tuned for crisp 2-3 stacked high-CTR German storytelling lines!)
     style_specs = {
-        "cinema_gradient": ("Anton-Regular.ttf", 118, 134, 14),
-        "vox_highlight": ("BarlowCondensed-ExtraBold.ttf", 102, 114, 14),
-        "magazine_left": ("BeVietnamPro-ExtraBold.ttf", 90, 102, 13),
-        "clean_duo": ("BebasNeue-Regular.ttf", 122, 138, 14),
+        "cinema_gradient": ("Anton-Regular.ttf", 104, 122, 16),
+        "vox_highlight": ("BarlowCondensed-ExtraBold.ttf", 96, 108, 16),
+        "magazine_left": ("BeVietnamPro-ExtraBold.ttf", 82, 94, 15),
+        "clean_duo": ("BebasNeue-Regular.ttf", 112, 128, 17),
     }
     font_file, lead_max, climax_max, max_ch = style_specs.get(style_name, style_specs["cinema_gradient"])
 
     lines = _split_balanced_lines(hook_text, max_line_chars=max_ch, max_lines=3)
-    left_x = 64
-    max_col_w = 472  # Hard clamp X in [64..536] -> 0% face overlap on right half!
+    left_x = 56
+    max_col_w = 504  # Hard clamp X in [56..560] -> crisp 4-7 word 3-line stack with 0% face overlap on right half!
 
     # Pass 1: per-line dynamic fit (short punchlines become larger & more dramatic!)
     fitted = []
     for li, ln in enumerate(lines):
         is_punch = (li == len(lines) - 1)
-        avail = int(max_col_w * 0.84) if (style_name == "vox_highlight" and is_punch) else max_col_w
+        avail = int(max_col_w * 0.88) if (style_name == "vox_highlight" and is_punch) else max_col_w
         cap = climax_max if is_punch else lead_max
-        f, bb, sz = _fit_line_font(font_file, ln, avail, cap, min_font=48, stroke_w=2)
+        f, bb, sz = _fit_line_font(font_file, ln, avail, cap, min_font=42, stroke_w=2)
         fitted.append((ln, f, bb, sz, is_punch))
 
-    # Pass 2: harmonize visual scale across lines (<= 1.48x ratio so lines look cohesive)
+    # Pass 2: harmonize visual scale across lines (<= 1.38x ratio so 3-line stacks look cohesive)
     min_sz = min(x[3] for x in fitted)
-    max_allowed = max(50, int(min_sz * 1.48))
+    max_allowed = max(46, int(min_sz * 1.38))
     blocks: list[tuple[Image.Image, bool]] = []
     for ln, f, _bb, sz, is_punch in fitted:
         if sz > max_allowed:
@@ -276,9 +336,9 @@ def build_editorial_thumbnail_16x9(
             blk = _render_gradient_text(ln, f, lead_grad[0], lead_grad[1], stroke_w=2 if style_name != "vox_highlight" else 1, bloom_alpha=0)
         blocks.append((blk, is_punch))
 
-    gap = -28
+    gap = -22 if style_name != "magazine_left" else -16
     total_h = sum(b.height for b, _ in blocks) + gap * max(0, len(blocks) - 1)
-    y_cursor = max(125, (H - total_h) // 2 + (8 if style_name in ("cinema_gradient", "clean_duo") else 18))
+    y_cursor = max(112, (H - total_h) // 2 + (4 if style_name in ("cinema_gradient", "clean_duo") else 14))
 
     dr = ImageDraw.Draw(canvas)
     if style_name == "magazine_left":

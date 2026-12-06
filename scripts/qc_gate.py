@@ -169,10 +169,10 @@ def run_qc_audit(
         pkg_pts += 3
 
     tw_cnt = len(thumb_hook.split())
-    if 1 <= tw_cnt <= 5 and len(thumb_hook) <= 34:
+    if 3 <= tw_cnt <= 8 and 16 <= len(thumb_hook) <= 48:
         pkg_pts += 5
     else:
-        warnings.append(f"Thumbnail hook '{thumb_hook}' should be 2-5 crisp words.")
+        warnings.append(f"Thumbnail hook '{thumb_hook}' should be 4-7 punchy German words (16-48 chars) for high CTR.")
         pkg_pts += 2
 
     t_tok, th_tok = _tokens(title), _tokens(thumb_hook)
