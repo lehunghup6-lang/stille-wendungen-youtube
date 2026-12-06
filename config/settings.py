@@ -263,24 +263,24 @@ DAILY_SLOTS_4 = [
     },
 ]
 
-# Fast 6-Day Auto-Warmup Ramp for Aged Verified Channel (controlled via STORY_WARMUP_STAGE)
-# Set STORY_WARMUP_STAGE=auto to ramp automatically from STORY_START_DATE_UTC without manual edits!
+# Steady 2-3 Videos/Day Auto Schedule for Aged Verified Channel (controlled via STORY_WARMUP_STAGE)
+# Set STORY_WARMUP_STAGE=auto to start at 2/day (Days 1-2) and hold steady at 3/day (Day 3+) rotating all 4 pillars!
 WARMUP_ACTIVE_SLOTS = {
     "paused": [],             # Manual hold -> skips gracefully (0 quota)
-    "warmup1": [3],           # Days 1-2: 1 Long/day (Prime Evening 23:00 VN) -> 2,150 units/day
-    "warmup2": [2, 3],        # Days 3-4: 2 Long/day (18:00, 23:00 VN)        -> 4,300 units/day
-    "warmup3": [1, 3, 4],     # Days 5-6: 3 Long/day (13:30, 23:00, 02:30 VN) -> 6,450 units/day
-    "full": [1, 2, 3, 4],     # Day 7+:   4 Long/day (Full DACH Prime-Time)   -> 8,600 / 10,000 units/day!
+    "warmup1": [3],           # Manual 1 Long/day (Prime Evening 23:00 VN) -> 2,150 units/day
+    "warmup2": [2, 3],        # Manual 2 Long/day (18:00, 23:00 VN)        -> 4,300 units/day
+    "warmup3": [1, 3, 4],     # Manual 3 Long/day (13:30, 23:00, 02:30 VN) -> 6,450 units/day
+    "full": [1, 2, 3, 4],     # Manual 4 Long/day (Full DACH Prime-Time)   -> 8,600 / 10,000 units/day!
 }
 
 
 def resolve_effective_warmup_stage(stage_env: str, start_date_utc: str, today_utc: str) -> tuple[str, list[int]]:
-    """Resolve effective stage & active slots. Supports 'auto' fast 6-day ramp from STORY_START_DATE_UTC."""
+    """Resolve effective stage & active slots. 'auto' runs 2/day (Days 1-2) then steady 3/day rotating all 4 pillars."""
     st = (stage_env or "auto").strip().lower()
     if st != "auto":
-        return st, list(WARMUP_ACTIVE_SLOTS.get(st, WARMUP_ACTIVE_SLOTS["full"]))
+        return st, list(WARMUP_ACTIVE_SLOTS.get(st, WARMUP_ACTIVE_SLOTS["warmup3"]))
     if not start_date_utc:
-        return "full", list(WARMUP_ACTIVE_SLOTS["full"])
+        return "warmup3", list(WARMUP_ACTIVE_SLOTS["warmup3"])
     from datetime import date
 
     d_start = date.fromisoformat(start_date_utc)
@@ -288,13 +288,14 @@ def resolve_effective_warmup_stage(stage_env: str, start_date_utc: str, today_ut
     delta = (d_today - d_start).days
     if delta < 0:
         return "pre_launch", []
-    if delta < 2:
-        return "auto->warmup1 (Day 1-2: 1/day)", list(WARMUP_ACTIVE_SLOTS["warmup1"])
-    if delta < 4:
-        return "auto->warmup2 (Day 3-4: 2/day)", list(WARMUP_ACTIVE_SLOTS["warmup2"])
-    if delta < 6:
-        return "auto->warmup3 (Day 5-6: 3/day)", list(WARMUP_ACTIVE_SLOTS["warmup3"])
-    return "auto->full (Day 7+: 4/day)", list(WARMUP_ACTIVE_SLOTS["full"])
+    if delta == 0:
+        return "auto->2/day (Day 1: Lunch+Evening)", [2, 3]
+    if delta == 1:
+        return "auto->2/day (Day 2: Morning+Bedtime)", [1, 4]
+    # Steady 3/day forever from Day 3+: always hit #1 Evening Peak (Slot 3) & #2 Bedtime Peak (Slot 4) + rotate Slot 2/1
+    if delta % 2 == 0:
+        return "auto->3/day steady (Lunch+Evening+Bedtime)", [2, 3, 4]
+    return "auto->3/day steady (Morning+Evening+Bedtime)", [1, 3, 4]
 
 # Gemini Free Tier Verified Models (fastest reliable JSON models first; slow/hanging models last)
 GEMINI_MODELS = [
