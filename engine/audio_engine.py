@@ -27,7 +27,7 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, lfilter
 
-from config.settings import PILLAR_CONFIG, VIDEO_HEIGHT, VIDEO_WIDTH
+from config.settings import AUDIO_STYLE, PILLAR_CONFIG, VIDEO_HEIGHT, VIDEO_WIDTH
 
 SR = 48000
 CHAPTER_CARD_SEC = 2.4
@@ -75,12 +75,19 @@ def _numpy_trim_silence(audio: np.ndarray, db_thresh: float = -50.0, pad_sec: fl
     return audio[s0:s1]
 
 
-async def _synth_one_chunk(text: str, voice: str, rate: str, out_mp3: Path, fallback_voice: str) -> None:
+async def _synth_one_chunk(
+    text: str,
+    voice: str,
+    rate: str,
+    pitch: str,
+    out_mp3: Path,
+    fallback_voice: str,
+) -> None:
     last_exc: Exception | None = None
     for attempt in range(4):
         use_voice = voice if attempt < 2 else fallback_voice
         try:
-            comm = edge_tts.Communicate(text=text, voice=use_voice, rate=rate)
+            comm = edge_tts.Communicate(text=text, voice=use_voice, rate=rate, pitch=pitch)
             await comm.save(str(out_mp3))
             if out_mp3.exists() and out_mp3.stat().st_size > 1200:
                 return
@@ -97,18 +104,28 @@ async def _synth_all_chunks(
 ) -> list[Path]:
     tmp_dir.mkdir(parents=True, exist_ok=True)
     sem = asyncio.Semaphore(4)  # Polite concurrency — fast yet zero rate-limit issues
+    narrator_voice = voice_cast.get("narrator", "de-DE-SeraphinaMultilingualNeural")
+    fallback_v = "de-DE-KatjaNeural" if voice_cast.get("gender") != "male" else "de-DE-ConradNeural"
 
     async def _worker(idx: int, seg: dict[str, Any]) -> Path:
         spk = seg.get("speaker", "narrator")
         emo = seg.get("emotion", "calm")
-        voice = voice_cast.get(spk, voice_cast["narrator"])
-        base_rate = voice_cast.get("rate_narrator", "-3%") if spk == "narrator" else voice_cast.get("rate_dialogue", "+0%")
-        # Subtle organic emotional pacing
-        rate_map = {"tense": "-1%", "reveal": "-5%", "warm": "-4%", "calm": base_rate}
+        # Seamless Audiobook Storytelling: 1 warm consistent narrator throughout the episode!
+        if AUDIO_STYLE == "audiobook_single":
+            voice = narrator_voice
+            base_rate = voice_cast.get("rate_narrator", "-5%")
+            rate_map = {"tense": "-2%", "reveal": "-7%", "warm": "-6%", "calm": base_rate}
+            pitch_map = {"tense": "+0Hz", "reveal": "-2Hz", "warm": "-1Hz", "calm": "-1Hz"}
+        else:
+            voice = voice_cast.get(spk, narrator_voice)
+            base_rate = voice_cast.get("rate_narrator", "-4%") if spk == "narrator" else voice_cast.get("rate_dialogue", "-2%")
+            rate_map = {"tense": "-1%", "reveal": "-6%", "warm": "-5%", "calm": base_rate}
+            pitch_map = {"tense": "+0Hz", "reveal": "-2Hz", "warm": "-1Hz", "calm": "+0Hz"}
         rate = rate_map.get(emo, base_rate)
+        pitch = pitch_map.get(emo, "+0Hz")
         out_mp3 = tmp_dir / f"seg_{idx:04d}.mp3"
         async with sem:
-            await _synth_one_chunk(seg["text"], voice, rate, out_mp3, fallback_voice="de-DE-TanjaNeural")
+            await _synth_one_chunk(seg["text"], voice, rate, pitch, out_mp3, fallback_voice=fallback_v)
         return out_mp3
 
     tasks = [_worker(i, seg) for i, seg in enumerate(segments)]
@@ -256,7 +273,8 @@ def _write_subtitles(timed_segments: list[dict[str, Any]], srt_path: Path, ass_p
     for seg in timed_segments:
         pieces = _split_subtitle_lines(seg["text"], seg["start_sec"], seg["end_sec"], max_chars=66)
         spk = seg.get("speaker", "narrator")
-        style_name = "Dialogue" if spk != "narrator" else "Narrator"
+        has_quote = any(q in seg["text"] for q in ("„", "“", '"'))
+        style_name = "Dialogue" if (spk != "narrator" or has_quote) else "Narrator"
         for t0, t1, line in pieces:
             srt_rows.append(f"{idx}\n{_fmt_srt_time(t0)} --> {_fmt_srt_time(t1)}\n{line}\n")
             safe_line = line.replace("{", "(").replace("}", ")")
@@ -299,7 +317,7 @@ def produce_master_audio(script: dict[str, Any], job_dir: Path) -> dict[str, Any
     voice_cast = script["voice_cast"]
     pillar_cfg = PILLAR_CONFIG.get(script["pillar"], PILLAR_CONFIG["arbeitsplatz"])
 
-    print(f"  [Audio] Synthesizing {len(segments)} multi-voice German chunks via Edge-TTS...", flush=True)
+    print(f"  [Audio] Synthesizing {len(segments)} German audiobook paragraphs via {voice_cast.get('narrator')} ({AUDIO_STYLE})...", flush=True)
     t0 = time.time()
     mp3_paths = asyncio.run(_synth_all_chunks(segments, voice_cast, tmp_dir))
     print(f"  [Audio] Edge-TTS done in {time.time() - t0:.1f}s. Building Audio Master Clock...", flush=True)
@@ -366,9 +384,15 @@ def produce_master_audio(script: dict[str, Any], job_dir: Path) -> dict[str, Any
             }
         )
 
-        # Organic pause between sentences (longer when speaker switches)
+        # Organic audiobook breath between paragraphs (deeper dramatic beat before reveal twists!)
+        next_emo = segments[idx + 1].get("emotion", "calm") if idx + 1 < len(segments) else "calm"
         next_spk = segments[idx + 1]["speaker"] if idx + 1 < len(segments) else seg["speaker"]
-        pause = 0.44 if next_spk != seg["speaker"] else 0.28
+        if next_emo == "reveal" or seg.get("emotion") == "reveal":
+            pause = 0.56
+        elif AUDIO_STYLE == "audiobook_single":
+            pause = 0.36
+        else:
+            pause = 0.44 if next_spk != seg["speaker"] else 0.28
         voice_pieces.append(np.zeros(int(pause * SR), dtype=np.float32))
         cursor += pause
 

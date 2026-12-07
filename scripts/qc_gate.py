@@ -198,10 +198,12 @@ def run_qc_audit(
         blockers.append(f"German AI-slop clichés detected: {cliche_hits}")
 
     speakers_used = {s.get("speaker") for s in segments}
-    if len(speakers_used) >= 2:
+    emotions_used = {s.get("emotion") for s in segments}
+    quoted_segs = sum(1 for s in segments if any(q in str(s.get("text") or "") for q in ("„", "“", '"')))
+    if len(speakers_used) >= 2 or (len(emotions_used) >= 2 and quoted_segs >= 2):
         ai_pts += 8
     else:
-        warnings.append("Only 1 voice speaker used; multi-voice dialogue boosts YPP authenticity.")
+        warnings.append("Story lacks emotional pacing shifts or quoted dialogue.")
         ai_pts += 4
     breakdown["anti_ai_authenticity"] = ai_pts
 

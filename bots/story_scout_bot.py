@@ -173,32 +173,45 @@ def scan_channel_rss_outliers(ch: dict[str, Any]) -> list[dict[str, Any]]:
         return []
 
 
-def scan_channel_deep_ytdlp(ch: dict[str, Any], limit: int = 30) -> list[dict[str, Any]]:
-    """Deep 0-quota top-view catalog scan via `yt-dlp --flat-playlist` on popular videos tab."""
+def scan_channel_deep_ytdlp(ch: dict[str, Any], limit: int = 35) -> list[dict[str, Any]]:
+    """Deep 0-quota MOST-POPULAR + top-view catalog scan via `yt-dlp --flat-playlist`."""
     cid = str(ch.get("channel_id") or "").strip()
     if not cid or not ch.get("active", True):
         return []
-    url = f"https://www.youtube.com/channel/{cid}/videos"
+    # Scan Popular videos first (all-time highest-view viral story scripts!), fallback to recent videos tab
+    urls_to_try = [
+        f"https://www.youtube.com/channel/{cid}/videos?view=0&sort=p",
+        f"https://www.youtube.com/channel/{cid}/videos",
+    ]
+    entries: list[dict[str, Any]] = []
+    for url in urls_to_try:
+        try:
+            res = subprocess.run(
+                [
+                    "yt-dlp",
+                    "--flat-playlist",
+                    "--dump-single-json",
+                    "--playlist-end",
+                    str(limit),
+                    "--no-warnings",
+                    "--quiet",
+                    url,
+                ],
+                capture_output=True,
+                text=True,
+                timeout=32,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                data = json.loads(res.stdout)
+                got = data.get("entries") or []
+                if got:
+                    entries = got
+                    break
+        except Exception:
+            continue
+    if not entries:
+        return []
     try:
-        res = subprocess.run(
-            [
-                "yt-dlp",
-                "--flat-playlist",
-                "--dump-single-json",
-                "--playlist-end",
-                str(limit),
-                "--no-warnings",
-                "--quiet",
-                url,
-            ],
-            capture_output=True,
-            text=True,
-            timeout=30,
-        )
-        if res.returncode != 0 or not res.stdout.strip():
-            return []
-        data = json.loads(res.stdout)
-        entries = data.get("entries") or []
         views_all = [int(x.get("view_count") or 0) for x in entries if x.get("view_count")]
         med = statistics.median(views_all) if views_all else 5000
         hits: list[dict[str, Any]] = []
@@ -209,12 +222,12 @@ def scan_channel_deep_ytdlp(ch: dict[str, Any], limit: int = 30) -> list[dict[st
             dur = float(x.get("duration") or 0)
             if not (title and vid) or views < 18000:
                 continue
-            if dur and (dur < 300 or dur > 4800):  # Focus on 5-80 min storytelling episodes
+            if dur and (dur < 300 or dur > 5400):  # Focus on 5-90 min storytelling episodes
                 continue
             if not _is_relevant_story_title(title):
                 continue
             ratio = views / max(med, 1500)
-            if ratio >= 1.3 or views >= 45000:
+            if ratio >= 1.25 or views >= 40000:
                 hits.append(
                     {
                         "video_id": vid,
@@ -223,14 +236,14 @@ def scan_channel_deep_ytdlp(ch: dict[str, Any], limit: int = 30) -> list[dict[st
                         "views": views,
                         "channel_median": int(med),
                         "outlier_ratio": round(ratio, 2),
-                        "rank_score": round(ratio * math.log10(max(100, views)), 2),
+                        "rank_score": round(max(1.2, ratio) * math.log10(max(100, views)), 2),
                         "channel_id": cid,
                         "channel_name": ch.get("name", cid),
                         "group": ch.get("group", "de_story"),
                     }
                 )
-        hits.sort(key=lambda h: h["rank_score"], reverse=True)
-        return hits[:4]
+        hits.sort(key=lambda h: (h["views"], h["rank_score"]), reverse=True)
+        return hits[:5]
     except Exception:
         return []
 
@@ -279,14 +292,16 @@ def fetch_public_caption_outline(video_id: str, group: str) -> str:
                     seen_ln.add(s)
                     lines.append(s)
             full_txt = " ".join(lines)
-            if len(full_txt) <= 1800:
+            if len(full_txt) <= 3400:
                 return full_txt
-            # Take beginning (setup/hook) + middle (turning point) + ending (twist/payoff)
-            mid = len(full_txt) // 2
+            # Capture rich 4-point dramatic arc (Setup + Escalation + Climax + Payoff) from real high-view scripts!
+            q1 = len(full_txt) // 3
+            q2 = (len(full_txt) * 2) // 3
             return (
-                f"[SETUP] {full_txt[:650]} ... "
-                f"[TURNING POINT] {full_txt[mid - 320 : mid + 320]} ... "
-                f"[RESOLUTION] {full_txt[-650:]}"
+                f"[SETUP] {full_txt[:950]} ... "
+                f"[ESCALATION] {full_txt[q1 - 380 : q1 + 380]} ... "
+                f"[CLIMAX] {full_txt[q2 - 380 : q2 + 380]} ... "
+                f"[PAYOFF] {full_txt[-950:]}"
             )
         except Exception:
             return ""
@@ -410,22 +425,23 @@ def _transcreate_outliers_to_blueprints(
 
     items_block = []
     for idx, o in enumerate(outliers[:12]):
-        outline = (o.get("caption_outline") or o.get("description") or "").strip()[:900]
+        outline = (o.get("caption_outline") or o.get("description") or "").strip()[:1600]
         items_block.append(
             f"[{idx}] Source={o['channel_name']} ({o['group']}) | Views={o['views']:,} ({o['outlier_ratio']}x) | ID={o['video_id']}\n"
             f"    Title: {o['title']}\n"
-            f"    Plot Clues: {outline if outline else '(title only)'}"
+            f"    Story Arc Clues: {outline if outline else '(title only)'}"
         )
 
     prompt = f"""
-Du bist Chef-Dramaturg und YouTube-Wachstumsstratege für den deutschsprachigen Hörgeschichten-Kanal "Stille Wendungen" (Zielgruppe: Deutschland, Österreich, Schweiz, 35–65 Jahre).
+Du bist Chef-Dramaturg und YouTube-Wachstumsstratege für den deutschsprachigen Hörgeschichten-Kanal "Stille Wendungen" (Zielgruppe: Deutschland, Österreich, Schweiz, 35–65 Jahre — Stil emotionaler Alltags-, Familien- und Lebensgeschichten wie die erfolgreichsten Hörbuch- und Erzählkanäle).
 
 AUFGABE:
-Unten findest du bewiesene High-View-Outlier-Videos anderer Kanäle.
+Unten findest du bewiesene High-View-Outlier-Videos (oft 50.000 bis 1.000.000+ Aufrufe) samt ihrer echten Handlungsbögen.
 STRENGE URHEBERRECHTS- & ANTI-AI-REGEL (YPP-KONFORM):
-- NIEMALS Texte kopieren, nacherzählen oder wörtlich übersetzen!
-- Extrahiere AUSSCHLIESSLICH die abstrakte psychologische Konflikt-Mechanik (z. B. Arroganz vs. stiller juristischer Hebel) und erschaffe daraus bis zu {max_new} ZU 100 % EIGENSTÄNDIGE, NEUE deutsche Hörgeschichten-Konzepte mit komplett neuen deutschen Figuren, realen DACH-Städten (München, Hamburg, Wien, Zürich, Stuttgart, Köln, Graz, Basel) und realistischen deutschen Institutionen (Notar, Grundbuchamt, Betriebsrat, Hausverwaltung, Amtsgericht, Handelsregister, Steuerberater).
-- Wende die "4-Achsen-Transformation" an: ändere Schauplatz, Beruf/Rolle, Beweismittel und Perspektive so vollständig, dass ein zu 100 % neues Originalwerk entsteht!
+- NIEMALS Texte kopieren oder wörtlich übersetzen!
+- Übernimm aber den BEWIESENEN EMOTIONALEN KONFLIKT-MOTOR & ÜBERRASCHUNGS-TWIST der erfolgreichsten Geschichten (z. B. unterschätzte alte Mutter, herablassende Schwiegermutter, heimlich vermögender bescheidener Mensch, verratene Ehefrau, treuer Angestellter der still den wahren Beweis in der Hand hält) und verwandle ihn in ein ZU 100 % EIGENSTÄNDIGES deutsches Alltagsdrama (München, Hamburg, Wien, Zürich, Köln, Dresden, Graz) für die ICH-ERZÄHLUNG!
+- Wende die "4-Achsen-Transformation" an (neue Figuren, neuer Ort, lebensnahe deutsche Details, eigenständige Formulierung).
+- STRENG VERBOTEN: Trockener IT-/Software-/Technik-Jargon (KEIN SAP, ERP, CAN-Bus, Server-Log, Konzernrevision!). Die Konflikte müssen HERZ, FAMILIE, EHRE, VERTRAUEN UND ECHTE MENSCHLICHE EMOTIONEN treffen!
 
 BEWIESENE OUTLIER-INSPIRATIONEN:
 {chr(10).join(items_block)}

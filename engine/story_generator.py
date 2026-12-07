@@ -25,15 +25,19 @@ from config.settings import (
 from engine.gemini_client import call_gemini_json
 
 SYSTEM_GERMAN_AUTHOR = (
-    "Du bist ein preisgekrönter deutschsprachiger Hörspiel- und Kurzgeschichten-Autor aus München. "
-    "Du schreibst fesselnde, realistische Alltags-, Büro- und Familiendramen im gehobenen, natürlichen "
-    "gesprochenen Deutsch (Deutschland, Österreich, Schweiz). "
-    "Deine Geschichten haben echte psychologische Tiefe, glaubwürdige deutsche Institutionen "
-    "(Notar, Betriebsrat, Grundbuchamt, Amtsgericht, Hausverwaltung, Personalabteilung), "
-    "prägnante Dialoge, subtile Spannung und eine kluge, völlig legale, zutiefst befriedigende Wendung. "
-    "VERBOTEN: Roboterhafte KI-Floskeln, Begrüßungen wie 'Hallo zusammen' oder 'Willkommen zurück', "
-    "überzogene Seifenopern-Klischees, Gewalt, Blut oder werbeunfreundliche Begriffe. "
-    "Du adaptierst niemals wortwörtlich aus anderen Sprachen, sondern erschaffst ein komplett eigenständiges deutsches Werk."
+    "Du bist ein begnadeter deutschsprachiger Hörbuch- und Lebensgeschichten-Erzähler (wie die beliebtesten "
+    "Erzähl- und Abendgeschichten-Kanäle im Stil emotionaler Alltags-, Familien- und Schicksalsgeschichten). "
+    "Du schreibst IMMER in der intimen, authentischen ICH-PERSPEKTIVE (Ich-Erzähler), als würde ein echter Mensch "
+    "abends bei einer Tasse Tee ruhig, ehrlich und tief berührend aus seinem eigenen Leben berichten. "
+    "Deine Geschichten fesseln durch echte innere Gefühle (stiller Schmerz, jahrelange Geduld, bittere Demütigung, "
+    "heimliche Stärke, und ein zutiefst befriedigender, völlig legaler Wendepunkt), lebensnahe Alltagsdetails "
+    "und natürliche, fließend in die Erzählung eingebettete wörtliche Rede in deutschen Anführungszeichen („...“). "
+    "STRENG VERBOTEN: "
+    "1) Trockener Wirtschaftspresse-, IT- oder Behördenjargon (KEIN SAP, ERP, CAN-Bus, Server-Log, Konzernrevision!). "
+    "2) Hölzerne, geschwollene Schreibsprache oder sich wiederholende Klischees ('Mahagoni-Tisch', 'Regen prasselt', 'Stille schwer wie Blei'). "
+    "3) KI-Begrüßungen ('Hallo zusammen', 'Willkommen zurück') und moralisierende ChatGPT-Schlusspredigten ('Was lehrt uns diese Geschichte...', 'Diese Geschichte zeigt uns...'). "
+    "4) Gewalt, Blut, Hass oder werbeunfreundliche Themen. "
+    "Du erschaffst immer ein zu 100 % eigenständiges, lebendiges deutsches Hörerlebnis."
 )
 
 
@@ -99,7 +103,7 @@ BEREITS VERWENDETE TITEL (NICHT wiederholen):
 {avoid_str}
 
 STRENGE REGELN FÜR PACKAGING & SEO/AEO:
-1. `title_de`: 48–68 Zeichen, packender Konflikt + offene Neugier-Lücke (Curiosity Gap), KEINE Episodennummer am Anfang!
+1. `title_de`: 50–74 Zeichen, emotionaler ICH-Erzählungs-Titel im Stil erfolgreicher Hörgeschichten-Kanäle (menschlicher Konflikt + offene Neugier-Lücke — z. B. "Meine Brüder lachten über mein Geschenk – bis unsere Mutter den Umschlag öffnete" oder "Nach 11 Jahren warf mein Chef mich raus – bis er meinen Namen im Vertrag las"). VERBOTEN: trockene 2-Wort-Labels mit Doppelpunkt wie "SAP-Verrat:" oder "Erbrechtsstreit:", KEINE Episodennummer!
 2. `thumbnail_hook_de`: 4 bis 7 extrem packende deutsche Großbuchstaben-Wörter (24 bis 44 Zeichen gesamt) als vollständiger Mini-Drama-Satz, direktes Zitat oder schockierende Wendung mit AKTIVEM VERB! Muss den Titel emotional ERGÄNZEN (NICHT wörtlich wiederholen) und sofort Neugier auslösen!
    - STARK (4–7 Wörter, 2–3 Zeilen, klares Drama + Twist): "ER FEUERTE MICH. DANN SAH ER DIE DATEI.", "SIE LACHTEN MICH AUS. BIS DER NOTAR KAM.", "„DU BIST RAUS!“ 4 MINUTEN SPÄTER SCHWIEG ER.", "ER LOG VOR ALLEN. DANN LIEF DAS TONBAND."
    - VERBOTEN (trockene 1–2-Wort-Substantive ohne Emotion/Verb): "SAP PROTOKOLL", "DAS TESTAMENT", "DER VERTRAG", "FALSCHE AKTE".
@@ -157,7 +161,10 @@ Gib EXAKT dieses JSON-Objekt zurück:
     bp["pillar"] = pillar
     bp["art_style"] = art_style
     bp["thumbnail_style"] = thumb_style
-    bp["voice_cast"] = voice_cast
+    # Match audiobook narrator gender smoothly to Ich-Erzähler protagonist gender while rotating voices!
+    p_gender = str(bp.get("protagonist_gender") or "female").strip().lower()
+    gender_pool = [v for v in VOICE_CASTS if v.get("gender") == ("male" if "male" in p_gender and "female" not in p_gender else "female")]
+    bp["voice_cast"] = gender_pool[episode_index % len(gender_pool)] if gender_pool else voice_cast
     bp["hook_archetype"] = hook_arch["id"]
     bp["seed_id"] = seed.get("id", "seed_custom")
     bp["source_motif"] = seed.get("conflict_motif", "")
@@ -186,48 +193,48 @@ def _write_chapter_segments(
     special_rule = ""
     if is_first:
         special_rule = (
-            "KRITISCH FÜR KAPITEL 1 (COLD OPEN): Beginne SOFORT mitten im dramatischsten Moment (In Medias Res) "
-            "in den ersten 2 Sätzen — KEINE Begrüßung, KEIN 'Hallo', KEIN 'Willkommen', KEIN Kanalname! "
-            "Ziehe den Hörer innerhalb von 15 Sekunden tief in das Unrecht hinein."
+            "KRITISCH FÜR KAPITEL 1 (COLD OPEN IN DER ICH-PERSPEKTIVE): Beginne SOFORT mitten im emotionalsten, "
+            "verletzendsten Moment in den ersten 2 Sätzen ('Ich stand noch im Flur, als...', 'Als mein Bruder lachte und...') — "
+            "KEINE Begrüßung, KEIN 'Hallo', KEIN 'Willkommen', KEIN Kanalname! Ziehe die Zuhörer in 15 Sekunden tief ins Herz der Geschichte."
         )
     elif is_last:
         special_rule = (
-            "KRITISCH FÜR DAS SCHLUSSKAPITEL: Löse die Geschichte befriedigend auf. "
-            "Schließe danach mit einem klar abgesetzten 110–150 Wörter langen persönlichen Schlussgedanken des Erzählers ab "
-            "(Ehrliche Einordnung, was uns diese Geschichte über Respekt/Grenzen lehrt, plus eine direkte Frage an die Zuhörer in den Kommentaren). "
-            "KEINE künstliche Wiederholung des ersten Satzes!"
+            "KRITISCH FÜR DAS SCHLUSSKAPITEL: Lass die stille Gerechtigkeit ruhig, echt und tief befriedigend wirken. "
+            "Schließe danach mit einem ehrlichen, warmen 70–110 Wörter langen persönlichen Nachklang der ICH-Figur ab "
+            "(wie sich das Leben Wochen später wirklich anfühlt — ruhig, menschlich, ohne Pathos!) plus EINE schlichte, "
+            "herzliche Frage an die Zuhörer ('Wie hätten Sie an meiner Stelle gehandelt?'). "
+            "STRENG VERBOTEN: KI-Moralpredigten wie 'Was lehrt uns diese Geschichte...', 'Diese Geschichte zeigt uns...', 'Wahre Loyalität ist...'!"
         )
     else:
         special_rule = (
-            f"Schließe nahtlos an das Ende des vorherigen Kapitels an: \"{prev_ending[-220:]}\". "
-            "Baue am Ende dieses Kapitels eine natürliche Spannungspause (Mini-Cliffhanger) für den Kapitelwechsel ein."
+            f"Schließe nahtlos an das Ende des vorherigen Kapitels an: \"{prev_ending[-240:]}\". "
+            "Wiederhole KEINE Kulissen-Klischees aus früheren Kapiteln (kein zweites Mal Regen am Fenster oder Mahagoni-Tisch!). "
+            "Baue am Ende dieses Kapitels einen stillen, unwiderstehlichen Spannungs-Haken für das nächste Kapitel ein."
         )
 
-    min_segs = 12 if target_words >= 250 else 5
-    max_segs = 17 if target_words >= 250 else 9
+    min_segs = 9 if target_words >= 250 else 4
+    max_segs = 13 if target_words >= 250 else 7
     prompt = f"""
-Schreibe jetzt KAPITEL {chapter_idx + 1} von {total_chapters} der deutschen Hörgeschichte "{bp['title_de']}".
+Schreibe jetzt KAPITEL {chapter_idx + 1} von {total_chapters} der deutschen ICH-Hörgeschichte "{bp['title_de']}".
 
 RAHMEN:
+- Erzählperspektive: DURCHGEHEND ICH-ERZÄHLER ({bp.get('protagonist_name')}, {bp.get('protagonist_gender', 'female')}) erzählt persönlich und ruhig aus der eigenen Erinnerung!
 - Schauplatz: {bp.get('setting_city', 'München')}
-- Hauptfigur: {bp.get('protagonist_name')} ({bp.get('protagonist_gender', 'female')})
 - Gegenspieler: {bp.get('antagonist_name')}
 - Kapitel-Titel: {chapter.get('title_de')}
 - Handlung dieses Kapitels: {chapter.get('beat_summary_de')}
-- PFLICHTUMFANG dieses Kapitels: MINDESTENS {target_words} bis {int(target_words * 1.22)} Wörter (aufgeteilt in {min_segs} bis {max_segs} ausführliche Sprech-Abschnitte — NICHT zu kurz fassen!).
+- PFLICHTUMFANG dieses Kapitels: MINDESTENS {target_words} bis {int(target_words * 1.22)} Wörter (aufgeteilt in {min_segs} bis {max_segs} fließende Hörbuch-Absätze — NICHT zerstückeln!).
 - Verfügbare Szenen-IDs für dieses Kapitel (gleichmäßig verwenden): {scene_indices}
 
 {special_rule}
 
-STILREGELN:
-- Schreibe wie ein lebendiges, atmosphärisches deutsches Hörspiel/Hörbuch: ausführliche Szenenbilder, innere Gedanken, echte Spannung, konkrete Alltagsdetails (Kaffeetasse, Regengeräusch, Aktenstempel, Blickkontakt, Stille im Raum).
-- Baue echte, mehrzeilige wörtliche Rede ein und markiere sie mit `speaker`:
-  - `"narrator"` für Erzähltext
-  - `"male"` für wörtliche Rede einer männlichen Figur (ohne Anführungszeichen vorlesen lassen, Text einfach natürlich sprechen)
-  - `"female"` für wörtliche Rede einer weiblichen Figur
-- Jeder Abschnitt (`text`) hat 26 bis 55 Wörter (2 bis 3 flüssige Sätze pro Abschnitt — perfekt für ruhiges Hörbuch-Timing!).
-- `emotion`: `"calm"`, `"tense"`, `"reveal"` oder `"warm"`.
-- VERBOTEN: {', '.join(GERMAN_AI_CLICHES[:6])}.
+STILREGELN (ECHTES AUDIOBOOK / GESCHICHTEN-ERZÄHLER-FEELING):
+- Fließende, warme, gesprochene Erzählsprache wie ein echter Mensch am Abend: tiefe innere Gedanken, menschliche Verletzlichkeit, leise Beobachtungen (ein zittriger Atemzug, ein spöttischer Blick, eine kalte Tasse Kaffee, ein vergessener Brief) und packendes Gefühlstempo.
+- Bette kurze, scharfe, ALLTAGSECHTE wörtliche Rede direkt in den Erzählfluss mit deutschen Anführungszeichen („...“) ein (z. B. „Du hast hier nichts mehr zu suchen“, sagte mein Bruder leise und grinste mich an. Ich antwortete nicht. Ich legte nur den Schlüssel auf den Tisch.).
+- Verwende DURCHGEHEND `"speaker": "narrator"` (EIN warmer Erzähler liest die ganze Geschichte nahtlos und ohne harte Stimmenbrüche wie ein professionelles Hörbuch!).
+- Jeder Absatz (`text`) hat 36 bis 68 Wörter (3 bis 5 weich verbundene Sätze — perfekt für ruhiges, fesselndes Zuhören beim Entspannen oder Autofahren!).
+- `emotion`: `"calm"` (ruhige Erzählung), `"tense"` (Konflikt/Demütigung), `"reveal"` (der entscheidende Enthüllungsmoment) oder `"warm"` (Berührung/Ruhe am Ende).
+- VERBOTEN: {', '.join(GERMAN_AI_CLICHES[:10])}, hölzerne Behördensprache, IT-Fachjargon (SAP/ERP/CAN-Bus).
 
 Gib EXAKT dieses JSON-Objekt zurück:
 {{
@@ -278,17 +285,17 @@ Gib EXAKT dieses JSON-Objekt zurück:
         deficit = max(140, target_words - ch_words + 60)
         tail_ctx = " ".join(s["text"] for s in cleaned[-3:])[-360:]
         extra_rule = (
-            "Schließe danach mit einem 120–150 Wörter langen persönlichen Schlussgedanken des Erzählers und einer Frage an die Zuschauer ab."
+            "Schließe danach mit einem ehrlichen, ruhigen 80–110 Wörter langen Nachklang aus der ICH-Perspektive und einer einfachen Frage an die Zuhörer ab (KEINE Moralpredigt wie 'Was lehrt uns diese Geschichte'!)."
             if is_last
             else "Baue am Ende eine leise, packende Spannungspause vor dem nächsten Kapitel auf."
         )
         cont_prompt = f"""
-Setze KAPITEL {chapter_idx + 1} ("{chapter.get('title_de')}") der Geschichte "{bp['title_de']}" nahtlos fort.
+Setze KAPITEL {chapter_idx + 1} ("{chapter.get('title_de')}") der ICH-Hörgeschichte "{bp['title_de']}" nahtlos in der Ich-Perspektive fort.
 Bisheriger letzter Absatz dieses Kapitels: "{tail_ctx}"
 
-Schreibe jetzt noch 6 bis 9 ausführliche Sprech-Abschnitte (insgesamt MINDESTENS {deficit} Wörter) mit tieferem Dialog, konkreten Beobachtungen und emotionaler Spannung, die direkt an diesen Moment anschließen.
+Schreibe jetzt noch 5 bis 7 fließende Hörbuch-Absätze (insgesamt MINDESTENS {deficit} Wörter) mit tieferem inneren Gefühl, alltagsnaher wörtlicher Rede („...“) und emotionaler Spannung, die direkt an diesen Moment anschließen.
 {extra_rule}
-Verwende speaker ("narrator", "male", "female") und emotion ("calm", "tense", "reveal", "warm").
+Verwende durchgehend speaker "narrator" und emotion ("calm", "tense", "reveal", "warm").
 Gib EXAKT dieses JSON-Objekt zurück: {{"segments": [{{"speaker": "narrator", "emotion": "tense", "text": "..."}}]}}
 """
         try:
@@ -397,7 +404,7 @@ def format_seo_aeo_description(script: dict[str, Any], chapters_timed: list[dict
     lines.append(f"• Kategorie: {pillar_cfg['playlist_title']}")
     lines.append(f"• Schauplatz: {script.get('setting_city', 'Deutschland')}")
     lines.append(f"• Kernthema: {_clean_text(str(seo.get('theme_summary_de', '')))}")
-    lines.append("• Format: Deutsche Hörgeschichte mit mehrstimmiger Erzählung & filmischer Illustration")
+    lines.append("• Format: Deutsche Hörgeschichte (Ich-Erzählung) mit ruhiger Klavierbegleitung & entspannender 1080p-Optik")
     lines.append("")
 
     # Layer 3: Exact 00:00 YouTube Chapters (Google Key Moments!)
@@ -429,5 +436,5 @@ def format_seo_aeo_description(script: dict[str, Any], chapters_timed: list[dict
         "Alle Namen und Details wurden zum Schutz der Privatsphäre frei erfunden."
     )
     lines.append("")
-    lines.append("#WahreGeschichten #Hörgeschichte #Familiendrama #Karma #HörbuchDeutsch #StilleWendungen")
+    lines.append(str(pillar_cfg.get("hashtags_de") or "#Hörgeschichte #WahreGeschichten #HörbuchDeutsch #StilleWendungen"))
     return "\n".join(lines).strip()

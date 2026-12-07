@@ -169,18 +169,23 @@ def _deterministic_script_lint(
         warnings.append(f"Thumbnail hook '{hook_thumb}' too long (>8 words / >48 chars) — keep crisp 4-7 words for mobile legibility")
         score -= 6
 
-    # 5. Multi-Voice Drama Ratio & Original Host Commentary (YPP Transformative Value!)
-    dialogue_segs = sum(1 for s in segs if str(s.get("speaker") or "") in ("male", "female"))
+    # 5. Embedded Dialogue Richness & Natural Audiobook Reflection (YPP Transformative Value!)
+    dialogue_segs = sum(
+        1
+        for s in segs
+        if str(s.get("speaker") or "") in ("male", "female")
+        or any(q in str(s.get("text") or "") for q in ("„", "“", '"'))
+    )
     dialogue_ratio = dialogue_segs / max(1, len(segs))
     if len(segs) >= 12 and dialogue_ratio < 0.14:
-        warnings.append(f"Low character dialogue ratio ({dialogue_ratio:.0%}) — risks monotonous AI narration")
-        score -= 8
-
-    # Check closing host reflection (last 3 segments should contain reflective question or takeaway)
-    closing_tail = " ".join(str(s.get("text") or "") for s in segs[-4:])
-    if len(segs) >= 20 and ("?" not in closing_tail and len(closing_tail.split()) < 65):
-        warnings.append("Closing narrator reflection feels abrupt or lacks audience discussion prompt")
+        warnings.append(f"Low embedded dialogue ratio ({dialogue_ratio:.0%}) — add lived-in quotes for emotional immersion")
         score -= 6
+
+    # Check closing reflection (warm human takeaway + question, ZERO ChatGPT moralizing sermon!)
+    closing_tail = " ".join(str(s.get("text") or "") for s in segs[-3:])
+    if len(segs) >= 15 and ("?" not in closing_tail and len(closing_tail.split()) < 45):
+        warnings.append("Closing narrator reflection feels abrupt or lacks audience discussion prompt")
+        score -= 5
 
     # 6. Cross-Video Anti-Template Diversity Check (against last 2 published videos)
     if recent_videos:
@@ -229,8 +234,8 @@ Bewerte ehrlich (0-100):
 2. `hook_strength`: Packt der Cold Open in 15 Sekunden ohne Begrüßung/Floskeln? (0-100)
 3. `human_naturalness`: Klingt das Deutsch authentisch, lebendig und menschlich (KEIN KI-Slop)? (0-100)
 4. `dach_authenticity`: Wirken Schauplatz, Dialoge und rechtliche Wendung glaubwürdig für Deutschland/Österreich/Schweiz? (0-100)
-5. `needs_title_or_hook_fix`: true/false (AUCH true wenn der Thumbnail-Text zu kurz/trocken ist wie ein 1-2-Wort-Substantiv z. B. "SAP PROTOKOLL" oder "DAS ERBE" ohne Verb/Emotion, ODER zu lang >46 Zeichen, ODER dem Titel zu ähnlich!)
-6. `better_title_de`: Optional besserer deutscher Titel (45-68 Zeichen, 100 % fehlerfreie deutsche Rechtschreibung!) falls nötig, sonst ""
+5. `needs_title_or_hook_fix`: true/false (AUCH true wenn der Titel trocken/technisch mit Doppelpunkt beginnt z. B. "SAP-Verrat:" statt einer emotionalen Ich-Geschichte, ODER der Thumbnail-Text zu kurz/trocken ist wie ein 1-2-Wort-Substantiv z. B. "SAP PROTOKOLL" ohne Verb/Emotion, ODER zu lang >46 Zeichen, ODER dem Titel zu ähnlich!)
+6. `better_title_de`: Optional besserer emotionaler deutscher ICH-Erzählungs-Titel (50-74 Zeichen, alltagsnah, kein trockener IT-Jargon, kein 2-Wort-Doppelpunkt-Label, 100 % fehlerfreie deutsche Rechtschreibung!) falls nötig, sonst ""
 7. `better_thumbnail_hook_de`: Optional besserer 4-7 Wörter Thumbnail-Text (24-44 Zeichen, 100 % fehlerfreie deutsche Rechtschreibung, MUSS ein packender Mini-Drama-Satz oder direktes Zitat mit Verb & Twist sein, komplett anders als Titel — z. B. "ER FEUERTE MICH. DANN SAH ER DIE DATEI." oder "SIE LACHTEN MICH AUS. BIS DER NOTAR KAM.", NIEMALS nur 1-2 trockene Substantive!), sonst ""
 8. `better_first_segment_de`: Optional schärferer Cold-Open-Eröffnungssatz falls der Anfang schwach/passiv ist, sonst ""
 9. `issues`: Liste konkreter Kritikpunkte (max 4)

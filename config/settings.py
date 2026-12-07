@@ -73,11 +73,12 @@ YT_CATEGORY_ID = "24"  # Entertainment (Hörgeschichten / Drama Storytelling)
 DEFAULT_LANGUAGE = "de"
 MADE_FOR_KIDS = False
 
-# Video Spec (TRUE NATIVE FULL HD 1920x1080 @ 30fps — OpenCV HDR-Bloom Physics ASMR + Story HUD!)
+# Video & Audio Spec (TRUE NATIVE FULL HD 1920x1080 @ 30fps Physics ASMR + Seamless Audiobook Storytelling!)
 VIDEO_WIDTH = int(os.environ.get("STORY_VIDEO_WIDTH", "1920"))
 VIDEO_HEIGHT = int(os.environ.get("STORY_VIDEO_HEIGHT", "1080"))
 VIDEO_FPS = int(os.environ.get("STORY_VIDEO_FPS", "30"))
 VISUAL_MODE = os.environ.get("STORY_VISUAL_MODE", "physics_asmr_hud").strip().lower()
+AUDIO_STYLE = os.environ.get("STORY_AUDIO_STYLE", "audiobook_single").strip().lower()
 TARGET_MINUTES_DEFAULT = float(os.environ.get("STORY_TARGET_MINUTES", "12.0"))
 MIN_YPP_MIDROLL_SEC = 510.0  # 8:30 hard floor so mid-roll ads are ALWAYS unlocked (> 8:00)
 
@@ -104,6 +105,7 @@ PILLAR_CONFIG: dict[str, dict[str, object]] = {
         "tint": (6, 12, 22),
         "mood_key": "d_minor_tension",
         "particle": "rain",
+        "hashtags_de": "#Hörgeschichte #Bürodrama #Arbeitsplatz #WahreGeschichten #HörbuchDeutsch #StilleWendungen",
     },
     "familie_erbe": {
         "playlist_title": "Familie, Erbe & Verborgene Wahrheiten",
@@ -116,6 +118,7 @@ PILLAR_CONFIG: dict[str, dict[str, object]] = {
         "tint": (14, 10, 8),
         "mood_key": "a_minor_melancholy",
         "particle": "dust",
+        "hashtags_de": "#Hörgeschichte #Familiendrama #Erbe #WahreGeschichten #HörbuchDeutsch #StilleWendungen",
     },
     "ehe_verrat": {
         "playlist_title": "Liebe, Verrat & Der Moment Der Wahrheit",
@@ -128,6 +131,7 @@ PILLAR_CONFIG: dict[str, dict[str, object]] = {
         "tint": (13, 8, 15),
         "mood_key": "c_minor_drama",
         "particle": "bokeh",
+        "hashtags_de": "#Hörgeschichte #Ehedrama #Verrat #WahreGeschichten #HörbuchDeutsch #StilleWendungen",
     },
     "nachbarschaft_alltag": {
         "playlist_title": "Alltag, Nachbarn & Unerwartetes Karma",
@@ -140,44 +144,49 @@ PILLAR_CONFIG: dict[str, dict[str, object]] = {
         "tint": (6, 14, 12),
         "mood_key": "e_minor_reflective",
         "particle": "snow",
+        "hashtags_de": "#Hörgeschichte #Alltagsdrama #Karma #WahreGeschichten #HörbuchDeutsch #StilleWendungen",
     },
 }
 
 PILLAR_ORDER = ["arbeitsplatz", "familie_erbe", "ehe_verrat", "nachbarschaft_alltag"]
 
-# Verified Native German (DACH) Edge-TTS Multi-Voice Ensembles (0$ Free, Checked Live)
+# Verified Flagship German (DACH) Audiobook Narrators (1 warm seamless narrator per episode; rotated across episodes!)
 VOICE_CASTS: list[dict[str, str]] = [
     {
-        "id": "de_classic_warm",
-        "narrator": "de-DE-TanjaNeural",
-        "male": "de-DE-ChristophNeural",
-        "female": "de-AT-IngridNeural",
-        "rate_narrator": "-3%",
-        "rate_dialogue": "+0%",
+        "id": "de_seraphina_warm",
+        "gender": "female",
+        "narrator": "de-DE-SeraphinaMultilingualNeural",
+        "male": "de-DE-FlorianMultilingualNeural",
+        "female": "de-DE-SeraphinaMultilingualNeural",
+        "rate_narrator": "-5%",
+        "rate_dialogue": "-3%",
     },
     {
-        "id": "de_deep_male",
-        "narrator": "de-DE-ChristophNeural",
-        "male": "de-AT-JonasNeural",
-        "female": "de-DE-TanjaNeural",
+        "id": "de_florian_deep",
+        "gender": "male",
+        "narrator": "de-DE-FlorianMultilingualNeural",
+        "male": "de-DE-FlorianMultilingualNeural",
+        "female": "de-DE-SeraphinaMultilingualNeural",
         "rate_narrator": "-4%",
-        "rate_dialogue": "+1%",
+        "rate_dialogue": "-2%",
     },
     {
-        "id": "dach_austrian_story",
-        "narrator": "de-AT-IngridNeural",
-        "male": "de-DE-ChristophNeural",
-        "female": "de-CH-LeniNeural",
-        "rate_narrator": "-2%",
-        "rate_dialogue": "+0%",
+        "id": "de_katja_intimate",
+        "gender": "female",
+        "narrator": "de-DE-KatjaNeural",
+        "male": "de-DE-ConradNeural",
+        "female": "de-DE-KatjaNeural",
+        "rate_narrator": "-4%",
+        "rate_dialogue": "-2%",
     },
     {
-        "id": "dach_swiss_crisp",
-        "narrator": "de-CH-LeniNeural",
-        "male": "de-CH-JanNeural",
-        "female": "de-DE-TanjaNeural",
-        "rate_narrator": "-3%",
-        "rate_dialogue": "+0%",
+        "id": "de_conrad_story",
+        "gender": "male",
+        "narrator": "de-DE-ConradNeural",
+        "male": "de-DE-ConradNeural",
+        "female": "de-AT-IngridNeural",
+        "rate_narrator": "-5%",
+        "rate_dialogue": "-3%",
     },
 ]
 
@@ -306,7 +315,7 @@ GEMINI_MODELS = [
 ]
 LOCAL_GEMINI_KEY_IDS = ["key_10", "key_11", "key_13", "key_09", "key_02"]
 
-# Anti-AI Slop & Brand Safety Guards (German + General)
+# Anti-AI Slop & Preachy Ending Guards (German + General)
 GERMAN_AI_CLICHES = [
     "tauchen wir ein",
     "willkommen zurück auf meinem kanal",
@@ -319,6 +328,11 @@ GERMAN_AI_CLICHES = [
     "schnall dich an",
     "zusammenfassend lässt sich sagen",
     "im reich der",
+    "was lehrt uns diese geschichte",
+    "diese geschichte zeigt uns",
+    "sie zeigt uns unmissverständlich",
+    "die moral dieser geschichte",
+    "sterile panik",
 ]
 
 AD_UNSAFE_TERMS = [
