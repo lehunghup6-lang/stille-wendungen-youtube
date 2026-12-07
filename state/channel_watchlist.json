@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T06:12:50.255558+00:00",
+  "updated_at": "2026-12-07T02:56:05.822810+00:00",
   "max_channels": 48,
   "channels": [
     {
@@ -248,6 +248,46 @@
       "active": true,
       "verified_top_views": 79268,
       "discovered_at": "2026-12-06"
+    },
+    {
+      "channel_id": "UCVtgeCfEzPrNSZb5o2sccaQ",
+      "name": "Geschichten der Rache",
+      "group": "de_story",
+      "active": true,
+      "verified_top_views": 38812,
+      "discovered_at": "2026-12-07"
+    },
+    {
+      "channel_id": "UCSgTayD3az_9CjVW_e5_SZQ",
+      "name": "Claudias Geschichtenstube",
+      "group": "de_story",
+      "active": true,
+      "verified_top_views": 545050,
+      "discovered_at": "2026-12-07"
+    },
+    {
+      "channel_id": "UCElsXtT2LRKitrEXq19I99g",
+      "name": "Seidenstimme",
+      "group": "de_story",
+      "active": true,
+      "verified_top_views": 39372,
+      "discovered_at": "2026-12-07"
+    },
+    {
+      "channel_id": "UCVxJEHnkpAzQsu1e87chHKA",
+      "name": "Malevolent Mischief",
+      "group": "de_story",
+      "active": true,
+      "verified_top_views": 36001,
+      "discovered_at": "2026-12-07"
+    },
+    {
+      "channel_id": "UCEiaRDP65sJyS7s90uCAJdg",
+      "name": "Tuyết Lộc Audio",
+      "group": "vn_audio",
+      "active": true,
+      "verified_top_views": 62792,
+      "discovered_at": "2026-12-07"
     }
   ],
   "reddit_feeds": [

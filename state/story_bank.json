@@ -302,5 +302,27 @@
     "conflict_motif": "In Wien prahlt der Schwager beim Sonntagskaffee großspurig damit, das historische Zinshaus der Familie günstig zu verscherbeln – ohne zu wissen, dass die vermeintliche Mieterin im Dachgeschoss die eingetragene Eigentümerin ist.",
     "status": "new",
     "added_at": "2026-12-06T06:14:47.641081+00:00"
+  },
+  {
+    "id": "scout_1796612192_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Best of Reddit",
+    "source_video_id": "9xN_V3UpL1Q",
+    "source_views": 55169,
+    "outlier_ratio": 21.19,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Eine alte, im Tresor hinterlegte Generalvollmacht entzieht dem arrogant gewordenen Nachfolger mit sofortiger Wirkung jede Geschäftsführungsbefugnis.",
+    "plot_beats_5act": [
+      "Akt 1: Kalter Empfang im Konferenzraum einer Münchner Kanzlei, während mein Schwager mich offen als unwichtig abstempelt.",
+      "Akt 2: Die arrogante Präsentation des gefälschten Übernahmevertrags vor den versammelten Familienmitgliedern.",
+      "Akt 3: Mein ruhiges Herausholen des original beglaubigten Dokuments aus meiner Aktentasche, das alle seine Pläne blockiert.",
+      "Akt 4: Der Notar bestätigt die uneingeschränkte Gültigkeit meiner Vollmacht und bricht die Verhandlung sofort ab.",
+      "Akt 5: Die geordnete Übernahme der Geschäftsführung und die Einsicht, dass Ehrlichkeit am Ende siegt."
+    ],
+    "conflict_motif": "Mein Schwager drängt mich beim Notartermin in München aus dem Familienbetrieb, doch er übersieht eine unterschriebene Vollmacht aus dem Jahr 2012.",
+    "status": "new",
+    "added_at": "2026-12-07T02:56:32.769106+00:00"
   }
 ]

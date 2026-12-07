@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-12-07T02:56:33.590346+00:00",
+  "total_videos": 1,
+  "total_views": 2,
+  "by_pillar": [
+    {
+      "key": "arbeitsplatz",
+      "count": 1,
+      "avg_composite": 112.0
+    }
+  ],
+  "by_thumbnail_style": [
+    {
+      "key": "cinema_gradient",
+      "count": 1,
+      "avg_composite": 112.0
+    }
+  ],
+  "by_art_style": [
+    {
+      "key": "oil_european",
+      "count": 1,
+      "avg_composite": 112.0
+    }
+  ],
+  "by_voice_cast": [
+    {
+      "key": "de_classic_warm",
+      "count": 1,
+      "avg_composite": 112.0
+    }
+  ]
+}
