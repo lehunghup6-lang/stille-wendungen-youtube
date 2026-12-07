@@ -324,5 +324,93 @@
     "conflict_motif": "Mein Schwager drängt mich beim Notartermin in München aus dem Familienbetrieb, doch er übersieht eine unterschriebene Vollmacht aus dem Jahr 2012.",
     "status": "new",
     "added_at": "2026-12-07T02:56:32.769106+00:00"
+  },
+  {
+    "id": "scout_1796619670_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Claudias Geschichtenstube",
+    "source_video_id": "KZoCJtpVYYE",
+    "source_views": 545400,
+    "outlier_ratio": 14.08,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Der vermeintlich mittellose Vater hat vor Jahren das gesamte Anwesen erworben und die Brauteltern per Nießbrauchvertrag vertraglich an die Kandare genommen.",
+    "plot_beats_5act": [
+      "Akt 1: Die demonstrative Degradierung bei der Tischordnung durch die statusfixierten Schwiegereltern in einem Salzburger Schlosshotel.",
+      "Akt 2: Herablassende Sprüche am Tisch und das sichtbare Unbehagen des eigenen Sohnes, der den Schein wahren will.",
+      "Akt 3: Der Vater zieht ruhig eine alte Ledertasche hervor, in der die notarielle Eigentumsurkunde des Schlosses liegt.",
+      "Akt 4: Das Erscheinen des Hoteldirektors, der sich vor dem alten Herrschaftsbesitzer verneigt und die Gäste zur Räumung bittet.",
+      "Akt 5: Einsicht des Sohnes, die Demütigung der Schwiegereltern und die friedliche Weiterführung des Familienfriedens zu den Bedingungen des Vaters."
+    ],
+    "conflict_motif": "Bei der standesamtlichen Trauung in Salzburg wird der bescheidene Vater des Bräutigams in die hinterste Ecke neben den Lastenaufzug platziert – bis der Wirt des Hauses mit einer historischen Vollmacht erscheint.",
+    "status": "new",
+    "added_at": "2026-12-07T05:01:10.562439+00:00"
+  },
+  {
+    "id": "scout_1796619670_1",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Claudias Geschichtenstube",
+    "source_video_id": "k5Inf2t3FvM",
+    "source_views": 514927,
+    "outlier_ratio": 13.29,
+    "viral_score": 90,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Der ehemalige, damals mittellose Lehrling ist inzwischen der Haupteigentümer der gesamten Immobilie und hat den Mietvertrag auf unbestimmte Zeit verlängert.",
+    "plot_beats_5act": [
+      "Akt 1: Die schmerzhafte Räumung des geliebten Buchladens in München-Schwabing durch einen eiskalten neuen Investor.",
+      "Akt 2: Die arrogante Zurechtweisung durch den Makler, der keinen Respekt vor jahrzehntelanger Handwerksarbeit hat.",
+      "Akt 3: Ein eleganter, älterer Herr betritt den Laden und blickt auf die alte Kasse aus den Neunzigerjahren.",
+      "Akt 4: Er legt den originalen Schuldschein von damals auf den Tresen – längst beglichen durch lebenslangen stillen Respekt – und zeigt den neuen Grundbucheintrag.",
+      "Akt 5: Der Makler muss mit leeren Händen abziehen, während die Buchhändlerin bleibt und der Laden unter Denkmalschutz gestellt wird."
+    ],
+    "conflict_motif": "Nach 35 Jahren treuer Pflichterfüllung wird eine alte Buchhändlerin aus ihrem Laden in der Münchener Altstadt gedrängt – am Tag der Räumung steht jener junge Lehrling vor ihr, dem sie damals das Startkapital schenkte.",
+    "status": "new",
+    "added_at": "2026-12-07T05:01:10.562439+00:00"
+  },
+  {
+    "id": "scout_1796619670_2",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Wahre Schicksale",
+    "source_video_id": "4efEq3ue8Rw",
+    "source_views": 154353,
+    "outlier_ratio": 9.61,
+    "viral_score": 88,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Die vermeintlich obdachlose Seniorin ist die Alleinerbin der Gastro-Holding, die gerade über die Lizenz des Restaurants entscheidet.",
+    "plot_beats_5act": [
+      "Akt 1: Die offene Verachtung am Nebentisch und die Weigerung des Personals, der alten Dame einen Kaffee zu servieren.",
+      "Akt 2: Eine junge Kellnerin zeigt Mitgefühl, teilt ihr Pausenbrot und wird daraufhin vom Filialleiter vor versammelter Mannschaft abgemahnt.",
+      "Akt 3: Die Seniorin steht auf, öffnet ihren schlichten Jutebeutel und zückt die goldene Gesellschafterkarte.",
+      "Akt 4: Der Geschäftsführer bricht in Panik aus, während die gütige Kellnerin sofort zur neuen Betriebsleiterin ernannt wird.",
+      "Akt 5: Die Genugtuung der Gerechtigkeit und die Erkenntnis, dass wahrer Adel im Charakter liegt."
+    ],
+    "conflict_motif": "In einem edlen Restaurant in Zürich wird eine ältere Frau in schlichter Strickjacke vom arroganten Oberkellner und Gästen wie Luft behandelt – bis der Inhaber persönlich erscheint.",
+    "status": "new",
+    "added_at": "2026-12-07T05:01:10.562439+00:00"
+  },
+  {
+    "id": "scout_1796619670_3",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Dưới Mái Làng Quê",
+    "source_video_id": "J5ZB5jk08dg",
+    "source_views": 17306,
+    "outlier_ratio": 11.14,
+    "viral_score": 91,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Alle gemeinsamen Konten und Immobilien wurden längst über einen verdeckten Treuhandvertrag auf den Namen der Ehefrau überschrieben, während der untreue Gatte vor dem Anwalt in das offene Messer läuft.",
+    "plot_beats_5act": [
+      "Akt 1: Die Entdeckung des Betrugs am heimischen Frühstückstisch in Hamburg-Blankenese.",
+      "Akt 2: Die arrogante Haltung des Ehemanns, der glaubt, seine Frau stehe nach der Scheidung mittellos auf der Straße.",
+      "Akt 3: Der Gang zum Fachanwalt für Familienrecht, bei dem die heimlich gesicherten Beweise und notariellen Abtretungen auf den Tisch kommen.",
+      "Akt 4: Der offizielle Scheidungstermin, bei dem der Ehemann triumphiert – bis der Notar die Abtretungsurkunden verliest.",
+      "Akt 5: Der tiefe Sturz des Betrügers und die absolute finanzielle und persönliche Freiheit der erzählenden Ehefrau."
+    ],
+    "conflict_motif": "Nach zehn Jahren treuer Ehe in Hamburg erfährt die Ehefrau durch einen zufälligen Posteingang vom doppelten Leben ihres Mannes und bereitet keinen lauten Streit, sondern einen juristischen Schachzug vor.",
+    "status": "new",
+    "added_at": "2026-12-07T05:01:10.562439+00:00"
   }
 ]

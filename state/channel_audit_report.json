@@ -1,16 +1,16 @@
 {
-  "audited_at_utc": "2026-12-07T02:56:33.834952+00:00",
+  "audited_at_utc": "2026-12-07T05:01:11.749095+00:00",
   "channel_health_score": 100,
   "total_published_videos": 1,
   "recent_window": 1,
   "avg_recent_qc_score": 100.0,
-  "watchlist_active_channels": 40,
-  "story_bank_unused_total": 29,
+  "watchlist_active_channels": 41,
+  "story_bank_unused_total": 33,
   "story_bank_unused_by_pillar": {
     "arbeitsplatz": 6,
-    "familie_erbe": 10,
-    "ehe_verrat": 7,
-    "nachbarschaft_alltag": 6
+    "familie_erbe": 11,
+    "ehe_verrat": 8,
+    "nachbarschaft_alltag": 8
   },
   "diversity_check": {
     "pillars": {

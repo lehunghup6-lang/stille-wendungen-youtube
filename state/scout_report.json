@@ -1,31 +1,51 @@
 {
-  "run_at_utc": "2026-12-07T02:56:32.785747+00:00",
-  "watchlist_channels": 40,
+  "run_at_utc": "2026-12-07T05:01:10.650141+00:00",
+  "watchlist_channels": 41,
   "new_channels_promoted": [
-    "Geschichten der Rache",
-    "Claudias Geschichtenstube",
-    "Seidenstimme",
-    "Malevolent Mischief",
-    "Tuyết Lộc Audio"
+    "KiWi-Kanal"
   ],
-  "unique_outliers_found": 131,
-  "captions_mined": 1,
-  "new_blueprints_added": 1,
-  "total_bank_size": 30,
+  "unique_outliers_found": 130,
+  "captions_mined": 0,
+  "new_blueprints_added": 4,
+  "total_bank_size": 34,
   "unused_by_pillar": {
     "arbeitsplatz": 6,
-    "familie_erbe": 10,
-    "ehe_verrat": 7,
-    "nachbarschaft_alltag": 6
+    "familie_erbe": 11,
+    "ehe_verrat": 8,
+    "nachbarschaft_alltag": 8
   },
   "top_added_samples": [
     {
-      "id": "scout_1796612192_0",
+      "id": "scout_1796619670_0",
       "pillar": "familie_erbe",
       "viral_score": 92,
-      "source_channel": "Best of Reddit",
-      "source_views": 55169,
-      "conflict_motif": "Mein Schwager drängt mich beim Notartermin in München aus dem Familienbetrieb, doch er übersieht eine unterschriebene Vollmacht aus dem Jahr 2012."
+      "source_channel": "Claudias Geschichtenstube",
+      "source_views": 545400,
+      "conflict_motif": "Bei der standesamtlichen Trauung in Salzburg wird der bescheidene Vater des Bräutigams in die hinterste Ecke neben den Lastenaufzug platziert – bis der Wirt des Hauses mit einer historischen Vollmacht erscheint."
+    },
+    {
+      "id": "scout_1796619670_1",
+      "pillar": "nachbarschaft_alltag",
+      "viral_score": 90,
+      "source_channel": "Claudias Geschichtenstube",
+      "source_views": 514927,
+      "conflict_motif": "Nach 35 Jahren treuer Pflichterfüllung wird eine alte Buchhändlerin aus ihrem Laden in der Münchener Altstadt gedrängt – am Tag der Räumung steht jener junge Lehrling vor ihr, dem sie damals das Startkapital schenkte."
+    },
+    {
+      "id": "scout_1796619670_2",
+      "pillar": "nachbarschaft_alltag",
+      "viral_score": 88,
+      "source_channel": "Wahre Schicksale",
+      "source_views": 154353,
+      "conflict_motif": "In einem edlen Restaurant in Zürich wird eine ältere Frau in schlichter Strickjacke vom arroganten Oberkellner und Gästen wie Luft behandelt – bis der Inhaber persönlich erscheint."
+    },
+    {
+      "id": "scout_1796619670_3",
+      "pillar": "ehe_verrat",
+      "viral_score": 91,
+      "source_channel": "Dưới Mái Làng Quê",
+      "source_views": 17306,
+      "conflict_motif": "Nach zehn Jahren treuer Ehe in Hamburg erfährt die Ehefrau durch einen zufälligen Posteingang vom doppelten Leben ihres Mannes und bereitet keinen lauten Streit, sondern einen juristischen Schachzug vor."
     }
   ]
 }
