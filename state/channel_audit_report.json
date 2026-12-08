@@ -1,29 +1,33 @@
 {
-  "audited_at_utc": "2026-12-07T05:01:11.749095+00:00",
+  "audited_at_utc": "2026-12-08T05:01:26.196209+00:00",
   "channel_health_score": 100,
-  "total_published_videos": 1,
-  "recent_window": 1,
+  "total_published_videos": 2,
+  "recent_window": 2,
   "avg_recent_qc_score": 100.0,
-  "watchlist_active_channels": 41,
-  "story_bank_unused_total": 33,
+  "watchlist_active_channels": 42,
+  "story_bank_unused_total": 35,
   "story_bank_unused_by_pillar": {
-    "arbeitsplatz": 6,
-    "familie_erbe": 11,
+    "arbeitsplatz": 7,
+    "familie_erbe": 12,
     "ehe_verrat": 8,
     "nachbarschaft_alltag": 8
   },
   "diversity_check": {
     "pillars": {
-      "arbeitsplatz": 1
+      "arbeitsplatz": 1,
+      "familie_erbe": 1
     },
     "art_styles": {
-      "oil_european": 1
+      "oil_european": 1,
+      "watercolor_ink": 1
     },
     "thumbnail_styles": {
-      "cinema_gradient": 1
+      "cinema_gradient": 1,
+      "magazine_left": 1
     },
     "voice_casts": {
-      "de_classic_warm": 1
+      "de_classic_warm": 1,
+      "de_seraphina_warm": 1
     },
     "back_to_back_template_repeats": 0
   },

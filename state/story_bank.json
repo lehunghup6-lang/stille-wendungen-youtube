@@ -414,5 +414,71 @@
     "conflict_motif": "Nach zehn Jahren treuer Ehe in Hamburg erfährt die Ehefrau durch einen zufälligen Posteingang vom doppelten Leben ihres Mannes und bereitet keinen lauten Streit, sondern einen juristischen Schachzug vor.",
     "status": "new",
     "added_at": "2026-12-07T05:01:10.562439+00:00"
+  },
+  {
+    "id": "scout_1796706085_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Sâm Kể Chuyện Đêm Khuya",
+    "source_video_id": "zkcZ-c8q19c",
+    "source_views": 22030,
+    "outlier_ratio": 14.69,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Ein beim Jugendamt hinterlegtes, versiegeltes Dokument klärt die wahren Gründe der damaligen Flucht und beweist die Vaterschaft über jeden Zweifel.",
+    "plot_beats_5act": [
+      "Akt 1: Zufälliges Wiedersehen im regnerischen München und der Schock über das Kind.",
+      "Akt 2: Die kalte Abweisung durch die Ex-Frau und ihre scheinbar neue Partnerschaft.",
+      "Akt 3: Das Finden eines alten, vergessenen Briefes und der Gang zum Familienanwalt.",
+      "Akt 4: Die rechtliche Aufklärung und das emotionale Geständnis über damaligen Druck.",
+      "Akt 5: Ein Neuanfang als Familie und die Erkenntnis, dass Vertrauen stärker ist als Stolz."
+    ],
+    "conflict_motif": "Vier Jahre nach der schmerzhaften Trennung begegnet ein Bundeswehroffizier in einem Münchner Café seiner Ex-Frau und bemerkt an dem kleinen Jungen an ihrer Hand unverkennbar seine eigenen Züge.",
+    "status": "new",
+    "added_at": "2026-12-08T05:01:25.115117+00:00"
+  },
+  {
+    "id": "scout_1796706085_1",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:de_story",
+    "source_channel": "KiWi-Kanal",
+    "source_video_id": "Ht06t_6VA8A",
+    "source_views": 130207,
+    "outlier_ratio": 11.89,
+    "viral_score": 88,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Die vermeintlich einfache Dorfbewohnerin stellt sich als die neue Hauptinhaberin eines strategischen Partners heraus, deren Vertrag seine Unterschrift benötigt.",
+    "plot_beats_5act": [
+      "Akt 1: Der stressige Alltag im feinen Anzug und das abrupte Ende mitten im nirgendwo.",
+      "Akt 2: Die vermeintliche Rettung durch eine Frau, die er im Betrieb einst arrogant behandelte.",
+      "Akt 3: Die schmerzhafte Erkenntnis seiner eigenen menschlichen Kälte während der Zwangspause.",
+      "Akt 4: Das entscheidende Meeting am nächsten Morgen im Hamburger Hafen mit vertretem Rollen.",
+      "Akt 5: Die radikale Umstellung seines Lebensstils und eine Entschuldigung, die von Herzen kommt."
+    ],
+    "conflict_motif": "Ein strenger Hamburger Logistikmanager hetzt jahrelang von Termin zu Termin, bis sein Firmenwagen auf einer einsamen Landstraße streikt und er auf die Hilfe einer von ihm einst entlassenen Mitarbeiterin angewiesen ist.",
+    "status": "new",
+    "added_at": "2026-12-08T05:01:25.115117+00:00"
+  },
+  {
+    "id": "scout_1796706085_2",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Die Rache im Verborgenen",
+    "source_video_id": "s2DfCW1eH7E",
+    "source_views": 12330,
+    "outlier_ratio": 6.69,
+    "viral_score": 91,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Die Übertragung der gesamten Firmenanteile lief über ihren Namen, da sie die eigentliche Stifterin der Rettungskapitalien war.",
+    "plot_beats_5act": [
+      "Akt 1: Die öffentliche Herabsetzung vor hundert feinen Gästen in Zürich.",
+      "Akt 2: Das triumphierende Lächeln des Vaters und seiner neuen Bekannten.",
+      "Akt 3: Der Gang zur Hoteldirektion und das Abspielen des vorbereiteten Überwachungsvideos.",
+      "Akt 4: Die Vorlage des echten Gesellschaftsvertrags durch den herbeigerufenen Notar.",
+      "Akt 5: Der leise Auszug der Tochter und die plötzliche Fassungslosigkeit der Familie."
+    ],
+    "conflict_motif": "Auf einer eleganten Hochzeitsfeier am Zürcher See stellt der wohlhabende Vater seine Tochter, die als einfache Hotelangestellte arbeitet, vor versammelten Gästen als bloßes Personal dar.",
+    "status": "new",
+    "added_at": "2026-12-08T05:01:25.115117+00:00"
   }
 ]
