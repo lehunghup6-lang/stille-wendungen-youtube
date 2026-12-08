@@ -1,5 +1,5 @@
 {
-  "episode_counter": 3,
+  "episode_counter": 4,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -36,6 +36,21 @@
       "views": 0,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "DXEmU-nGfeI",
+      "url": "https://www.youtube.com/watch?v=DXEmU-nGfeI",
+      "published_at": "2026-12-08T06:45:53.730200+00:00",
+      "pillar": "arbeitsplatz",
+      "title_de": "Ich warf sie eiskalt raus – Jahre später rettete sie meine Karriere",
+      "thumbnail_hook_de": "„DU BIST NICHTS WERT!“ JETZT ENTSCHEIDET SIE.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_conrad_story",
+      "source_motif": "Ein strenger Hamburger Logistikmanager hetzt jahrelang von Termin zu Termin, bis sein Firmenwagen auf einer einsamen Landstraße streikt und er auf die Hilfe einer von ihm einst entlassenen Mitarbeiterin angewiesen ist.",
+      "duration_sec": 964.1,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
