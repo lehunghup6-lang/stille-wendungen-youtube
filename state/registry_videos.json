@@ -1,5 +1,5 @@
 {
-  "episode_counter": 4,
+  "episode_counter": 8,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -49,6 +49,21 @@
       "voice_cast": "de_conrad_story",
       "source_motif": "Ein strenger Hamburger Logistikmanager hetzt jahrelang von Termin zu Termin, bis sein Firmenwagen auf einer einsamen Landstraße streikt und er auf die Hilfe einer von ihm einst entlassenen Mitarbeiterin angewiesen ist.",
       "duration_sec": 964.1,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "aihL80ylWtM",
+      "url": "https://www.youtube.com/watch?v=aihL80ylWtM",
+      "published_at": "2026-12-08T19:44:22.385133+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Nach 35 Jahren warf mich der Makler raus – bis mein Lehrling kam",
+      "thumbnail_hook_de": "ER KANNTE DEN EIGENTÜMER NICHT.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Nach 35 Jahren treuer Pflichterfüllung wird eine alte Buchhändlerin aus ihrem Laden in der Münchener Altstadt gedrängt – am Tag der Räumung steht jener junge Lehrling vor ihr, dem sie damals das Startkapital schenkte.",
+      "duration_sec": 831.83,
       "qc_score": 100,
       "notify_subscribers": false
     }
