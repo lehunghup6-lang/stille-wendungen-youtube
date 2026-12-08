@@ -16,6 +16,7 @@ Engineering architecture built for both Windows & Ubuntu GitHub Actions (4 vCPU,
 """
 from __future__ import annotations
 
+import multiprocessing
 import os
 import subprocess
 import threading
@@ -89,7 +90,8 @@ def _render_chapter_card_clip(card_png: Path, dur_sec: float, out_mp4: Path, log
 
 
 def _physics_worker_task(args: tuple[str, str, float, int, str, list[float], str | None]) -> str:
-    """Top-level picklable worker for ProcessPoolExecutor (Windows spawn + Linux fork safe)."""
+    """Top-level picklable worker for ProcessPoolExecutor (spawn-safe on Linux & Windows)."""
+    t0 = time.time()
     world_id, pillar, dur_sec, seed, out_mp4_str, env_slice, hud_str = args
     render_physics_act_clip(
         world_id=world_id,
@@ -100,6 +102,7 @@ def _physics_worker_task(args: tuple[str, str, float, int, str, list[float], str
         audio_env=env_slice,
         hud_png=Path(hud_str) if hud_str else None,
     )
+    print(f"    [Render/Act] Done {Path(out_mp4_str).name} ({world_id}, {dur_sec:.0f}s) in {time.time() - t0:.1f}s", flush=True)
     return out_mp4_str
 
 
@@ -217,7 +220,9 @@ def render_story_video_16x9(
     )
     t_sim = time.time()
     if max_procs > 1:
-        with ProcessPoolExecutor(max_workers=max_procs) as ppool:
+        # CRITICAL: Always use 'spawn' on Linux so OpenCV TBB/pthread locks from thumbnail_maker NEVER deadlock workers!
+        mp_ctx = multiprocessing.get_context("spawn")
+        with ProcessPoolExecutor(max_workers=max_procs, mp_context=mp_ctx) as ppool:
             list(ppool.map(_physics_worker_task, [j[1] for j in physics_jobs]))
     else:
         for _idx, arg_t in physics_jobs:

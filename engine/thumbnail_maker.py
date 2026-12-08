@@ -258,6 +258,7 @@ def build_editorial_thumbnail_16x9(
     try:
         import cv2
 
+        cv2.setNumThreads(1)
         gray = cv2.cvtColor(np.asarray(raw), cv2.COLOR_RGB2GRAY)
         casc_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
         det = cv2.CascadeClassifier(casc_path)

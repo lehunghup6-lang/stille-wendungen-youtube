@@ -333,8 +333,8 @@ def generate_german_story(
         recent_titles=recent_titles or [],
     )
     chapters = bp["chapters"]
-    # German narration at -3% rate speaks ~138-148 words/minute; target 160 wpm request so real audio hits 11-14 min reliably
-    total_target_words = max(210, int(round(target_minutes * 160)))
+    # Warm audiobook narration (-5% rate + 0.36-0.56s breaths) speaks ~125-135 wpm; target 128 wpm -> crisp 12-15 min!
+    total_target_words = max(210, int(round(target_minutes * 128)))
     words_per_ch = max(95, total_target_words // max(1, len(chapters)))
 
     all_segments: list[dict[str, Any]] = []
