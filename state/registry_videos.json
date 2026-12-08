@@ -1,5 +1,5 @@
 {
-  "episode_counter": 1,
+  "episode_counter": 3,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -18,6 +18,21 @@
       "views": 2,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "TsNNidN9FQ8",
+      "url": "https://www.youtube.com/watch?v=TsNNidN9FQ8",
+      "published_at": "2026-12-08T04:59:46.763089+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Mein Vater enterbte mich vor allen Gästen – bis der Notar anrief",
+      "thumbnail_hook_de": "ER ENTERBTE MICH. DANN KAM DER NOTAR.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Beim traditionellen Familientreffen in einer Hamburger Villa verkündet der Senior stolz den Verkauf des gesamten Firmenimperiums an einen Investor – und dass die jahrelang treusorgende Tochter leer ausgeht.",
+      "duration_sec": 868.7,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
