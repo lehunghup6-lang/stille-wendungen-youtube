@@ -170,6 +170,25 @@ Gib EXAKT dieses JSON-Objekt zurück:
     bp["source_motif"] = seed.get("conflict_motif", "")
     bp["title_de"] = _clean_text(str(bp.get("title_de", "")))[:92]
     bp["thumbnail_hook_de"] = _clean_text(str(bp.get("thumbnail_hook_de", ""))).upper()[:48]
+    # Normalize seo_aeo & faq_de defensively so minor Gemini JSON shape drifts can NEVER crash formatting
+    raw_seo = bp.get("seo_aeo")
+    if isinstance(raw_seo, list) and raw_seo and isinstance(raw_seo[0], dict):
+        raw_seo = raw_seo[0]
+    if not isinstance(raw_seo, dict):
+        raw_seo = {}
+    norm_faqs: list[dict[str, str]] = []
+    for item in (raw_seo.get("faq_de") or []):
+        if isinstance(item, dict):
+            q = _clean_text(str(item.get("q") or item.get("question") or item.get("frage") or ""))
+            a = _clean_text(str(item.get("a") or item.get("answer") or item.get("antwort") or ""))
+            if q and a:
+                norm_faqs.append({"q": q, "a": a})
+        elif isinstance(item, (list, tuple)) and len(item) >= 2:
+            q, a = _clean_text(str(item[0])), _clean_text(str(item[1]))
+            if q and a:
+                norm_faqs.append({"q": q, "a": a})
+    raw_seo["faq_de"] = norm_faqs[:3]
+    bp["seo_aeo"] = raw_seo
     return bp
 
 
@@ -386,7 +405,8 @@ def generate_german_story(
 
 def format_seo_aeo_description(script: dict[str, Any], chapters_timed: list[dict[str, Any]]) -> str:
     """Build 5-Layer German SEO + AEO YouTube Description (Direct Lead + Facts + Chapters + FAQ + Disclaimer)."""
-    seo = script.get("seo_aeo", {})
+    raw_seo = script.get("seo_aeo")
+    seo = raw_seo if isinstance(raw_seo, dict) else (raw_seo[0] if isinstance(raw_seo, list) and raw_seo and isinstance(raw_seo[0], dict) else {})
     pillar_cfg = PILLAR_CONFIG.get(script["pillar"], PILLAR_CONFIG["arbeitsplatz"])
 
     def _fmt_ts(sec: float) -> str:
@@ -415,15 +435,22 @@ def format_seo_aeo_description(script: dict[str, Any], chapters_timed: list[dict
 
     # Layer 4: 3 Quick FAQ / Discussion Questions (AEO & YouTube Ask AI)
     faqs = seo.get("faq_de") or []
-    if faqs:
-        lines.append("❓ HÄUFIGE FRAGEN ZUR GESCHICHTE:")
+    if isinstance(faqs, list) and faqs:
+        faq_lines: list[str] = []
         for item in faqs[:3]:
-            q = _clean_text(str(item.get("q", "")))
-            a = _clean_text(str(item.get("a", "")))
+            q, a = "", ""
+            if isinstance(item, dict):
+                q = _clean_text(str(item.get("q") or item.get("question") or item.get("frage") or ""))
+                a = _clean_text(str(item.get("a") or item.get("answer") or item.get("antwort") or ""))
+            elif isinstance(item, (list, tuple)) and len(item) >= 2:
+                q, a = _clean_text(str(item[0])), _clean_text(str(item[1]))
             if q and a:
-                lines.append(f"F: {q}")
-                lines.append(f"A: {a}")
-        lines.append("")
+                faq_lines.append(f"F: {q}")
+                faq_lines.append(f"A: {a}")
+        if faq_lines:
+            lines.append("❓ HÄUFIGE FRAGEN ZUR GESCHICHTE:")
+            lines.extend(faq_lines)
+            lines.append("")
 
     # Discussion CTA + Transparent Fiction Notice (Anti-Misinformation / Brand Safety)
     pinned = _clean_text(str(seo.get("pinned_comment_de", "")))
