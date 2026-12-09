@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T05:00:51.962675+00:00",
+  "updated_at": "2026-12-09T05:00:38.722325+00:00",
   "max_channels": 48,
   "channels": [
     {
@@ -304,6 +304,22 @@
       "active": true,
       "verified_top_views": 30865,
       "discovered_at": "2026-12-08"
+    },
+    {
+      "channel_id": "UCa-Gxi04GZDkAWCMpbVHkaA",
+      "name": "Huna Review",
+      "group": "vn_audio",
+      "active": true,
+      "verified_top_views": 271028,
+      "discovered_at": "2026-12-09"
+    },
+    {
+      "channel_id": "UCtKs32_gREWCFUu46PATSVg",
+      "name": "Mèo Cưng Audio",
+      "group": "vn_audio",
+      "active": true,
+      "verified_top_views": 30019,
+      "discovered_at": "2026-12-09"
     }
   ],
   "reddit_feeds": [

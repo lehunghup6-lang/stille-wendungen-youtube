@@ -33,7 +33,7 @@
       "duration_sec": 868.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 0,
+      "views": 39,
       "likes": 0,
       "comments": 1
     },
@@ -50,7 +50,10 @@
       "source_motif": "Ein strenger Hamburger Logistikmanager hetzt jahrelang von Termin zu Termin, bis sein Firmenwagen auf einer einsamen Landstraße streikt und er auf die Hilfe einer von ihm einst entlassenen Mitarbeiterin angewiesen ist.",
       "duration_sec": 964.1,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 12,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "aihL80ylWtM",
@@ -65,7 +68,10 @@
       "source_motif": "Nach 35 Jahren treuer Pflichterfüllung wird eine alte Buchhändlerin aus ihrem Laden in der Münchener Altstadt gedrängt – am Tag der Räumung steht jener junge Lehrling vor ihr, dem sie damals das Startkapital schenkte.",
       "duration_sec": 831.83,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 3,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }

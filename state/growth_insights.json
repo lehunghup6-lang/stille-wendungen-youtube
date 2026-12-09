@@ -1,53 +1,78 @@
 {
-  "updated_at": "2026-12-08T05:01:25.993954+00:00",
-  "total_videos": 2,
-  "total_views": 2,
+  "updated_at": "2026-12-09T05:01:03.930297+00:00",
+  "total_videos": 4,
+  "total_views": 56,
   "by_pillar": [
-    {
-      "key": "arbeitsplatz",
-      "count": 1,
-      "avg_composite": 112.0
-    },
     {
       "key": "familie_erbe",
       "count": 1,
-      "avg_composite": 110.0
+      "avg_composite": 149.0
+    },
+    {
+      "key": "arbeitsplatz",
+      "count": 2,
+      "avg_composite": 117.0
+    },
+    {
+      "key": "nachbarschaft_alltag",
+      "count": 1,
+      "avg_composite": 113.0
     }
   ],
   "by_thumbnail_style": [
     {
+      "key": "magazine_left",
+      "count": 1,
+      "avg_composite": 149.0
+    },
+    {
+      "key": "clean_duo",
+      "count": 2,
+      "avg_composite": 117.5
+    },
+    {
       "key": "cinema_gradient",
       "count": 1,
       "avg_composite": 112.0
-    },
-    {
-      "key": "magazine_left",
-      "count": 1,
-      "avg_composite": 110.0
     }
   ],
   "by_art_style": [
     {
+      "key": "watercolor_ink",
+      "count": 1,
+      "avg_composite": 149.0
+    },
+    {
+      "key": "film_35mm",
+      "count": 2,
+      "avg_composite": 117.5
+    },
+    {
       "key": "oil_european",
       "count": 1,
       "avg_composite": 112.0
-    },
-    {
-      "key": "watercolor_ink",
-      "count": 1,
-      "avg_composite": 110.0
     }
   ],
   "by_voice_cast": [
     {
+      "key": "de_seraphina_warm",
+      "count": 1,
+      "avg_composite": 149.0
+    },
+    {
+      "key": "de_conrad_story",
+      "count": 1,
+      "avg_composite": 122.0
+    },
+    {
+      "key": "de_katja_intimate",
+      "count": 1,
+      "avg_composite": 113.0
+    },
+    {
       "key": "de_classic_warm",
       "count": 1,
       "avg_composite": 112.0
-    },
-    {
-      "key": "de_seraphina_warm",
-      "count": 1,
-      "avg_composite": 110.0
     }
   ]
 }

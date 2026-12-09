@@ -484,5 +484,27 @@
     "conflict_motif": "Auf einer eleganten Hochzeitsfeier am Zürcher See stellt der wohlhabende Vater seine Tochter, die als einfache Hotelangestellte arbeitet, vor versammelten Gästen als bloßes Personal dar.",
     "status": "new",
     "added_at": "2026-12-08T05:01:25.115117+00:00"
+  },
+  {
+    "id": "scout_1796792463_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Mưa Hạ Audio",
+    "source_video_id": "q18IdvAOmN8",
+    "source_views": 30335,
+    "outlier_ratio": 9.0,
+    "viral_score": 92,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Die Entziehungsurkunde und der schriftliche Darlehensverzicht, den der Vater selbst unterschrieben hatte, um Alleineigentum vorzutäuschen.",
+    "plot_beats_5act": [
+      "Akt 1: Der kalte Ausschluss durch die Familie am Telefon und die sofortige Sperrung aller Finanztransfers.",
+      "Akt 2: Die selbstbewusste Arroganz der Eltern und der Schwägerin, die weiter auf großem Fuß leben.",
+      "Akt 3: Die Panik der Familie, als Rechnungen platzen und der Notar die Zwangsversteigerung des Elternhauses androht.",
+      "Akt 4: Das Treffen im Wohnzimmer, bei dem die Eltern um Vergebung flehen und ich das echte Dokument vorlege.",
+      "Akt 5: Die gerechte Neuordnung der Verhältnisse und die Erkenntnis, dass Blutsbande Loyalität nicht ersetzen."
+    ],
+    "conflict_motif": "Nachdem meine Eltern mich aus dem Familienkreis drängten, weil meine Schwägerin mich ablehnte, strich ich sofort alle monatlichen Zahlungen für Hauskredit und Pflege. Wochen später standen sie mit leeren Händen vor meiner Haustür.",
+    "status": "new",
+    "added_at": "2026-12-09T05:01:03.080038+00:00"
   }
 ]

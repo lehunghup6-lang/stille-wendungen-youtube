@@ -1,43 +1,28 @@
 {
-  "run_at_utc": "2026-12-08T05:01:25.173614+00:00",
-  "watchlist_channels": 42,
+  "run_at_utc": "2026-12-09T05:01:03.105783+00:00",
+  "watchlist_channels": 44,
   "new_channels_promoted": [
-    "Nếp Xưa Kể Chuyện "
+    "Huna Review",
+    "Mèo Cưng Audio"
   ],
-  "unique_outliers_found": 125,
+  "unique_outliers_found": 129,
   "captions_mined": 0,
-  "new_blueprints_added": 3,
-  "total_bank_size": 37,
+  "new_blueprints_added": 1,
+  "total_bank_size": 38,
   "unused_by_pillar": {
-    "arbeitsplatz": 7,
-    "familie_erbe": 12,
+    "arbeitsplatz": 6,
+    "familie_erbe": 13,
     "ehe_verrat": 8,
-    "nachbarschaft_alltag": 8
+    "nachbarschaft_alltag": 7
   },
   "top_added_samples": [
     {
-      "id": "scout_1796706085_0",
+      "id": "scout_1796792463_0",
       "pillar": "familie_erbe",
       "viral_score": 92,
-      "source_channel": "Sâm Kể Chuyện Đêm Khuya",
-      "source_views": 22030,
-      "conflict_motif": "Vier Jahre nach der schmerzhaften Trennung begegnet ein Bundeswehroffizier in einem Münchner Café seiner Ex-Frau und bemerkt an dem kleinen Jungen an ihrer Hand unverkennbar seine eigenen Züge."
-    },
-    {
-      "id": "scout_1796706085_1",
-      "pillar": "arbeitsplatz",
-      "viral_score": 88,
-      "source_channel": "KiWi-Kanal",
-      "source_views": 130207,
-      "conflict_motif": "Ein strenger Hamburger Logistikmanager hetzt jahrelang von Termin zu Termin, bis sein Firmenwagen auf einer einsamen Landstraße streikt und er auf die Hilfe einer von ihm einst entlassenen Mitarbeiterin angewiesen ist."
-    },
-    {
-      "id": "scout_1796706085_2",
-      "pillar": "familie_erbe",
-      "viral_score": 91,
-      "source_channel": "Die Rache im Verborgenen",
-      "source_views": 12330,
-      "conflict_motif": "Auf einer eleganten Hochzeitsfeier am Zürcher See stellt der wohlhabende Vater seine Tochter, die als einfache Hotelangestellte arbeitet, vor versammelten Gästen als bloßes Personal dar."
+      "source_channel": "Mưa Hạ Audio",
+      "source_views": 30335,
+      "conflict_motif": "Nachdem meine Eltern mich aus dem Familienkreis drängten, weil meine Schwägerin mich ablehnte, strich ich sofort alle monatlichen Zahlungen für Hauskredit und Pflege. Wochen später standen sie mit leeren Händen vor meiner Haustür."
     }
   ]
 }
