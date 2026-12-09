@@ -1,5 +1,5 @@
 {
-  "episode_counter": 13,
+  "episode_counter": 17,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -100,6 +100,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Nach zehn Jahren treuer Ehe in Hamburg erfährt die Ehefrau durch einen zufälligen Posteingang vom doppelten Leben ihres Mannes und bereitet keinen lauten Streit, sondern einen juristischen Schachzug vor.",
       "duration_sec": 1087.83,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "ri51jHV6jIM",
+      "url": "https://www.youtube.com/watch?v=ri51jHV6jIM",
+      "published_at": "2026-12-09T19:39:54.930910+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Der Oberkellner trat nach mir – bis ich den Vertrag auf den Tisch legte",
+      "thumbnail_hook_de": "„SIE SIND ENTLASSEN!“ DANN ZÜCKTE SIE DIE KARTE.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "In einem edlen Restaurant in Zürich wird eine ältere Frau in schlichter Strickjacke vom arroganten Oberkellner und Gästen wie Luft behandelt – bis der Inhaber persönlich erscheint.",
+      "duration_sec": 691.21,
       "qc_score": 100,
       "notify_subscribers": false
     }
