@@ -44,8 +44,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 # Combined Multilingual Anti-AI, Weak Opener, COPPA & Privacy Banlists (strict youtube-channel-factory parity)
+# NOTE: Never put normal German nouns (like "Testament" = will/di chúc, or "Kindergarten") as raw substrings!
 EXTRA_AI_CLICHES = (
-    "delve", "tapestry", "unravel", "testament", "embark on a journey", "in the realm of",
+    "delve", "tapestry", "unravel", "a testament to", "embark on a journey", "in the realm of",
     "let's dive in", "buckle up", "picture this", "in conclusion", "fascinating world of",
     "mind-blowing journey", "game-changer", "unlock the secrets", "without further ado",
     "in der heutigen folge", "begleite mich auf einer reise", "ein echter gamechanger",
@@ -60,7 +61,7 @@ WEAK_OPENERS = (
 COPPA_BANNED_TERMS = (
     "for kids", "kids song", "nursery rhyme", "nursery rhymes", "toddler", "toddlers",
     "preschool", "baby shark", "cocomelon", "kids tv", "children's song", "abc song",
-    "kindergarten", "lullaby for babies", "für kinder", "kinderlied", "kleinkinder",
+    "kindergarten songs", "lullaby for babies", "für kinder", "kinderlied", "kleinkinder",
     "cho bé", "thiếu nhi", "các bé ơi", "nhạc thiếu nhi",
 )
 VN_LEAK_RX = re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỷỹỵ]")
@@ -281,13 +282,14 @@ def audit_and_heal_script(
         or len(cur_h) > 48
         or bool(llm.get("needs_title_or_hook_fix"))
     )
+    all_cliches = tuple(GERMAN_AI_CLICHES) + EXTRA_AI_CLICHES
     if need_pkg_fix:
         new_t = str(llm.get("better_title_de") or "").strip()
         new_h = str(llm.get("better_thumbnail_hook_de") or "").strip().upper()
-        if new_t and 30 <= len(new_t) <= 74:
+        if new_t and 30 <= len(new_t) <= 74 and not any(c in new_t.lower() for c in all_cliches):
             script["title_de"] = new_t
             healed_actions.append(f"Refined title -> '{new_t}'")
-        if new_h and 16 <= len(new_h) <= 48 and 3 <= len(new_h.split()) <= 8:
+        if new_h and 16 <= len(new_h) <= 48 and 3 <= len(new_h.split()) <= 8 and not any(c in new_h.lower() for c in all_cliches):
             if _lexical_overlap(script["title_de"], new_h) < 0.55:
                 script["thumbnail_hook_de"] = new_h
                 healed_actions.append(f"Refined thumbnail hook -> '{new_h}'")
@@ -299,16 +301,23 @@ def audit_and_heal_script(
             script["segments"][0]["text"] = new_open
             healed_actions.append("Upgraded Cold Open Segment 0 for instant 15s hook")
 
-    # Strip any detected AI clichés cleanly if still present
+    # Strip any detected AI clichés cleanly if still present (both segments and SEO metadata!)
     if any("AI-slop cliché" in b for b in det["blockers"]):
-        all_cliches = tuple(GERMAN_AI_CLICHES) + EXTRA_AI_CLICHES
         for seg in script.get("segments", []):
             txt = str(seg.get("text") or "")
             for bad in all_cliches:
                 if bad in txt.lower():
                     txt = re.sub(re.escape(bad), "", txt, flags=re.IGNORECASE)
             seg["text"] = re.sub(r"\s+", " ", txt).strip()
-        healed_actions.append("Scrubbed AI-slop clichés from segments")
+        seo_obj = script.get("seo_aeo") or {}
+        for k in ("direct_lead_de", "theme_summary_de", "pinned_comment_de"):
+            if k in seo_obj and isinstance(seo_obj[k], str):
+                t_val = seo_obj[k]
+                for bad in all_cliches:
+                    if bad in t_val.lower():
+                        t_val = re.sub(re.escape(bad), "", t_val, flags=re.IGNORECASE)
+                seo_obj[k] = re.sub(r"\s+", " ", t_val).strip()
+        healed_actions.append("Scrubbed AI-slop clichés from segments & metadata")
 
     if healed_actions:
         det = _deterministic_script_lint(script, recent_videos)
