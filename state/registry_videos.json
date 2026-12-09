@@ -1,5 +1,5 @@
 {
-  "episode_counter": 8,
+  "episode_counter": 10,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -72,6 +72,21 @@
       "views": 3,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "SKOjeIh2T3A",
+      "url": "https://www.youtube.com/watch?v=SKOjeIh2T3A",
+      "published_at": "2026-12-09T11:35:44.302996+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Mein eigener Vater wurde im Luxushotel weggedrängt",
+      "thumbnail_hook_de": "SIE LACHTEN IHN AUS. BIS DER DIREKTOR KAM.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_conrad_story",
+      "source_motif": "Bei der standesamtlichen Trauung in Salzburg wird der bescheidene Vater des Bräutigams in die hinterste Ecke neben den Lastenaufzug platziert – bis der Wirt des Hauses mit einer historischen Vollmacht erscheint.",
+      "duration_sec": 801.27,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
