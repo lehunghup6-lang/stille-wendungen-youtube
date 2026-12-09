@@ -1,5 +1,5 @@
 {
-  "episode_counter": 10,
+  "episode_counter": 13,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -85,6 +85,21 @@
       "voice_cast": "de_conrad_story",
       "source_motif": "Bei der standesamtlichen Trauung in Salzburg wird der bescheidene Vater des Bräutigams in die hinterste Ecke neben den Lastenaufzug platziert – bis der Wirt des Hauses mit einer historischen Vollmacht erscheint.",
       "duration_sec": 801.27,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "hOJ-LPLXkMk",
+      "url": "https://www.youtube.com/watch?v=hOJ-LPLXkMk",
+      "published_at": "2026-12-09T16:39:32.656692+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Nach 10 Jahren Ehe lächelte er beim Scheidungsanwalt – bis der Notar sprach",
+      "thumbnail_hook_de": "„DU GEHST MIT LEEREN HÄNDEN!“ ER LÄCHELTE.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Nach zehn Jahren treuer Ehe in Hamburg erfährt die Ehefrau durch einen zufälligen Posteingang vom doppelten Leben ihres Mannes und bereitet keinen lauten Streit, sondern einen juristischen Schachzug vor.",
+      "duration_sec": 1087.83,
       "qc_score": 100,
       "notify_subscribers": false
     }
