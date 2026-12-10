@@ -1,5 +1,5 @@
 {
-  "episode_counter": 21,
+  "episode_counter": 25,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -154,6 +154,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Mein untreuer Ehemann feiert die Scheidung mit einem rauschenden Bankett und prahlt vor allen Gästen damit, mich mittellos auf die Straße gesetzt zu haben – bis die Konten per Mausklick gesperrt werden.",
       "duration_sec": 864.23,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "Ae-McnSw7d0",
+      "url": "https://www.youtube.com/watch?v=Ae-McnSw7d0",
+      "published_at": "2026-12-10T19:42:44.557152+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Schwiegermutter will unseren Urlaub klauen – Da schloss ich das Tor",
+      "thumbnail_hook_de": "URLAUB GESTOHLEN? ICH SPERRTE DAS TOR.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Meine Schwiegereltern wollen mein Ferienhaus an der Ostsee für den Urlaub ihrer eigenen Verwandten beschlagnahmen – bis ich den elektronischen Zugang sperre und mit meinen Kindern vor ihrer Nase stehe.",
+      "duration_sec": 1014.33,
       "qc_score": 100,
       "notify_subscribers": false
     }
