@@ -176,6 +176,76 @@ def call_gemini_vision_json(
     raise RuntimeError(f"All Gemini Vision keys/models failed. Last error: {last_err}")
 
 
+def _get_cf_ai_creds() -> tuple[str, str]:
+    acct = (os.environ.get("CF_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID") or "").strip()
+    tok = (os.environ.get("CF_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip()
+    if acct and tok:
+        return acct, tok
+    for p in (
+        STATE_DIR / "cloudflare.local.json",
+        Path.home() / ".gemini" / "config" / "cloudflare" / "credentials.json",
+    ):
+        if p.exists():
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                a = str(d.get("account_id") or d.get("CF_ACCOUNT_ID") or "").strip()
+                t = str(d.get("api_token") or d.get("CF_API_TOKEN") or "").strip()
+                if a and t:
+                    return a, t
+            except Exception:
+                continue
+    return "", ""
+
+
+def _call_cloudflare_llama_json(
+    prompt: str,
+    *,
+    system_instruction: str = "",
+    temperature: float = 0.65,
+    max_output_tokens: int = 4096,
+    timeout: int = 60,
+) -> Any:
+    """Emergency zero-downtime fallback via Cloudflare Workers AI Llama-3.3-70B when Google Gemini has 503 outage."""
+    acct, tok = _get_cf_ai_creds()
+    if not (acct and tok):
+        raise RuntimeError("No Cloudflare Workers AI credentials available for emergency LLM fallback.")
+    model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{model}"
+    sys_msg = (system_instruction.strip() + "\n\n" if system_instruction.strip() else "") + (
+        "CRITICAL: Return ONLY raw valid JSON matching the exact requested schema — zero markdown fences, zero commentary."
+    )
+    payload = {
+        "messages": [
+            {"role": "system", "content": sys_msg},
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": min(1.0, max(0.05, float(temperature))),
+        "max_tokens": min(4096, int(max_output_tokens)),
+    }
+    resp = requests.post(
+        url,
+        headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+        json=payload,
+        timeout=timeout,
+    )
+    if resp.status_code != 200:
+        raise RuntimeError(f"CF Llama HTTP {resp.status_code}: {resp.text[:220]}")
+    body = resp.json()
+    res = body.get("result") or {}
+    raw_text = ""
+    if isinstance(res, dict):
+        if isinstance(res.get("response"), (dict, list)):
+            return res["response"]
+        if isinstance(res.get("response"), str) and res["response"].strip():
+            raw_text = res["response"]
+        elif isinstance(res.get("choices"), list) and res["choices"]:
+            msg = (res["choices"][0] or {}).get("message") or {}
+            raw_text = str(msg.get("content") or "")
+    if not raw_text.strip():
+        raise ValueError("Empty response from Cloudflare Llama-3.3-70B fallback")
+    return _extract_json_block(raw_text)
+
+
 def call_gemini_json(
     prompt: str,
     *,
@@ -184,7 +254,7 @@ def call_gemini_json(
     max_output_tokens: int = 8192,
     timeout: int = 45,
 ) -> Any:
-    """Call Gemini REST API expecting valid JSON, rotating cleanly across models & keys."""
+    """Call Gemini REST API expecting valid JSON, with multi-wave 503 recovery + Cloudflare Llama-3.3-70B fallback."""
     global _KEY_CURSOR
     keys = load_gemini_keys()
     if not keys:
@@ -193,66 +263,92 @@ def call_gemini_json(
         )
 
     last_err: Exception | None = None
-    active_models = [m for m in GEMINI_MODELS if m not in _SKIPPED_MODELS] or list(GEMINI_MODELS)
-    for model in active_models:
-        consecutive_timeouts = 0
-        for attempt in range(min(len(keys), 3)):
-            key_idx = (_KEY_CURSOR + attempt) % len(keys)
-            key = keys[key_idx]
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-            payload: dict[str, Any] = {
-                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {
-                    "temperature": temperature,
-                    "maxOutputTokens": max_output_tokens,
-                    "responseMimeType": "application/json",
-                },
-            }
-            if system_instruction.strip():
-                payload["systemInstruction"] = {"parts": [{"text": system_instruction.strip()}]}
+    # Wave 1: full model sweep across up to 4 keys; Wave 2 (after 18s cooldown): fast retry wave for transient 503 spikes!
+    waves = [
+        ("wave1", [m for m in GEMINI_MODELS if m not in _SKIPPED_MODELS] or list(GEMINI_MODELS), min(len(keys), 4), 0),
+        ("wave2", [m for m in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash") if m not in _SKIPPED_MODELS], min(len(keys), 3), 18),
+    ]
 
-            try:
-                resp = requests.post(
-                    url,
-                    headers={
-                        "Content-Type": "application/json",
-                        "x-goog-api-key": key,
+    for wave_name, wave_models, max_attempts, pre_sleep in waves:
+        if pre_sleep > 0:
+            print(f"  [Gemini] All models hit transient 503/429 in wave1; cooling down {pre_sleep}s before {wave_name}...", flush=True)
+            time.sleep(pre_sleep)
+        for model in wave_models:
+            if model in _SKIPPED_MODELS:
+                continue
+            consecutive_timeouts = 0
+            count_404 = 0
+            for attempt in range(max_attempts):
+                key_idx = (_KEY_CURSOR + attempt) % len(keys)
+                key = keys[key_idx]
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+                payload: dict[str, Any] = {
+                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": {
+                        "temperature": temperature,
+                        "maxOutputTokens": max_output_tokens,
+                        "responseMimeType": "application/json",
                     },
-                    json=payload,
-                    timeout=timeout,
-                )
-                if resp.status_code == 200:
-                    _KEY_CURSOR = (key_idx + 1) % len(keys)
-                    body = resp.json()
-                    cand = (body.get("candidates") or [{}])[0]
-                    parts = (cand.get("content") or {}).get("parts") or []
-                    raw_text = "".join(str(p.get("text", "")) for p in parts)
-                    if not raw_text.strip():
-                        raise ValueError(f"Empty response from {model}")
-                    return _extract_json_block(raw_text)
+                }
+                if system_instruction.strip():
+                    payload["systemInstruction"] = {"parts": [{"text": system_instruction.strip()}]}
 
-                if resp.status_code in (429, 503, 500):
+                try:
+                    resp = requests.post(
+                        url,
+                        headers={
+                            "Content-Type": "application/json",
+                            "x-goog-api-key": key,
+                        },
+                        json=payload,
+                        timeout=timeout,
+                    )
+                    if resp.status_code == 200:
+                        _KEY_CURSOR = (key_idx + 1) % len(keys)
+                        body = resp.json()
+                        cand = (body.get("candidates") or [{}])[0]
+                        parts = (cand.get("content") or {}).get("parts") or []
+                        raw_text = "".join(str(p.get("text", "")) for p in parts)
+                        if not raw_text.strip():
+                            raise ValueError(f"Empty response from {model}")
+                        return _extract_json_block(raw_text)
+
+                    if resp.status_code in (429, 503, 500):
+                        last_err = RuntimeError(f"HTTP {resp.status_code} ({model}): {resp.text[:220]}")
+                        print(f"  [Gemini] {model} key#{key_idx} HTTP {resp.status_code}, rotating...", flush=True)
+                        time.sleep(1.5 + attempt * 0.8)
+                        continue
+                    if resp.status_code == 404:
+                        count_404 += 1
+                        last_err = RuntimeError(f"Model unavailable {model} on key#{key_idx}: HTTP 404")
+                        if count_404 >= max_attempts:
+                            _SKIPPED_MODELS.add(model)
+                        continue
                     last_err = RuntimeError(f"HTTP {resp.status_code} ({model}): {resp.text[:220]}")
                     print(f"  [Gemini] {model} key#{key_idx} HTTP {resp.status_code}, rotating...", flush=True)
-                    time.sleep(1.2 + attempt * 0.6)
-                    continue
-                if resp.status_code == 404:
-                    last_err = RuntimeError(f"Model unavailable {model}: HTTP 404")
-                    _SKIPPED_MODELS.add(model)
-                    break
-                last_err = RuntimeError(f"HTTP {resp.status_code} ({model}): {resp.text[:220]}")
-                print(f"  [Gemini] {model} key#{key_idx} HTTP {resp.status_code}, rotating...", flush=True)
-            except requests.exceptions.Timeout as exc:
-                last_err = exc
-                consecutive_timeouts += 1
-                print(f"  [Gemini] {model} key#{key_idx} timeout ({timeout}s), rotating...", flush=True)
-                if consecutive_timeouts >= 2:
-                    _SKIPPED_MODELS.add(model)
-                    print(f"  [Gemini] Circuit-breaker: skipping slow model '{model}' for rest of run.", flush=True)
-                    break
-            except Exception as exc:
-                last_err = exc
-                print(f"  [Gemini] {model} key#{key_idx} err ({type(exc).__name__}), rotating...", flush=True)
-                time.sleep(0.8)
+                except requests.exceptions.Timeout as exc:
+                    last_err = exc
+                    consecutive_timeouts += 1
+                    print(f"  [Gemini] {model} key#{key_idx} timeout ({timeout}s), rotating...", flush=True)
+                    if consecutive_timeouts >= 2:
+                        _SKIPPED_MODELS.add(model)
+                        print(f"  [Gemini] Circuit-breaker: skipping slow model '{model}' for rest of run.", flush=True)
+                        break
+                except Exception as exc:
+                    last_err = exc
+                    print(f"  [Gemini] {model} key#{key_idx} err ({type(exc).__name__}), rotating...", flush=True)
+                    time.sleep(0.8)
 
-    raise RuntimeError(f"All Gemini keys/models failed. Last error: {last_err}")
+    # Layer 3 Emergency Fallback: Cloudflare Workers AI Llama-3.3-70B (100% independent of Google!)
+    try:
+        print("  [Gemini -> CF Fallback] Google Gemini unavailable; switching seamlessly to Cloudflare Llama-3.3-70B...", flush=True)
+        return _call_cloudflare_llama_json(
+            prompt,
+            system_instruction=system_instruction,
+            temperature=temperature,
+            max_output_tokens=max_output_tokens,
+        )
+    except Exception as cf_exc:
+        print(f"  [CF Fallback] Failed: {cf_exc}", flush=True)
+
+    raise RuntimeError(f"All Gemini keys/models + CF fallback failed. Last error: {last_err}")

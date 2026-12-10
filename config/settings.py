@@ -306,11 +306,12 @@ def resolve_effective_warmup_stage(stage_env: str, start_date_utc: str, today_ut
         return "auto->3/day steady (Lunch+Evening+Bedtime)", [2, 3, 4]
     return "auto->3/day steady (Morning+Evening+Bedtime)", [1, 3, 4]
 
-# Gemini Free Tier Verified Models (fastest reliable JSON models first; slow/hanging models last)
+# Gemini Free Tier Verified Models (fastest reliable JSON models first; 2.5-flash works on older project keys)
 GEMINI_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
     "gemini-3-flash-preview",
+    "gemini-2.5-flash",
     "gemini-3.5-flash",
 ]
 LOCAL_GEMINI_KEY_IDS = ["key_10", "key_11", "key_13", "key_09", "key_02"]
