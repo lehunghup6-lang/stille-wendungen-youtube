@@ -1,5 +1,5 @@
 {
-  "episode_counter": 18,
+  "episode_counter": 21,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -139,6 +139,21 @@
       "voice_cast": "de_katja_intimate",
       "source_motif": "Eine neidische Kollegin schreddert absichtlich meine Beförderungsakte vor dem Vorstandsgespräch – doch sie ahnt nicht, dass eine digitale Prüfspur existiert und der neue Geschäftsführer mich seit Jahren kennt.",
       "duration_sec": 727.53,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "WNT2AmIH7gw",
+      "url": "https://www.youtube.com/watch?v=WNT2AmIH7gw",
+      "published_at": "2026-12-10T16:26:34.923794+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Mein Mann feierte meine Kündigung im Luxus – bis ich alles sperrte",
+      "thumbnail_hook_de": "ER LACHTE. BIS DER NOTAR KAM.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Mein untreuer Ehemann feiert die Scheidung mit einem rauschenden Bankett und prahlt vor allen Gästen damit, mich mittellos auf die Straße gesetzt zu haben – bis die Konten per Mausklick gesperrt werden.",
+      "duration_sec": 864.23,
       "qc_score": 100,
       "notify_subscribers": false
     }
