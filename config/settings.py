@@ -306,13 +306,15 @@ def resolve_effective_warmup_stage(stage_env: str, start_date_utc: str, today_ut
         return "auto->3/day steady (Lunch+Evening+Bedtime)", [2, 3, 4]
     return "auto->3/day steady (Morning+Evening+Bedtime)", [1, 3, 4]
 
-# Gemini Free Tier Verified Models (fastest reliable JSON models first; 2.5-flash works on older project keys)
+# Gemini Free Tier Verified Models (ordered by real 2026-12-10 AI Studio quotas: 500 RPD Lite first -> 20 RPD fallbacks)
 GEMINI_MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3-flash-preview",
-    "gemini-2.5-flash",
-    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",   # 15 RPM | 250K TPM | 500 RPD (Primary #1)
+    "gemini-3.1-flash-lite",   # 15 RPM | 250K TPM | 500 RPD (Primary #2)
+    "gemini-2.5-flash-lite",   # 10 RPM | 250K TPM |  20 RPD (Fast Fallback #1)
+    "gemini-3-flash-preview",  #  5 RPM | 250K TPM |  20 RPD (Fallback #2)
+    "gemini-3.6-flash",        #  5 RPM | 250K TPM |  20 RPD (Fallback #3)
+    "gemini-3.8-flash",        #  5 RPM | 250K TPM |  20 RPD (Fallback #4)
+    "gemini-4-hydrogen",       #  5 RPM | 250K TPM |  20 RPD (Fallback #5)
 ]
 LOCAL_GEMINI_KEY_IDS = ["key_10", "key_11", "key_13", "key_09", "key_02"]
 

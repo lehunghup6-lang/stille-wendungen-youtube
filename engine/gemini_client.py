@@ -266,7 +266,7 @@ def call_gemini_json(
     # Wave 1: full model sweep across up to 4 keys; Wave 2 (after 18s cooldown): fast retry wave for transient 503 spikes!
     waves = [
         ("wave1", [m for m in GEMINI_MODELS if m not in _SKIPPED_MODELS] or list(GEMINI_MODELS), min(len(keys), 4), 0),
-        ("wave2", [m for m in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash") if m not in _SKIPPED_MODELS], min(len(keys), 3), 18),
+        ("wave2", [m for m in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-4-hydrogen") if m not in _SKIPPED_MODELS], min(len(keys), 3), 18),
     ]
 
     for wave_name, wave_models, max_attempts, pre_sleep in waves:
