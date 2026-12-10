@@ -104,7 +104,7 @@ def call_gemini_vision_json(
     max_output_tokens: int = 2048,
     timeout: int = 45,
 ) -> Any:
-    """Call Gemini Multimodal Vision REST API with a local JPG/PNG image, returning parsed JSON."""
+    """Call Gemini Multimodal Vision REST API with a local JPG/PNG image (Sticky-Key, rotate models inside 1 key first!)."""
     global _KEY_CURSOR
     keys = load_gemini_keys()
     if not keys:
@@ -115,11 +115,15 @@ def call_gemini_vision_json(
 
     last_err: Exception | None = None
     active_models = [m for m in GEMINI_MODELS if m not in _SKIPPED_MODELS] or list(GEMINI_MODELS)
-    for model in active_models:
-        consecutive_timeouts = 0
-        for attempt in range(min(len(keys), 3)):
-            key_idx = (_KEY_CURSOR + attempt) % len(keys)
-            key = keys[key_idx]
+
+    # Sticky-key loop: stay on 1 healthy key and rotate models INSIDE that key first!
+    for key_step in range(min(len(keys), 2)):
+        key_idx = (_KEY_CURSOR + key_step) % len(keys)
+        key = keys[key_idx]
+        count_503_on_key = 0
+        for model in active_models:
+            if model in _SKIPPED_MODELS:
+                continue
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
             payload: dict[str, Any] = {
                 "contents": [
@@ -147,7 +151,8 @@ def call_gemini_vision_json(
                     timeout=timeout,
                 )
                 if resp.status_code == 200:
-                    _KEY_CURSOR = (key_idx + 1) % len(keys)
+                    # Stick to this healthy key (do NOT hop keys after 200 OK!)
+                    _KEY_CURSOR = key_idx
                     body = resp.json()
                     cand = (body.get("candidates") or [{}])[0]
                     parts = (cand.get("content") or {}).get("parts") or []
@@ -155,25 +160,32 @@ def call_gemini_vision_json(
                     if not raw_text.strip():
                         raise ValueError(f"Empty vision response from {model}")
                     return _extract_json_block(raw_text)
-                if resp.status_code in (429, 503, 500):
+                if resp.status_code in (503, 500):
+                    count_503_on_key += 1
                     last_err = RuntimeError(f"Vision HTTP {resp.status_code} ({model}): {resp.text[:180]}")
-                    time.sleep(1.2 + attempt * 0.6)
+                    time.sleep(1.5)
                     continue
+                if resp.status_code == 429:
+                    last_err = RuntimeError(f"Vision HTTP 429 ({model}): {resp.text[:180]}")
+                    time.sleep(1.0)
+                    continue
+                if resp.status_code in (401, 403):
+                    last_err = RuntimeError(f"Vision key#{key_idx} HTTP {resp.status_code}: {resp.text[:180]}")
+                    break  # Key-level auth error -> move to next backup key
                 if resp.status_code == 404:
-                    _SKIPPED_MODELS.add(model)
-                    break
+                    continue
                 last_err = RuntimeError(f"Vision HTTP {resp.status_code} ({model}): {resp.text[:180]}")
             except requests.exceptions.Timeout as exc:
                 last_err = exc
-                consecutive_timeouts += 1
-                if consecutive_timeouts >= 2:
-                    _SKIPPED_MODELS.add(model)
-                    break
+                _SKIPPED_MODELS.add(model)
             except Exception as exc:
                 last_err = exc
                 time.sleep(0.8)
+        # If Google-wide 503 outage hit >=3 models on this key, do NOT spam backup keys!
+        if count_503_on_key >= 3:
+            break
 
-    raise RuntimeError(f"All Gemini Vision keys/models failed. Last error: {last_err}")
+    raise RuntimeError(f"All Gemini Vision models failed on sticky key. Last error: {last_err}")
 
 
 def _get_cf_ai_creds() -> tuple[str, str]:
@@ -254,7 +266,14 @@ def call_gemini_json(
     max_output_tokens: int = 8192,
     timeout: int = 45,
 ) -> Any:
-    """Call Gemini REST API expecting valid JSON, with multi-wave 503 recovery + Cloudflare Llama-3.3-70B fallback."""
+    """Call Gemini REST API with STICKY-KEY policy: rotate models INSIDE 1 key first; never spam backup keys!
+
+    - Normal operation stays strictly on 1 healthy key (`_KEY_CURSOR`), rotating across its models
+      (3.5-flash-lite -> 3.1-flash-lite -> 2.5-flash-lite -> 3-flash-preview -> 3.6-flash -> 3.8-flash -> 4-hydrogen).
+    - Google-wide HTTP 503 outage: cools down 18s and retries the SAME key's Lite models once, then
+      falls back cleanly to Cloudflare Workers AI Llama-3.3-70B without touching backup Gemini keys.
+    - Backup key is ONLY promoted when the current key exhausts 429 across all models or hits 401/403.
+    """
     global _KEY_CURSOR
     keys = load_gemini_keys()
     if not keys:
@@ -263,83 +282,101 @@ def call_gemini_json(
         )
 
     last_err: Exception | None = None
-    # Wave 1: full model sweep across up to 4 keys; Wave 2 (after 18s cooldown): fast retry wave for transient 503 spikes!
-    waves = [
-        ("wave1", [m for m in GEMINI_MODELS if m not in _SKIPPED_MODELS] or list(GEMINI_MODELS), min(len(keys), 4), 0),
-        ("wave2", [m for m in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-4-hydrogen") if m not in _SKIPPED_MODELS], min(len(keys), 3), 18),
-    ]
+    active_models = [m for m in GEMINI_MODELS if m not in _SKIPPED_MODELS] or list(GEMINI_MODELS)
 
-    for wave_name, wave_models, max_attempts, pre_sleep in waves:
-        if pre_sleep > 0:
-            print(f"  [Gemini] All models hit transient 503/429 in wave1; cooling down {pre_sleep}s before {wave_name}...", flush=True)
-            time.sleep(pre_sleep)
-        for model in wave_models:
+    def _try_models_on_key(key_idx: int, model_list: list[str]) -> tuple[Any | None, int, int, bool]:
+        """Try models sequentially on ONE single key. Returns (result, count_503, count_429, key_dead)."""
+        nonlocal last_err
+        key = keys[key_idx]
+        c503 = 0
+        c429 = 0
+        for model in model_list:
             if model in _SKIPPED_MODELS:
                 continue
-            consecutive_timeouts = 0
-            count_404 = 0
-            for attempt in range(max_attempts):
-                key_idx = (_KEY_CURSOR + attempt) % len(keys)
-                key = keys[key_idx]
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-                payload: dict[str, Any] = {
-                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                    "generationConfig": {
-                        "temperature": temperature,
-                        "maxOutputTokens": max_output_tokens,
-                        "responseMimeType": "application/json",
-                    },
-                }
-                if system_instruction.strip():
-                    payload["systemInstruction"] = {"parts": [{"text": system_instruction.strip()}]}
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+            payload: dict[str, Any] = {
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {
+                    "temperature": temperature,
+                    "maxOutputTokens": max_output_tokens,
+                    "responseMimeType": "application/json",
+                },
+            }
+            if system_instruction.strip():
+                payload["systemInstruction"] = {"parts": [{"text": system_instruction.strip()}]}
 
-                try:
-                    resp = requests.post(
-                        url,
-                        headers={
-                            "Content-Type": "application/json",
-                            "x-goog-api-key": key,
-                        },
-                        json=payload,
-                        timeout=timeout,
-                    )
-                    if resp.status_code == 200:
-                        _KEY_CURSOR = (key_idx + 1) % len(keys)
-                        body = resp.json()
-                        cand = (body.get("candidates") or [{}])[0]
-                        parts = (cand.get("content") or {}).get("parts") or []
-                        raw_text = "".join(str(p.get("text", "")) for p in parts)
-                        if not raw_text.strip():
-                            raise ValueError(f"Empty response from {model}")
-                        return _extract_json_block(raw_text)
+            try:
+                resp = requests.post(
+                    url,
+                    headers={"Content-Type": "application/json", "x-goog-api-key": key},
+                    json=payload,
+                    timeout=timeout,
+                )
+                if resp.status_code == 200:
+                    body = resp.json()
+                    cand = (body.get("candidates") or [{}])[0]
+                    parts = (cand.get("content") or {}).get("parts") or []
+                    raw_text = "".join(str(p.get("text", "")) for p in parts)
+                    if not raw_text.strip():
+                        raise ValueError(f"Empty response from {model}")
+                    return _extract_json_block(raw_text), c503, c429, False
 
-                    if resp.status_code in (429, 503, 500):
-                        last_err = RuntimeError(f"HTTP {resp.status_code} ({model}): {resp.text[:220]}")
-                        print(f"  [Gemini] {model} key#{key_idx} HTTP {resp.status_code}, rotating...", flush=True)
-                        time.sleep(1.5 + attempt * 0.8)
-                        continue
-                    if resp.status_code == 404:
-                        count_404 += 1
-                        last_err = RuntimeError(f"Model unavailable {model} on key#{key_idx}: HTTP 404")
-                        if count_404 >= max_attempts:
-                            _SKIPPED_MODELS.add(model)
-                        continue
+                if resp.status_code in (503, 500):
+                    c503 += 1
                     last_err = RuntimeError(f"HTTP {resp.status_code} ({model}): {resp.text[:220]}")
-                    print(f"  [Gemini] {model} key#{key_idx} HTTP {resp.status_code}, rotating...", flush=True)
-                except requests.exceptions.Timeout as exc:
-                    last_err = exc
-                    consecutive_timeouts += 1
-                    print(f"  [Gemini] {model} key#{key_idx} timeout ({timeout}s), rotating...", flush=True)
-                    if consecutive_timeouts >= 2:
-                        _SKIPPED_MODELS.add(model)
-                        print(f"  [Gemini] Circuit-breaker: skipping slow model '{model}' for rest of run.", flush=True)
-                        break
-                except Exception as exc:
-                    last_err = exc
-                    print(f"  [Gemini] {model} key#{key_idx} err ({type(exc).__name__}), rotating...", flush=True)
-                    time.sleep(0.8)
+                    print(f"  [Gemini] key#{key_idx} | {model} HTTP {resp.status_code}, switching model...", flush=True)
+                    time.sleep(1.5)
+                    continue
+                if resp.status_code == 429:
+                    c429 += 1
+                    last_err = RuntimeError(f"HTTP 429 ({model}): {resp.text[:220]}")
+                    print(f"  [Gemini] key#{key_idx} | {model} HTTP 429, switching model...", flush=True)
+                    time.sleep(1.2)
+                    continue
+                if resp.status_code in (401, 403):
+                    last_err = RuntimeError(f"Key#{key_idx} HTTP {resp.status_code}: {resp.text[:220]}")
+                    print(f"  [Gemini] key#{key_idx} auth/permission error HTTP {resp.status_code}; switching to backup key.", flush=True)
+                    return None, c503, c429, True
+                if resp.status_code == 404:
+                    last_err = RuntimeError(f"Model unavailable {model} on key#{key_idx}: HTTP 404")
+                    continue
+                last_err = RuntimeError(f"HTTP {resp.status_code} ({model}): {resp.text[:220]}")
+                print(f"  [Gemini] key#{key_idx} | {model} HTTP {resp.status_code}, switching model...", flush=True)
+            except requests.exceptions.Timeout as exc:
+                last_err = exc
+                print(f"  [Gemini] key#{key_idx} | {model} timeout ({timeout}s), skipping model for run...", flush=True)
+                _SKIPPED_MODELS.add(model)
+            except Exception as exc:
+                last_err = exc
+                print(f"  [Gemini] key#{key_idx} | {model} err ({type(exc).__name__}), switching model...", flush=True)
+                time.sleep(0.8)
+        return None, c503, c429, False
 
-    # Layer 3 Emergency Fallback: Cloudflare Workers AI Llama-3.3-70B (100% independent of Google!)
+    # Step 1: Rotate all models INSIDE current sticky key first (never hop keys while current key is alive!)
+    cur_idx = _KEY_CURSOR % len(keys)
+    res, c503, c429, key_dead = _try_models_on_key(cur_idx, active_models)
+    if res is not None:
+        return res
+
+    # Step 2: If Google server had a transient 503 overload (>=3 models returned 503 on same key),
+    # cool down 18s and retry the SAME key's Lite models — do NOT hammer backup keys during Google outage!
+    if c503 >= 3 and not key_dead:
+        print(f"  [Gemini] Server-side 503 spike on key#{cur_idx}; cooling down 18s before retrying same key...", flush=True)
+        time.sleep(18)
+        lite_retry = [m for m in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite") if m not in _SKIPPED_MODELS]
+        res2, _, _, _ = _try_models_on_key(cur_idx, lite_retry)
+        if res2 is not None:
+            return res2
+    elif len(keys) > 1 and (key_dead or c429 >= 2):
+        # Genuine key-level exhaustion (429 across models) or key auth failure -> calmly promote ONE backup key!
+        next_idx = (cur_idx + 1) % len(keys)
+        print(f"  [Gemini] key#{cur_idx} exhausted/blocked (429={c429}, dead={key_dead}); promoting backup key#{next_idx}...", flush=True)
+        res_bk, _, _, _ = _try_models_on_key(next_idx, active_models)
+        if res_bk is not None:
+            _KEY_CURSOR = next_idx  # Stick to the newly promoted backup key!
+            return res_bk
+
+    # Step 3 Emergency Fallback: Cloudflare Workers AI Llama-3.3-70B (100% independent of Google!)
     try:
         print("  [Gemini -> CF Fallback] Google Gemini unavailable; switching seamlessly to Cloudflare Llama-3.3-70B...", flush=True)
         return _call_cloudflare_llama_json(
@@ -351,4 +388,4 @@ def call_gemini_json(
     except Exception as cf_exc:
         print(f"  [CF Fallback] Failed: {cf_exc}", flush=True)
 
-    raise RuntimeError(f"All Gemini keys/models + CF fallback failed. Last error: {last_err}")
+    raise RuntimeError(f"Sticky Gemini key + CF fallback failed. Last error: {last_err}")
