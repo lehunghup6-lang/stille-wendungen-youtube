@@ -4,8 +4,10 @@
     "pillar": "arbeitsplatz",
     "source": "vn_audio_motif",
     "conflict_motif": "Eine neidische Kollegin schreddert absichtlich meine Beförderungsakte vor dem Vorstandsgespräch – doch sie ahnt nicht, dass eine digitale Prüfspur existiert und der neue Geschäftsführer mich seit Jahren kennt.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-10T06:40:47.162307+00:00",
+    "video_id": "hZg_RA_kWhg"
   },
   {
     "id": "seed_arb_02",

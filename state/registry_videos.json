@@ -1,5 +1,5 @@
 {
-  "episode_counter": 17,
+  "episode_counter": 18,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -126,6 +126,21 @@
       "views": 0,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "hZg_RA_kWhg",
+      "url": "https://www.youtube.com/watch?v=hZg_RA_kWhg",
+      "published_at": "2026-12-10T06:40:47.161584+00:00",
+      "pillar": "arbeitsplatz",
+      "title_de": "Sie lachte über meine leere Mappe – bis der neue Chef die Akte öffnete",
+      "thumbnail_hook_de": "„SIE KÖNNEN GEHEN!“ DOCH ER BLIEB SITZEN.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Eine neidische Kollegin schreddert absichtlich meine Beförderungsakte vor dem Vorstandsgespräch – doch sie ahnt nicht, dass eine digitale Prüfspur existiert und der neue Geschäftsführer mich seit Jahren kennt.",
+      "duration_sec": 727.53,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
