@@ -512,5 +512,115 @@
     "conflict_motif": "Nachdem meine Eltern mich aus dem Familienkreis drängten, weil meine Schwägerin mich ablehnte, strich ich sofort alle monatlichen Zahlungen für Hauskredit und Pflege. Wochen später standen sie mit leeren Händen vor meiner Haustür.",
     "status": "new",
     "added_at": "2026-12-09T05:01:03.080038+00:00"
+  },
+  {
+    "id": "scout_1796878893_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Lebensblüten",
+    "source_video_id": "k1Psgfx4NtU",
+    "source_views": 119475,
+    "outlier_ratio": 44.04,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Der überraschende Nachweis, dass nicht die begünstigten Geschwister, sondern die verstoßene Tochter seit Jahren als stille Hauptgläubigerin im Grundbuch eingetragen ist.",
+    "plot_beats_5act": [
+      "Akt 1: Die Konfrontation am Empfangstisch in einer historischen Villa am Starnberger See, wo die Familie so tut, als gäbe es mich nicht.",
+      "Akt 2: Die hämischen Bemerkungen der Eltern und Geschwister über meinen vermeintlich einfachen Weg und meine 'wertlose' Existenz.",
+      "Akt 3: Die ruhige Vorbereitung im Hintergrund und das Herausholen der notariellen Abtretungsurkunden aus meiner Aktentasche.",
+      "Akt 4: Die öffentliche Ansprache, bei der ich den wahren Status der Immobilie und die drohende Zwangsversteigerung offenlege.",
+      "Akt 5: Das reumütige Schweigen der Verwandten und mein ruhiger Rückzug in ein eigenständiges, erfülltes Leben ohne den alten Ballast."
+    ],
+    "conflict_motif": "Vor zehn Jahren von der Familie verstoßen, treffe ich auf der goldenen Hochzeit meiner Eltern ein – und erkenne, dass mein heimlich aufgebautes Lebenswerk das einzig Rettende für ihr insolientes Anwesen ist.",
+    "status": "new",
+    "added_at": "2026-12-10T05:01:33.088347+00:00"
+  },
+  {
+    "id": "scout_1796878893_1",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Lebensblüten",
+    "source_video_id": "KOOI2oaGmJk",
+    "source_views": 51085,
+    "outlier_ratio": 18.83,
+    "viral_score": 90,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Das Vorlegen des echten, alleinigen Grundbucheintrags und der Belege, dass jahrelang nur meine Konten die Kredite bedient haben.",
+    "plot_beats_5act": [
+      "Akt 1: Die freche Textnachricht meiner Schwiegermutter, ich solle dieses Jahr mit den Kindern zu Hause bleiben, da der Platz gebraucht wird.",
+      "Akt 2: Die Ankunft am Ferienhaus auf Usedom und das betretene Gesicht der Verwandtschaft, die bereits eingezogen ist.",
+      "Akt 3: Das ruhige Zücken meines Smartphones zur Entwertung der digitalen Schließanlage und das Schließen der Zufahrtsschranke.",
+      "Akt 4: Die Eskalation vor versammelten Nachbarn, als die Polizei gerufen wird und der Beamte nach Blick in den Grundbuchauszug feststellt, wer das alleinige Hausrecht hat.",
+      "Akt 5: Der geordnete Auszug der anmaßenden Familie und die Genugtuung, mein Eigentum eigenhändig zurückzuholen."
+    ],
+    "conflict_motif": "Meine Schwiegereltern wollen mein Ferienhaus an der Ostsee für den Urlaub ihrer eigenen Verwandten beschlagnahmen – bis ich den elektronischen Zugang sperre und mit meinen Kindern vor ihrer Nase stehe.",
+    "status": "new",
+    "added_at": "2026-12-10T05:01:33.088347+00:00"
+  },
+  {
+    "id": "scout_1796878893_2",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Lebensblüten",
+    "source_video_id": "DeMlVs8tOYk",
+    "source_views": 26500,
+    "outlier_ratio": 9.77,
+    "viral_score": 94,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Der beim Notar hinterlegte hälftige Eigentumsanteil, der jede eigenmächtige Unterschrift der Erbengemeinschaft sofort blockiert.",
+    "plot_beats_5act": [
+      "Akt 1: Der ahnungslose Blick auf mein Smartphone am Küchentisch in Frankfurt, als die Benachrichtigungen aus dem geheimen Familienchat aufploppen.",
+      "Akt 2: Das Lesen der kalten Absprachen, wie man mich bei der Aufteilung des Nachlasses um meinen gerechten Anteil bringen will.",
+      "Akt 3: Der Gang zum Grundbuchamt und die Bestätigung meines hälftigen Anteils direkt von der zuständigen Rechtspflegerin.",
+      "Akt 4: Das Versenden einer einzigen juristisch fundierten Nachricht an den Chat genau zu Beginn des Weihnachts Essens.",
+      "Akt 5: Das plötzliche, panische Klingeln aller Telefone meiner Verwandten und meine friedliche, innere Ruhe an den Feiertagen."
+    ],
+    "conflict_motif": "Durch einen Versehen im Familienchat erfahre ich, dass Weihnachten ohne mich gefeiert und das Haus der verstorbenen Oma heimlich verkauft werden soll – obwohl mir die Hälfte gehört.",
+    "status": "new",
+    "added_at": "2026-12-10T05:01:33.088347+00:00"
+  },
+  {
+    "id": "scout_1796878893_3",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Lebensblüten",
+    "source_video_id": "9WxNfEcYqcU",
+    "source_views": 22148,
+    "outlier_ratio": 8.16,
+    "viral_score": 91,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Das Vorlegen des vollstreckbaren Gerichtsurteils über Schmerzensgeld wegen geschäftsschädigender Gerüchte, das direkt an den Betrieb des Ex-Mannes zugestellt wird.",
+    "plot_beats_5act": [
+      "Akt 1: Das zynische Zusammentreffen vor dem Café am Rhein, bei dem die alte Dame triumphierend von Enkelkindern und neuem Familienglück erzählt.",
+      "Akt 2: Die herablassenden Vorwürfe, ich sei an der gescheiterten Ehe und meiner kinderlosen Isolation selbst schuld gewesen.",
+      "Akt 3: Mein ruhiges Lächeln und der Hinweis auf das Aktenzeichen des Landgerichts vom selben Vormittag.",
+      "Akt 4: Die Übergabe der offiziellen Gerichtsvollzieher-Ankündigung zur Kontopfändung des gemeinsamen Handwerksbetriebs.",
+      "Akt 5: Der jähe Absturz der Arroganz und mein befreiender Gang in einen neuen Lebensabschnitt als anerkannte Expertin."
+    ],
+    "conflict_motif": "Meine Ex-Schwiegermutter verspottet mich in der Kölner Innenstadt, dass ihr Sohn mich wegen einer anderen Frau verlassen hat – und ahnt nicht, dass ihr eigener Sohn gerade wegen Rufmords vor Gericht verurteilt wurde.",
+    "status": "new",
+    "added_at": "2026-12-10T05:01:33.088347+00:00"
+  },
+  {
+    "id": "scout_1796878893_4",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Nhất Bối Audio",
+    "source_video_id": "wBUAuL_Z8NU",
+    "source_views": 45313,
+    "outlier_ratio": 4.47,
+    "viral_score": 95,
+    "hook_archetype": "countdown_to_notary",
+    "twist_mechanism": "Das sofortige Entziehen aller Generalvollmachten und die gerichtliche Sperrung der gemeinsamen Geschäftskonten genau zur Hauptsendezeit des Banketts.",
+    "plot_beats_5act": [
+      "Akt 1: Die provokante Einladung und das öffentliche Zurschaustellen der neuen Partnerin auf dem festlich gedeckten Anwesen in München.",
+      "Akt 2: Die hämischen Reden der Schwiegermutter darüber, wie eine Frau nach der Trennung ohne eigenen Verdienst das Nachsehen hat.",
+      "Akt 3: Mein ruhiger Aufenthalt im Büro des Firmenanwalts, wo alle finanziellen Rückholungsanträge unterschrieben in der Mappe liegen.",
+      "Akt 4: Der exakte Zeitpunkt um 20:00 Uhr, an dem die Firmenkarten gesperrt werden und die Caterer ihre unbezahlten Rechnungen einfordern.",
+      "Akt 5: Das schlagartige Erblassen der Festgesellschaft und mein souveräner Abgang durch den Hauptausgang."
+    ],
+    "conflict_motif": "Mein untreuer Ehemann feiert die Scheidung mit einem rauschenden Bankett und prahlt vor allen Gästen damit, mich mittellos auf die Straße gesetzt zu haben – bis die Konten per Mausklick gesperrt werden.",
+    "status": "new",
+    "added_at": "2026-12-10T05:01:33.088347+00:00"
   }
 ]

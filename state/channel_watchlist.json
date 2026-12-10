@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T05:00:38.722325+00:00",
+  "updated_at": "2026-12-10T05:00:57.525194+00:00",
   "max_channels": 48,
   "channels": [
     {
@@ -320,6 +320,22 @@
       "active": true,
       "verified_top_views": 30019,
       "discovered_at": "2026-12-09"
+    },
+    {
+      "channel_id": "UCuoJqp_0U9yy6pph6uJiHNQ",
+      "name": "Lebensblüten",
+      "group": "de_story",
+      "active": true,
+      "verified_top_views": 119475,
+      "discovered_at": "2026-12-10"
+    },
+    {
+      "channel_id": "UC1nIqYsexoR1WBEtagfVzdw",
+      "name": "Nhất Bối Audio",
+      "group": "vn_audio",
+      "active": true,
+      "verified_top_views": 45313,
+      "discovered_at": "2026-12-10"
     }
   ],
   "reddit_feeds": [

@@ -1,28 +1,60 @@
 {
-  "run_at_utc": "2026-12-09T05:01:03.105783+00:00",
-  "watchlist_channels": 44,
+  "run_at_utc": "2026-12-10T05:01:33.217495+00:00",
+  "watchlist_channels": 46,
   "new_channels_promoted": [
-    "Huna Review",
-    "Mèo Cưng Audio"
+    "Lebensblüten",
+    "Nhất Bối Audio"
   ],
-  "unique_outliers_found": 129,
+  "unique_outliers_found": 137,
   "captions_mined": 0,
-  "new_blueprints_added": 1,
-  "total_bank_size": 38,
+  "new_blueprints_added": 5,
+  "total_bank_size": 43,
   "unused_by_pillar": {
     "arbeitsplatz": 6,
-    "familie_erbe": 13,
-    "ehe_verrat": 8,
+    "familie_erbe": 14,
+    "ehe_verrat": 9,
     "nachbarschaft_alltag": 7
   },
   "top_added_samples": [
     {
-      "id": "scout_1796792463_0",
+      "id": "scout_1796878893_0",
       "pillar": "familie_erbe",
       "viral_score": 92,
-      "source_channel": "Mưa Hạ Audio",
-      "source_views": 30335,
-      "conflict_motif": "Nachdem meine Eltern mich aus dem Familienkreis drängten, weil meine Schwägerin mich ablehnte, strich ich sofort alle monatlichen Zahlungen für Hauskredit und Pflege. Wochen später standen sie mit leeren Händen vor meiner Haustür."
+      "source_channel": "Lebensblüten",
+      "source_views": 119475,
+      "conflict_motif": "Vor zehn Jahren von der Familie verstoßen, treffe ich auf der goldenen Hochzeit meiner Eltern ein – und erkenne, dass mein heimlich aufgebautes Lebenswerk das einzig Rettende für ihr insolientes Anwesen ist."
+    },
+    {
+      "id": "scout_1796878893_1",
+      "pillar": "nachbarschaft_alltag",
+      "viral_score": 90,
+      "source_channel": "Lebensblüten",
+      "source_views": 51085,
+      "conflict_motif": "Meine Schwiegereltern wollen mein Ferienhaus an der Ostsee für den Urlaub ihrer eigenen Verwandten beschlagnahmen – bis ich den elektronischen Zugang sperre und mit meinen Kindern vor ihrer Nase stehe."
+    },
+    {
+      "id": "scout_1796878893_2",
+      "pillar": "familie_erbe",
+      "viral_score": 94,
+      "source_channel": "Lebensblüten",
+      "source_views": 26500,
+      "conflict_motif": "Durch einen Versehen im Familienchat erfahre ich, dass Weihnachten ohne mich gefeiert und das Haus der verstorbenen Oma heimlich verkauft werden soll – obwohl mir die Hälfte gehört."
+    },
+    {
+      "id": "scout_1796878893_3",
+      "pillar": "ehe_verrat",
+      "viral_score": 91,
+      "source_channel": "Lebensblüten",
+      "source_views": 22148,
+      "conflict_motif": "Meine Ex-Schwiegermutter verspottet mich in der Kölner Innenstadt, dass ihr Sohn mich wegen einer anderen Frau verlassen hat – und ahnt nicht, dass ihr eigener Sohn gerade wegen Rufmords vor Gericht verurteilt wurde."
+    },
+    {
+      "id": "scout_1796878893_4",
+      "pillar": "ehe_verrat",
+      "viral_score": 95,
+      "source_channel": "Nhất Bối Audio",
+      "source_views": 45313,
+      "conflict_motif": "Mein untreuer Ehemann feiert die Scheidung mit einem rauschenden Bankett und prahlt vor allen Gästen damit, mich mittellos auf die Straße gesetzt zu haben – bis die Konten per Mausklick gesperrt werden."
     }
   ]
 }

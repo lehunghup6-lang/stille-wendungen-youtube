@@ -33,7 +33,7 @@
       "duration_sec": 868.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 39,
+      "views": 49,
       "likes": 0,
       "comments": 1
     },
@@ -51,7 +51,7 @@
       "duration_sec": 964.1,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 12,
+      "views": 18,
       "likes": 0,
       "comments": 1
     },
@@ -69,7 +69,7 @@
       "duration_sec": 831.83,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 3,
+      "views": 10,
       "likes": 0,
       "comments": 1
     },
@@ -86,7 +86,10 @@
       "source_motif": "Bei der standesamtlichen Trauung in Salzburg wird der bescheidene Vater des Bräutigams in die hinterste Ecke neben den Lastenaufzug platziert – bis der Wirt des Hauses mit einer historischen Vollmacht erscheint.",
       "duration_sec": 801.27,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 4,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "hOJ-LPLXkMk",
@@ -101,7 +104,10 @@
       "source_motif": "Nach zehn Jahren treuer Ehe in Hamburg erfährt die Ehefrau durch einen zufälligen Posteingang vom doppelten Leben ihres Mannes und bereitet keinen lauten Streit, sondern einen juristischen Schachzug vor.",
       "duration_sec": 1087.83,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 2,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "ri51jHV6jIM",
@@ -116,7 +122,10 @@
       "source_motif": "In einem edlen Restaurant in Zürich wird eine ältere Frau in schlichter Strickjacke vom arroganten Oberkellner und Gästen wie Luft behandelt – bis der Inhaber persönlich erscheint.",
       "duration_sec": 691.21,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 0,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }
