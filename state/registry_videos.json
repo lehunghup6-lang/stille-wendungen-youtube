@@ -1,5 +1,5 @@
 {
-  "episode_counter": 25,
+  "episode_counter": 27,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -180,6 +180,21 @@
       "views": 0,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "RjRdbXBtWuk",
+      "url": "https://www.youtube.com/watch?v=RjRdbXBtWuk",
+      "published_at": "2026-12-11T11:13:55.196929+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Meine Geschwister planten Weihnachten ohne mich – bis der Notar anrief",
+      "thumbnail_hook_de": "SIE PLANTEN DEN VERKAUF. BIS DER ANRUF KAM.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Durch einen Versehen im Familienchat erfahre ich, dass Weihnachten ohne mich gefeiert und das Haus der verstorbenen Oma heimlich verkauft werden soll – obwohl mir die Hälfte gehört.",
+      "duration_sec": 860.37,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
