@@ -150,8 +150,10 @@
     "pillar": "nachbarschaft_alltag",
     "source": "vn_audio_motif",
     "conflict_motif": "Unser arroganter neuer Nachbar reißt ohne Genehmigung unsere 40 Jahre alte Gartenhecke heraus, um seine Luxusgarage zu erweitern – eine Vermessung des Katasteramts kostet ihn ein Vermögen.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-11T19:40:23.867697+00:00",
+    "video_id": "9fc53FOU7Fk"
   },
   {
     "id": "seed_nac_02",

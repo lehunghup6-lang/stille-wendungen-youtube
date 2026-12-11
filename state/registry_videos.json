@@ -1,5 +1,5 @@
 {
-  "episode_counter": 30,
+  "episode_counter": 34,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -209,6 +209,21 @@
       "source_motif": "Meine Ex-Schwiegermutter verspottet mich in der Kölner Innenstadt, dass ihr Sohn mich wegen einer anderen Frau verlassen hat – und ahnt nicht, dass ihr eigener Sohn gerade wegen Rufmords vor Gericht verurteilt wurde.",
       "duration_sec": 825.53,
       "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "9fc53FOU7Fk",
+      "url": "https://www.youtube.com/watch?v=9fc53FOU7Fk",
+      "published_at": "2026-12-11T19:40:23.866885+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Mein neuer Nachbar riss meine 40 Jahre alte Hecke ab – bis der Katasteramts-Vermesser kam",
+      "thumbnail_hook_de": "„DAS IST MEIN LAND!“ DOCH DER VERMESSER LÄCHELTE",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_conrad_story",
+      "source_motif": "Unser arroganter neuer Nachbar reißt ohne Genehmigung unsere 40 Jahre alte Gartenhecke heraus, um seine Luxusgarage zu erweitern – eine Vermessung des Katasteramts kostet ihn ein Vermögen.",
+      "duration_sec": 777.73,
+      "qc_score": 96,
       "notify_subscribers": false
     }
   ]
