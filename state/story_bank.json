@@ -628,5 +628,49 @@
     "added_at": "2026-12-10T05:01:33.088347+00:00",
     "used_at": "2026-12-10T16:26:34.924502+00:00",
     "video_id": "WNT2AmIH7gw"
+  },
+  {
+    "id": "scout_1796965290_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Cold Karma",
+    "source_video_id": "dksCa2g_Q_s",
+    "source_views": 19426,
+    "outlier_ratio": 9.44,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Ein handschriftlicher Nachtrag im Bankschließfach, der die vollständige Schenkung und den Nießbrauch rechtssicher an mich überträgt.",
+    "plot_beats_5act": [
+      "Akt 1: Die Testamentseröffnung im Nürnberger Notariat, bei der ich von meinen Geschwistern eiskalt übergangen werde.",
+      "Akt 2: Die hämischen Nachrichten und der arrogante Ausschluss aus der Familie, während sie bereits den Verkauf des Hauses planen.",
+      "Akt 3: Mein ruhiger Gang zum regionalen Bankinstitut und das Auffinden des vergessenen, rechtssicheren Schließfach-Dokuments.",
+      "Akt 4: Der zweite, offizielle Notartermin, bei dem ich das Dokument vorlege und die Zwangsräumung durch meine Geschwister stoppe.",
+      "Akt 5: Das endgültige Erwachen der Familie, der juristische Sieg und meine Entscheidung, das Haus in eine gemeinnützige Stiftung umzuwandeln."
+    ],
+    "conflict_motif": "Meine eigenen Geschwister versuchten mich beim Erbe unseres Elternhauses in Nürnberg komplett zu übergehen – bis der Banktresor geöffnet wurde.",
+    "status": "new",
+    "added_at": "2026-12-11T05:01:30.854775+00:00"
+  },
+  {
+    "id": "scout_1796965290_1",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Daily Revenge Diaries",
+    "source_video_id": "d0YxFKZAUlQ",
+    "source_views": 20101,
+    "outlier_ratio": 7.97,
+    "viral_score": 90,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Lückenlose Steuer- und Bankbelege der letzten zehn Jahre, die im Beisein des Notars die rechtmäßige Herkunft beweisen.",
+    "plot_beats_5act": [
+      "Akt 1: Die öffentliche Anklage im festlichen Saal in Dresden und die schockierte Stille der Verwandtschaft.",
+      "Akt 2: Die Drohung des Schwagers mit einer juristischen Klage und der Versuch, mich sozial zu isolieren.",
+      "Akt 3: Das systematische Zusammenstellen aller legalen Einkommensnachweise, Steuerbescheide und Firmenbilanzen.",
+      "Akt 4: Das spontane Einberufen einer Aussprache im Beisein des familieninternen Rechtsbeistands und das Ausbreiten der Fakten.",
+      "Akt 5: Die öffentliche Entschuldigung der Familie und mein endgültiger Rückzug aus diesem toxischen Umfeld."
+    ],
+    "conflict_motif": "Auf der goldenen Hochzeit meiner Eltern in Dresden behauptete mein Schwager vor versammelter Mannschaft, ich hätte mir mein Vermögen nur durch Betrug erschlichen.",
+    "status": "new",
+    "added_at": "2026-12-11T05:01:30.854775+00:00"
   }
 ]

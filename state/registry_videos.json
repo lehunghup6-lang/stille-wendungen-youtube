@@ -33,7 +33,7 @@
       "duration_sec": 868.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 49,
+      "views": 72,
       "likes": 0,
       "comments": 1
     },
@@ -51,7 +51,7 @@
       "duration_sec": 964.1,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 18,
+      "views": 29,
       "likes": 0,
       "comments": 1
     },
@@ -69,7 +69,7 @@
       "duration_sec": 831.83,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 10,
+      "views": 24,
       "likes": 0,
       "comments": 1
     },
@@ -105,7 +105,7 @@
       "duration_sec": 1087.83,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 1
     },
@@ -140,7 +140,10 @@
       "source_motif": "Eine neidische Kollegin schreddert absichtlich meine Beförderungsakte vor dem Vorstandsgespräch – doch sie ahnt nicht, dass eine digitale Prüfspur existiert und der neue Geschäftsführer mich seit Jahren kennt.",
       "duration_sec": 727.53,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 0,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "WNT2AmIH7gw",
@@ -155,7 +158,10 @@
       "source_motif": "Mein untreuer Ehemann feiert die Scheidung mit einem rauschenden Bankett und prahlt vor allen Gästen damit, mich mittellos auf die Straße gesetzt zu haben – bis die Konten per Mausklick gesperrt werden.",
       "duration_sec": 864.23,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 16,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "Ae-McnSw7d0",
@@ -170,7 +176,10 @@
       "source_motif": "Meine Schwiegereltern wollen mein Ferienhaus an der Ostsee für den Urlaub ihrer eigenen Verwandten beschlagnahmen – bis ich den elektronischen Zugang sperre und mit meinen Kindern vor ihrer Nase stehe.",
       "duration_sec": 1014.33,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 0,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }

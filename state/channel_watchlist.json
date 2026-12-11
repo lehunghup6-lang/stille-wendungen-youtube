@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T05:00:57.525194+00:00",
+  "updated_at": "2026-12-11T05:00:56.090517+00:00",
   "max_channels": 48,
   "channels": [
     {
@@ -336,6 +336,14 @@
       "active": true,
       "verified_top_views": 45313,
       "discovered_at": "2026-12-10"
+    },
+    {
+      "channel_id": "UCbfx9d4rErcXGPoXZUQi05w",
+      "name": "Alexander Weiss",
+      "group": "de_story",
+      "active": true,
+      "verified_top_views": 98514,
+      "discovered_at": "2026-12-11"
     }
   ],
   "reddit_feeds": [
