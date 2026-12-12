@@ -33,7 +33,7 @@
       "duration_sec": 868.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 72,
+      "views": 101,
       "likes": 0,
       "comments": 1
     },
@@ -51,7 +51,7 @@
       "duration_sec": 964.1,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 29,
+      "views": 34,
       "likes": 0,
       "comments": 1
     },
@@ -69,7 +69,7 @@
       "duration_sec": 831.83,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 24,
+      "views": 22,
       "likes": 0,
       "comments": 1
     },
@@ -194,7 +194,10 @@
       "source_motif": "Durch einen Versehen im Familienchat erfahre ich, dass Weihnachten ohne mich gefeiert und das Haus der verstorbenen Oma heimlich verkauft werden soll – obwohl mir die Hälfte gehört.",
       "duration_sec": 860.37,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 3,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "yl4_XN1etWk",
@@ -209,7 +212,10 @@
       "source_motif": "Meine Ex-Schwiegermutter verspottet mich in der Kölner Innenstadt, dass ihr Sohn mich wegen einer anderen Frau verlassen hat – und ahnt nicht, dass ihr eigener Sohn gerade wegen Rufmords vor Gericht verurteilt wurde.",
       "duration_sec": 825.53,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 15,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "9fc53FOU7Fk",
@@ -224,7 +230,10 @@
       "source_motif": "Unser arroganter neuer Nachbar reißt ohne Genehmigung unsere 40 Jahre alte Gartenhecke heraus, um seine Luxusgarage zu erweitern – eine Vermessung des Katasteramts kostet ihn ein Vermögen.",
       "duration_sec": 777.73,
       "qc_score": 96,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 2,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }

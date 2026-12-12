@@ -1,35 +1,41 @@
 {
-  "run_at_utc": "2026-12-11T05:01:30.916381+00:00",
+  "run_at_utc": "2026-12-12T05:01:42.631454+00:00",
   "watchlist_channels": 47,
-  "new_channels_promoted": [
-    "Alexander Weiss"
-  ],
-  "unique_outliers_found": 135,
+  "new_channels_promoted": [],
+  "unique_outliers_found": 23,
   "captions_mined": 0,
-  "new_blueprints_added": 2,
-  "total_bank_size": 45,
+  "new_blueprints_added": 3,
+  "total_bank_size": 48,
   "unused_by_pillar": {
-    "arbeitsplatz": 5,
-    "familie_erbe": 16,
+    "arbeitsplatz": 6,
+    "familie_erbe": 15,
     "ehe_verrat": 8,
     "nachbarschaft_alltag": 6
   },
   "top_added_samples": [
     {
-      "id": "scout_1796965290_0",
-      "pillar": "familie_erbe",
+      "id": "scout_1797051702_0",
+      "pillar": "nachbarschaft_alltag",
       "viral_score": 92,
-      "source_channel": "Cold Karma",
-      "source_views": 19426,
-      "conflict_motif": "Meine eigenen Geschwister versuchten mich beim Erbe unseres Elternhauses in Nürnberg komplett zu übergehen – bis der Banktresor geöffnet wurde."
+      "source_channel": "Wahre Schicksale",
+      "source_views": 91433,
+      "conflict_motif": "In einer ruhigen Wohnsiedlung in Graz zerstört eine arrogante Nachbarin absichtlich meine handgefertigten Skulpturen im Vorgarten und beschuldigt mich lautstark der Ruhestörung – doch sie ahnt nicht, dass meine neue Wildkamera jede Sekunde in HD aufgezeichnet hat."
     },
     {
-      "id": "scout_1796965290_1",
-      "pillar": "familie_erbe",
-      "viral_score": 90,
-      "source_channel": "Daily Revenge Diaries",
-      "source_views": 20101,
-      "conflict_motif": "Auf der goldenen Hochzeit meiner Eltern in Dresden behauptete mein Schwager vor versammelter Mannschaft, ich hätte mir mein Vermögen nur durch Betrug erschlichen."
+      "id": "scout_1797051702_1",
+      "pillar": "arbeitsplatz",
+      "viral_score": 91,
+      "source_channel": "Wahre Schicksale",
+      "source_views": 52832,
+      "conflict_motif": "Nach 28 treuen Jahren als Cheflektor in einem traditionsreichen Buchverlag in Frankfurt am Main werde ich von der neuen jungen Geschäftsführung vor versammelter Mannschaft als 'digitaler Ballast' fristlos vor die Tür gesetzt."
+    },
+    {
+      "id": "scout_1797051702_2",
+      "pillar": "ehe_verrat",
+      "viral_score": 94,
+      "source_channel": "Claras Geschichten",
+      "source_views": 27559,
+      "conflict_motif": "Mein Mann lässt mich nach zehn Jahren Ehe in München eiskalt sitzen, weil er meint, ich sei nach schwerer Krankheit beruflich wertlos geworden – und jubelt mir bei der Scheidung nur Schulden unter."
     }
   ]
 }

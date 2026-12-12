@@ -678,5 +678,71 @@
     "conflict_motif": "Auf der goldenen Hochzeit meiner Eltern in Dresden behauptete mein Schwager vor versammelter Mannschaft, ich hätte mir mein Vermögen nur durch Betrug erschlichen.",
     "status": "new",
     "added_at": "2026-12-11T05:01:30.854775+00:00"
+  },
+  {
+    "id": "scout_1797051702_0",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Wahre Schicksale",
+    "source_video_id": "uYzq237gL0w",
+    "source_views": 91433,
+    "outlier_ratio": 5.61,
+    "viral_score": 92,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Lückenloses Videobeweis-Protokoll und polizeilicher Amtsschimmel, der die Schadensersatzforderung sofort vollstreckbar macht.",
+    "plot_beats_5act": [
+      "Akt 1: Kalter Einstieg in Graz, bei dem die Nachbarin die liebevoll gepflegten Tonarbeiten im Morgengrauen zertrümmert und mich vor Passanten als unfähig beschimpft.",
+      "Akt 2: Die Gegenseite droht mit dem Anwalt und behauptet gegenüber der Hausverwaltung, ich hätte den Streit selbst provoziert.",
+      "Akt 3: Ruhiges Sichern der Cloud-Aufnahmen und Hinzuziehen eines offiziellen Gutachters für den Sachwert der Kunsthandwerke.",
+      "Akt 4: Konfrontation beim Ortstermin mit der Polizei, bei der das Video ohne Vorwarnung auf dem Tablet abgespielt wird und die Nachbarin sofort zusammenbricht.",
+      "Akt 5: Begleichung aller Kosten durch die Versicherung der Täterin und die Genugtuung, dass ehrliche Arbeit am Ende siegt."
+    ],
+    "conflict_motif": "In einer ruhigen Wohnsiedlung in Graz zerstört eine arrogante Nachbarin absichtlich meine handgefertigten Skulpturen im Vorgarten und beschuldigt mich lautstark der Ruhestörung – doch sie ahnt nicht, dass meine neue Wildkamera jede Sekunde in HD aufgezeichnet hat.",
+    "status": "new",
+    "added_at": "2026-12-12T05:01:42.535888+00:00"
+  },
+  {
+    "id": "scout_1797051702_1",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Wahre Schicksale",
+    "source_video_id": "qvXb-Ms-sAw",
+    "source_views": 52832,
+    "outlier_ratio": 3.24,
+    "viral_score": 91,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Der unscheinbare Urheberrechts- und Lizenzvertrag, den ich in den neunziger Jahren persönlich verhandelt hatte und der nun den gesamten Verlagsbestand blockiert.",
+    "plot_beats_5act": [
+      "Akt 1: Die eiskalte Übergabe des Kündigungsschreibens im modernen Glasbüro durch den arroganten Jung-Geschäftsführer.",
+      "Akt 2: Die Kollegen schauen beschämt weg, während man mir untersagt, auch nur meine persönlichen Notizen mitzunehmen.",
+      "Akt 3: Die Entdeckung des alten, handgeschriebenen Zusatzklausel-Dokuments im privaten Archiv, das alle Exklusivrechte bei Kündigung an mich überträgt.",
+      "Akt 4: Der Termin beim Fachanwalt für Medienrecht, der den Verlag per einstweiliger Verfügung zum sofortigen Vertriebsstopp aller Bestseller zwingt.",
+      "Akt 5: Die demütigende Entschuldigung der Geschäftsleitung und mein ruhiger Entschluss, den Verlag zu verlassen, um einen eigenen, fairen Weg zu gehen."
+    ],
+    "conflict_motif": "Nach 28 treuen Jahren als Cheflektor in einem traditionsreichen Buchverlag in Frankfurt am Main werde ich von der neuen jungen Geschäftsführung vor versammelter Mannschaft als 'digitaler Ballast' fristlos vor die Tür gesetzt.",
+    "status": "new",
+    "added_at": "2026-12-12T05:01:42.535888+00:00"
+  },
+  {
+    "id": "scout_1797051702_2",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Claras Geschichten",
+    "source_video_id": "Lzcw5-LPmBM",
+    "source_views": 27559,
+    "outlier_ratio": 2.27,
+    "viral_score": 94,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Der notarielle Treuhandvertrag über ein verstecktes Auslandskonto, den er vor Jahren unbedacht auf meinen Namen als alleinige Begünstigte ausgestellt hatte.",
+    "plot_beats_5act": [
+      "Akt 1: Die schmerzhafte Trennung im schicken Münchner Apartment, bei der er mir ins Gesicht sagt, dass ich für ihn ausgedient habe.",
+      "Akt 2: Die Verhandlung vor dem Familiengericht, bei der sein Anwalt versucht, mich als mittellose Bittstellerin hinzustellen.",
+      "Akt 3: Das Durchstöbern alter Unterlagen im Keller, wo ich die Originalurkunde der Schweizer Treuhandstiftung finde.",
+      "Akt 4: Die Vorlage des Dokuments direkt im Gerichtssaal, wodurch seine gesamten Vermögenswerte offengelegt und aufgeteilt werden müssen.",
+      "Akt 5: Ein neues, selbstbestimmtes Leben in den Alpen und die späte Einsicht, dass wahrer Wert niemals von Geld abhängt."
+    ],
+    "conflict_motif": "Mein Mann lässt mich nach zehn Jahren Ehe in München eiskalt sitzen, weil er meint, ich sei nach schwerer Krankheit beruflich wertlos geworden – und jubelt mir bei der Scheidung nur Schulden unter.",
+    "status": "new",
+    "added_at": "2026-12-12T05:01:42.535888+00:00"
   }
 ]
