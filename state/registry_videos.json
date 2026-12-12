@@ -1,5 +1,5 @@
 {
-  "episode_counter": 38,
+  "episode_counter": 42,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -262,6 +262,21 @@
       "voice_cast": "de_katja_intimate",
       "source_motif": "Mein Mann lässt mich nach zehn Jahren Ehe in München eiskalt sitzen, weil er meint, ich sei nach schwerer Krankheit beruflich wertlos geworden – und jubelt mir bei der Scheidung nur Schulden unter.",
       "duration_sec": 900.67,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "ulH0RitwrsY",
+      "url": "https://www.youtube.com/watch?v=ulH0RitwrsY",
+      "published_at": "2026-12-12T19:44:57.624364+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Sie zerstörte meine Skulptur – bis ich ihr das Video zeigte",
+      "thumbnail_hook_de": "SIE ZERSTÖRTE ALLES. DANN KAM DAS VIDEO.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_conrad_story",
+      "source_motif": "In einer ruhigen Wohnsiedlung in Graz zerstört eine arrogante Nachbarin absichtlich meine handgefertigten Skulpturen im Vorgarten und beschuldigt mich lautstark der Ruhestörung – doch sie ahnt nicht, dass meine neue Wildkamera jede Sekunde in HD aufgezeichnet hat.",
+      "duration_sec": 844.53,
       "qc_score": 100,
       "notify_subscribers": false
     }
