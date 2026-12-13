@@ -1,5 +1,5 @@
 {
-  "episode_counter": 44,
+  "episode_counter": 47,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -302,6 +302,21 @@
       "source_motif": "Beim Notartermin in München lachen drei Geschwister über ein vermeintlich wertloses Konvolut aus alten Bauplänen, während die jüngste Schwester längst das im Grundbuch verankerte Vorverkaufsrecht besitzt.",
       "duration_sec": 881.07,
       "qc_score": 96,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "_vRIkw3LWKI",
+      "url": "https://www.youtube.com/watch?v=_vRIkw3LWKI",
+      "published_at": "2026-12-13T16:12:17.713637+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Mein Mann wollte mich bei der Scheidung ruinieren – bis er mein Konto sah",
+      "thumbnail_hook_de": "ER LOG VOR GERICHT. DANN ÖFFNETE ICH DIE AKTE.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Kurz vor der offiziellen Scheidung in Köln triumphiert der untreue Ehemann vor dem Anwalt und behauptet, seine Frau habe keinen Anspruch auf das gemeinsame Vermögen – bis sie das versteckte Firmenkonto offenlegt.",
+      "duration_sec": 994.63,
+      "qc_score": 97,
       "notify_subscribers": false
     }
   ]
