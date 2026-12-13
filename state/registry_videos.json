@@ -1,5 +1,5 @@
 {
-  "episode_counter": 47,
+  "episode_counter": 51,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -317,6 +317,21 @@
       "source_motif": "Kurz vor der offiziellen Scheidung in Köln triumphiert der untreue Ehemann vor dem Anwalt und behauptet, seine Frau habe keinen Anspruch auf das gemeinsame Vermögen – bis sie das versteckte Firmenkonto offenlegt.",
       "duration_sec": 994.63,
       "qc_score": 97,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "ATBxWJ1v4vI",
+      "url": "https://www.youtube.com/watch?v=ATBxWJ1v4vI",
+      "published_at": "2026-12-13T19:39:38.533710+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Als der arrogante Stammgast mich beleidigte, kam der Chef",
+      "thumbnail_hook_de": "ER WOLLTE NICHT ZAHLEN. DANN KAM ER.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Der wohlhabende Stammgast im Restaurant behandelt die ältere Kellnerin vor allen wie Luft und weigert sich zu zahlen – bis der Restaurantbesitzer aus der Küche kommt und eine alte Wahrheit enthüllt.",
+      "duration_sec": 732.7,
+      "qc_score": 100,
       "notify_subscribers": false
     }
   ]

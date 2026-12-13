@@ -160,8 +160,10 @@
     "pillar": "nachbarschaft_alltag",
     "source": "vn_audio_motif",
     "conflict_motif": "Der wohlhabende Stammgast im Restaurant behandelt die ältere Kellnerin vor allen wie Luft und weigert sich zu zahlen – bis der Restaurantbesitzer aus der Küche kommt und eine alte Wahrheit enthüllt.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-13T19:39:38.534369+00:00",
+    "video_id": "ATBxWJ1v4vI"
   },
   {
     "id": "seed_nac_03",
