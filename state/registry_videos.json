@@ -1,5 +1,5 @@
 {
-  "episode_counter": 42,
+  "episode_counter": 44,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -288,6 +288,21 @@
       "views": 2,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "3qdxmq12VnI",
+      "url": "https://www.youtube.com/watch?v=3qdxmq12VnI",
+      "published_at": "2026-12-13T11:09:27.660130+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Sie lachten über mein kleines Erbe – bis der Notar die Akte öffnete",
+      "thumbnail_hook_de": "SIE LACHTEN MICH AUS. BIS DER NOTAR KAM.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Beim Notartermin in München lachen drei Geschwister über ein vermeintlich wertloses Konvolut aus alten Bauplänen, während die jüngste Schwester längst das im Grundbuch verankerte Vorverkaufsrecht besitzt.",
+      "duration_sec": 881.07,
+      "qc_score": 96,
+      "notify_subscribers": false
     }
   ]
 }
