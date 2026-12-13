@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T05:00:56.090517+00:00",
+  "updated_at": "2026-12-13T19:40:10.117990+00:00",
   "max_channels": 48,
   "channels": [
     {
@@ -344,6 +344,14 @@
       "active": true,
       "verified_top_views": 98514,
       "discovered_at": "2026-12-11"
+    },
+    {
+      "channel_id": "UCvxxhKPtRmrMisRvN7tx6ZQ",
+      "name": "Ác Nữ Audio",
+      "group": "vn_audio",
+      "active": true,
+      "verified_top_views": 30345,
+      "discovered_at": "2026-12-13"
     }
   ],
   "reddit_feeds": [

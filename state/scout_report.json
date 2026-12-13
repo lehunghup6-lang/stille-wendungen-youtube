@@ -1,33 +1,27 @@
 {
-  "run_at_utc": "2026-12-13T05:01:09.391196+00:00",
-  "watchlist_channels": 47,
-  "new_channels_promoted": [],
-  "unique_outliers_found": 133,
+  "run_at_utc": "2026-12-13T19:40:40.433936+00:00",
+  "watchlist_channels": 48,
+  "new_channels_promoted": [
+    "Ác Nữ Audio"
+  ],
+  "unique_outliers_found": 135,
   "captions_mined": 0,
-  "new_blueprints_added": 2,
-  "total_bank_size": 50,
+  "new_blueprints_added": 1,
+  "total_bank_size": 51,
   "unused_by_pillar": {
     "arbeitsplatz": 6,
     "familie_erbe": 16,
-    "ehe_verrat": 7,
-    "nachbarschaft_alltag": 5
+    "ehe_verrat": 6,
+    "nachbarschaft_alltag": 4
   },
   "top_added_samples": [
     {
-      "id": "scout_1797138069_0",
+      "id": "scout_1797190840_0",
       "pillar": "familie_erbe",
-      "viral_score": 92,
-      "source_channel": "Nếp Xưa Kể Chuyện ",
-      "source_views": 39000,
-      "conflict_motif": "Meine Schwiegereltern erklärten mich nach dem Tod meines Mannes für mittellos, doch sie wussten nicht, dass das Hausrecht in einem 50 Jahre alten Pachtvertrag liegt."
-    },
-    {
-      "id": "scout_1797138069_1",
-      "pillar": "arbeitsplatz",
-      "viral_score": 88,
+      "viral_score": 94,
       "source_channel": "Best of Reddit",
-      "source_views": 14277,
-      "conflict_motif": "Mein Chef behauptete vor dem gesamten Team, meine Abteilung sei überflüssig, während er heimlich meine Konzepte für seine eigene Beförderung nutzte."
+      "source_views": 21842,
+      "conflict_motif": "Meine Schwestern hielten mich für die mittellose Betreuerin unserer kranken Mutter, doch als sie bei der Testamentseröffnung über mein Nichts lachten, legte ich den Vertrag über die Eigentumsübertragung von 2012 auf den Tisch."
     }
   ]
 }

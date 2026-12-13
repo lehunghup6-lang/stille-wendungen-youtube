@@ -213,7 +213,7 @@
       "duration_sec": 825.53,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 33,
+      "views": 34,
       "likes": 0,
       "comments": 1
     },
@@ -231,7 +231,7 @@
       "duration_sec": 777.73,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 14,
+      "views": 17,
       "likes": 0,
       "comments": 1
     },
@@ -249,7 +249,7 @@
       "duration_sec": 814.41,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 42,
+      "views": 47,
       "likes": 0,
       "comments": 1
     },
@@ -285,8 +285,8 @@
       "duration_sec": 844.53,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 2,
-      "likes": 0,
+      "views": 18,
+      "likes": 1,
       "comments": 1
     },
     {
@@ -302,7 +302,10 @@
       "source_motif": "Beim Notartermin in München lachen drei Geschwister über ein vermeintlich wertloses Konvolut aus alten Bauplänen, während die jüngste Schwester längst das im Grundbuch verankerte Vorverkaufsrecht besitzt.",
       "duration_sec": 881.07,
       "qc_score": 96,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 4,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "_vRIkw3LWKI",
@@ -317,7 +320,10 @@
       "source_motif": "Kurz vor der offiziellen Scheidung in Köln triumphiert der untreue Ehemann vor dem Anwalt und behauptet, seine Frau habe keinen Anspruch auf das gemeinsame Vermögen – bis sie das versteckte Firmenkonto offenlegt.",
       "duration_sec": 994.63,
       "qc_score": 97,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 18,
+      "likes": 1,
+      "comments": 1
     },
     {
       "video_id": "ATBxWJ1v4vI",
@@ -332,7 +338,10 @@
       "source_motif": "Der wohlhabende Stammgast im Restaurant behandelt die ältere Kellnerin vor allen wie Luft und weigert sich zu zahlen – bis der Restaurantbesitzer aus der Küche kommt und eine alte Wahrheit enthüllt.",
       "duration_sec": 732.7,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 0,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }

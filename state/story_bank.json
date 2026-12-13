@@ -800,5 +800,27 @@
     "conflict_motif": "Mein Chef behauptete vor dem gesamten Team, meine Abteilung sei überflüssig, während er heimlich meine Konzepte für seine eigene Beförderung nutzte.",
     "status": "new",
     "added_at": "2026-12-13T05:01:09.326608+00:00"
+  },
+  {
+    "id": "scout_1797190840_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Best of Reddit",
+    "source_video_id": "awx2jrUMuK8",
+    "source_views": 21842,
+    "outlier_ratio": 8.39,
+    "viral_score": 94,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Ein notariell beglaubigter Nießbrauchvertrag und ein Schenkungsvertrag mit Rückfallklausel, die bereits Jahre vor dem Todesfall rechtsgültig unterschrieben wurden.",
+    "plot_beats_5act": [
+      "Akt 1: Die Testamentsverlesung in einer Kanzlei in Dresden; die arroganten Schwestern verspotten meine bescheidene Kleidung.",
+      "Akt 2: Der Notar verliest das Erbe: Die Schwestern erhalten das Vermögen, ich erhalte angeblich nur den alten Hausstand.",
+      "Akt 3: Die Schwestern feiern bereits den Verkauf des Anwesens und fordern mich auf, meine Sachen innerhalb von 24 Stunden zu räumen.",
+      "Akt 4: Ich unterbreche den Notar ruhig und präsentiere den notariellen Vertrag, der beweist, dass das Haus mir bereits gehört und nur ein Wohnrecht bestand.",
+      "Akt 5: Die Schwestern stehen vor dem Ruin ihrer Pläne, während ich das Haus in Ehren halte und den Familienfrieden endgültig hinter mir lasse."
+    ],
+    "conflict_motif": "Meine Schwestern hielten mich für die mittellose Betreuerin unserer kranken Mutter, doch als sie bei der Testamentseröffnung über mein Nichts lachten, legte ich den Vertrag über die Eigentumsübertragung von 2012 auf den Tisch.",
+    "status": "new",
+    "added_at": "2026-12-13T19:40:40.384303+00:00"
   }
 ]
