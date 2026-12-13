@@ -750,5 +750,49 @@
     "added_at": "2026-12-12T05:01:42.535888+00:00",
     "used_at": "2026-12-12T16:09:56.559915+00:00",
     "video_id": "VYYEpzEByyc"
+  },
+  {
+    "id": "scout_1797138069_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Nếp Xưa Kể Chuyện ",
+    "source_video_id": "jChQRq6wXuY",
+    "source_views": 39000,
+    "outlier_ratio": 17.78,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Nachweis eines dinglichen Wohnrechts durch einen bisher unbekannten, notariell beglaubigten Zusatzvertrag des Großvaters.",
+    "plot_beats_5act": [
+      "Akt 1: Die Beerdigung meines Mannes; die Schwiegereltern fordern vor versammelter Verwandtschaft in Dresden meinen sofortigen Auszug.",
+      "Akt 2: Demütigung durch die Schwiegereltern, die meine persönlichen Möbel bereits auf den Gehweg stellen lassen.",
+      "Akt 3: Während des Ausräumens finde ich in einer alten Wandnische des Hauses einen versiegelten, notariellen Umschlag meines verstorbenen Schwiegergroßvaters.",
+      "Akt 4: Das Treffen beim Anwalt; als die Schwiegereltern triumphieren wollen, lege ich das Dokument vor, das ihr Eigentumsrecht für die nächsten 20 Jahre einschränkt.",
+      "Akt 5: Die Schwiegereltern müssen das Haus verlassen, während ich als rechtmäßige Verwalterin des Anwesens für Stabilität sorge."
+    ],
+    "conflict_motif": "Meine Schwiegereltern erklärten mich nach dem Tod meines Mannes für mittellos, doch sie wussten nicht, dass das Hausrecht in einem 50 Jahre alten Pachtvertrag liegt.",
+    "status": "new",
+    "added_at": "2026-12-13T05:01:09.326608+00:00"
+  },
+  {
+    "id": "scout_1797138069_1",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Best of Reddit",
+    "source_video_id": "yRUBXwBUGhU",
+    "source_views": 14277,
+    "outlier_ratio": 5.48,
+    "viral_score": 88,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Vorratsdatenspeicherung und digitale Zeitstempel in einer cloudbasierten Projekt-Historie, die den Diebstahl geistigen Eigentums beweisen.",
+    "plot_beats_5act": [
+      "Akt 1: Öffentliche Bloßstellung im Meetingraum in Köln; mein Vorgesetzter stellt meine Arbeit als ineffizient dar.",
+      "Akt 2: Er präsentiert meine monatelange Recherche als sein eigenes 'neues Konzept' vor der Geschäftsführung.",
+      "Akt 3: Ich entdecke in einem versteckten, schreibgeschützten Archiv-Ordner die Original-Versionen mit meinem persönlichen digitalen Wasserzeichen.",
+      "Akt 4: Bei der feierlichen Präsentation vor dem Vorstand lasse ich den Zugriff auf die Metadaten meines Original-Dokuments freischalten.",
+      "Akt 5: Der Chef wird fristlos entlassen, ich übernehme die Projektleitung und sichere mir meine berufliche Integrität."
+    ],
+    "conflict_motif": "Mein Chef behauptete vor dem gesamten Team, meine Abteilung sei überflüssig, während er heimlich meine Konzepte für seine eigene Beförderung nutzte.",
+    "status": "new",
+    "added_at": "2026-12-13T05:01:09.326608+00:00"
   }
 ]

@@ -213,7 +213,7 @@
       "duration_sec": 825.53,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 15,
+      "views": 33,
       "likes": 0,
       "comments": 1
     },
@@ -231,7 +231,7 @@
       "duration_sec": 777.73,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 2,
+      "views": 14,
       "likes": 0,
       "comments": 1
     },
@@ -248,7 +248,10 @@
       "source_motif": "Nach 28 treuen Jahren als Cheflektor in einem traditionsreichen Buchverlag in Frankfurt am Main werde ich von der neuen jungen Geschäftsführung vor versammelter Mannschaft als 'digitaler Ballast' fristlos vor die Tür gesetzt.",
       "duration_sec": 814.41,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 42,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "VYYEpzEByyc",
@@ -263,7 +266,10 @@
       "source_motif": "Mein Mann lässt mich nach zehn Jahren Ehe in München eiskalt sitzen, weil er meint, ich sei nach schwerer Krankheit beruflich wertlos geworden – und jubelt mir bei der Scheidung nur Schulden unter.",
       "duration_sec": 900.67,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 2,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "ulH0RitwrsY",
@@ -278,7 +284,10 @@
       "source_motif": "In einer ruhigen Wohnsiedlung in Graz zerstört eine arrogante Nachbarin absichtlich meine handgefertigten Skulpturen im Vorgarten und beschuldigt mich lautstark der Ruhestörung – doch sie ahnt nicht, dass meine neue Wildkamera jede Sekunde in HD aufgezeichnet hat.",
       "duration_sec": 844.53,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 2,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }
