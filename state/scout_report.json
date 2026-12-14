@@ -1,27 +1,25 @@
 {
-  "run_at_utc": "2026-12-13T19:40:40.433936+00:00",
+  "run_at_utc": "2026-12-14T05:01:02.886015+00:00",
   "watchlist_channels": 48,
-  "new_channels_promoted": [
-    "Ác Nữ Audio"
-  ],
-  "unique_outliers_found": 135,
+  "new_channels_promoted": [],
+  "unique_outliers_found": 129,
   "captions_mined": 0,
   "new_blueprints_added": 1,
-  "total_bank_size": 51,
+  "total_bank_size": 52,
   "unused_by_pillar": {
     "arbeitsplatz": 6,
     "familie_erbe": 16,
-    "ehe_verrat": 6,
+    "ehe_verrat": 7,
     "nachbarschaft_alltag": 4
   },
   "top_added_samples": [
     {
-      "id": "scout_1797190840_0",
-      "pillar": "familie_erbe",
-      "viral_score": 94,
-      "source_channel": "Best of Reddit",
-      "source_views": 21842,
-      "conflict_motif": "Meine Schwestern hielten mich für die mittellose Betreuerin unserer kranken Mutter, doch als sie bei der Testamentseröffnung über mein Nichts lachten, legte ich den Vertrag über die Eigentumsübertragung von 2012 auf den Tisch."
+      "id": "scout_1797224462_0",
+      "pillar": "ehe_verrat",
+      "viral_score": 92,
+      "source_channel": "Phù Thuỷ Audio",
+      "source_views": 20023,
+      "conflict_motif": "Mein Mann hielt mich für ahnungslos, während er im Nebenzimmer Pläne schmiedete, mich mit seiner verwöhnten Adoptivschwester um mein gesamtes Erbe zu bringen."
     }
   ]
 }

@@ -822,5 +822,27 @@
     "conflict_motif": "Meine Schwestern hielten mich für die mittellose Betreuerin unserer kranken Mutter, doch als sie bei der Testamentseröffnung über mein Nichts lachten, legte ich den Vertrag über die Eigentumsübertragung von 2012 auf den Tisch.",
     "status": "new",
     "added_at": "2026-12-13T19:40:40.384303+00:00"
+  },
+  {
+    "id": "scout_1797224462_0",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Phù Thuỷ Audio",
+    "source_video_id": "utS9gzexCFw",
+    "source_views": 20023,
+    "outlier_ratio": 12.28,
+    "viral_score": 92,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Eine permanent mitlaufende, rechtssichere Diktier-App auf dem alten Smartphone der Großmutter enthüllt das komplette Komplott.",
+    "plot_beats_5act": [
+      "Akt 1: Die scheinbar harmlose Familienfeier in Dresden und die subtilen, herablassenden Andeutungen des Ehemanns.",
+      "Akt 2: Die räumliche Trennung im Haus und das zufällige Auffinden der digitalen Sprachaufzeichnung im Arbeitszimmer.",
+      "Akt 3: Die ruhige Vorbereitung des Gegenschlags in Absprache mit einer erfahrenen Erbrechts-Anwältin in Leipzig.",
+      "Akt 4: Das offizielle Treffen beim Notar, bei dem die Aufnahme abgespielt und die Vollmacht des Ehemanns fristlos entzogen wird.",
+      "Akt 5: Der Neuanfang in einer eigenen Altbauwohnung an der Elbe und die Genugtuung über die rechtliche Niederlage der Verräter."
+    ],
+    "conflict_motif": "Mein Mann hielt mich für ahnungslos, während er im Nebenzimmer Pläne schmiedete, mich mit seiner verwöhnten Adoptivschwester um mein gesamtes Erbe zu bringen.",
+    "status": "new",
+    "added_at": "2026-12-14T05:01:02.830600+00:00"
   }
 ]
