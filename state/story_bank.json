@@ -798,8 +798,10 @@
       "Akt 5: Der Chef wird fristlos entlassen, ich übernehme die Projektleitung und sichere mir meine berufliche Integrität."
     ],
     "conflict_motif": "Mein Chef behauptete vor dem gesamten Team, meine Abteilung sei überflüssig, während er heimlich meine Konzepte für seine eigene Beförderung nutzte.",
-    "status": "new",
-    "added_at": "2026-12-13T05:01:09.326608+00:00"
+    "status": "published",
+    "added_at": "2026-12-13T05:01:09.326608+00:00",
+    "used_at": "2026-12-14T06:41:34.919319+00:00",
+    "video_id": "ZW3F7yjvbxM"
   },
   {
     "id": "scout_1797190840_0",
