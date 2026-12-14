@@ -1,5 +1,5 @@
 {
-  "episode_counter": 52,
+  "episode_counter": 56,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -356,6 +356,21 @@
       "source_motif": "Mein Chef behauptete vor dem gesamten Team, meine Abteilung sei überflüssig, während er heimlich meine Konzepte für seine eigene Beförderung nutzte.",
       "duration_sec": 877.3,
       "qc_score": 97,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "y0fmGuzRJ08",
+      "url": "https://www.youtube.com/watch?v=y0fmGuzRJ08",
+      "published_at": "2026-12-14T19:56:45.403510+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Mein Vermieter kündigte wegen Eigenbedarfs – bis das Meldeamt alles verriet",
+      "thumbnail_hook_de": "ER LOG VOR GERICHT. DANN KAM DER BRIEF.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_conrad_story",
+      "source_motif": "Mein Vermieter kündigt mir wegen angeblichen Eigenbedarfs, um die Altbauwohnung für das Doppelte an einen Bekannten zu vermieten – ein halbes Jahr später liefert eine einfache Meldeauskunft den klaren Beweis.",
+      "duration_sec": 768.35,
+      "qc_score": 100,
       "notify_subscribers": false
     }
   ]

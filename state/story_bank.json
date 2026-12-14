@@ -170,8 +170,10 @@
     "pillar": "nachbarschaft_alltag",
     "source": "vn_audio_motif",
     "conflict_motif": "Mein Vermieter kündigt mir wegen angeblichen Eigenbedarfs, um die Altbauwohnung für das Doppelte an einen Bekannten zu vermieten – ein halbes Jahr später liefert eine einfache Meldeauskunft den klaren Beweis.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-14T19:56:45.404310+00:00",
+    "video_id": "y0fmGuzRJ08"
   },
   {
     "id": "seed_nac_04",
