@@ -1,5 +1,5 @@
 {
-  "episode_counter": 58,
+  "episode_counter": 61,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -391,6 +391,21 @@
       "voice_cast": "de_katja_intimate",
       "source_motif": "Meine Schwestern hielten mich für die mittellose Betreuerin unserer kranken Mutter, doch als sie bei der Testamentseröffnung über mein Nichts lachten, legte ich den Vertrag über die Eigentumsübertragung von 2012 auf den Tisch.",
       "duration_sec": 917.57,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "ZQTYB9UvDMA",
+      "url": "https://www.youtube.com/watch?v=ZQTYB9UvDMA",
+      "published_at": "2026-12-15T16:41:47.166678+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Mein Mann hielt mich für ahnungslos – bis das alte Diktiergerät sprach",
+      "thumbnail_hook_de": "ER LÄCHELTE MICH AN. DANN LIEF DAS TONBAND.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Mein Mann hielt mich für ahnungslos, während er im Nebenzimmer Pläne schmiedete, mich mit seiner verwöhnten Adoptivschwester um mein gesamtes Erbe zu bringen.",
+      "duration_sec": 1003.87,
       "qc_score": 100,
       "notify_subscribers": false
     }
