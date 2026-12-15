@@ -848,5 +848,27 @@
     "conflict_motif": "Mein Mann hielt mich für ahnungslos, während er im Nebenzimmer Pläne schmiedete, mich mit seiner verwöhnten Adoptivschwester um mein gesamtes Erbe zu bringen.",
     "status": "new",
     "added_at": "2026-12-14T05:01:02.830600+00:00"
+  },
+  {
+    "id": "scout_1797310876_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Oz's Vault",
+    "source_video_id": "3TtRuHjG_Xk",
+    "source_views": 117146,
+    "outlier_ratio": 1.3,
+    "viral_score": 92,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Das Testament des Vaters enthielt die Auflage, dass das gesamte Immobilienvermögen an denjenigen geht, der die Pflege im letzten Jahr getragen hat – und das war heimlich die vermeintliche Last.",
+    "plot_beats_5act": [
+      "Akt 1: Die kalte Ausladung aus dem Familienchat kurz vor den Feiertagen mit spöttischen Worten.",
+      "Akt 2: Die arrogante Selbstsicherheit der Geschwister, die das elterliche Haus bereits unter sich aufteilen.",
+      "Akt 3: Der Gang zum Notar, um die eigenen Unterlagen und Vollmachten endgültig prüfen zu lassen.",
+      "Akt 4: Das plötzliche Erscheinen beim Weihnachtsessen mit dem offiziellen Erbschein und der Grundbucheintragung.",
+      "Akt 5: Das schlagartige Verstummen der Familie und die friedliche, selbstbestimmte Neuorientierung abseits von Gift und Groll."
+    ],
+    "conflict_motif": "Meine eigene Familie lud mich zu Heiligabend aus, weil ich nach dem Tod unseres Vaters angeblich nur eine finanzielle Last sei – bis der älteste Sohn den Brief vom Nachlassgericht vorlas.",
+    "status": "new",
+    "added_at": "2026-12-15T05:01:16.771129+00:00"
   }
 ]

@@ -213,7 +213,7 @@
       "duration_sec": 825.53,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 35,
+      "views": 37,
       "likes": 0,
       "comments": 1
     },
@@ -249,7 +249,7 @@
       "duration_sec": 814.41,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 50,
+      "views": 56,
       "likes": 0,
       "comments": 1
     },
@@ -267,7 +267,7 @@
       "duration_sec": 900.67,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 2,
+      "views": 6,
       "likes": 0,
       "comments": 1
     },
@@ -285,7 +285,7 @@
       "duration_sec": 844.53,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 34,
+      "views": 63,
       "likes": 1,
       "comments": 1
     },
@@ -303,9 +303,9 @@
       "duration_sec": 881.07,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 9,
-      "likes": 0,
-      "comments": 1
+      "views": 66,
+      "likes": 1,
+      "comments": 2
     },
     {
       "video_id": "_vRIkw3LWKI",
@@ -321,7 +321,7 @@
       "duration_sec": 994.63,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 24,
+      "views": 57,
       "likes": 1,
       "comments": 1
     },
@@ -356,7 +356,10 @@
       "source_motif": "Mein Chef behauptete vor dem gesamten Team, meine Abteilung sei überflüssig, während er heimlich meine Konzepte für seine eigene Beförderung nutzte.",
       "duration_sec": 877.3,
       "qc_score": 97,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 8,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "y0fmGuzRJ08",
@@ -371,7 +374,10 @@
       "source_motif": "Mein Vermieter kündigt mir wegen angeblichen Eigenbedarfs, um die Altbauwohnung für das Doppelte an einen Bekannten zu vermieten – ein halbes Jahr später liefert eine einfache Meldeauskunft den klaren Beweis.",
       "duration_sec": 768.35,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 6,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }
