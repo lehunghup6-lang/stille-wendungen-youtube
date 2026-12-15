@@ -1,5 +1,5 @@
 {
-  "episode_counter": 56,
+  "episode_counter": 58,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -378,6 +378,21 @@
       "views": 6,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "EWxfNBwvONc",
+      "url": "https://www.youtube.com/watch?v=EWxfNBwvONc",
+      "published_at": "2026-12-15T11:11:30.075759+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Meine Schwestern hielten mich für mittellos – bis der Notar alles änderte",
+      "thumbnail_hook_de": "SIE LACHTEN ÜBER MICH. DANN KAM DAS DOKUMENT.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Meine Schwestern hielten mich für die mittellose Betreuerin unserer kranken Mutter, doch als sie bei der Testamentseröffnung über mein Nichts lachten, legte ich den Vertrag über die Eigentumsübertragung von 2012 auf den Tisch.",
+      "duration_sec": 917.57,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }

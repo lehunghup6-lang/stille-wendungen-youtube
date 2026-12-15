@@ -824,8 +824,10 @@
       "Akt 5: Die Schwestern stehen vor dem Ruin ihrer Pläne, während ich das Haus in Ehren halte und den Familienfrieden endgültig hinter mir lasse."
     ],
     "conflict_motif": "Meine Schwestern hielten mich für die mittellose Betreuerin unserer kranken Mutter, doch als sie bei der Testamentseröffnung über mein Nichts lachten, legte ich den Vertrag über die Eigentumsübertragung von 2012 auf den Tisch.",
-    "status": "new",
-    "added_at": "2026-12-13T19:40:40.384303+00:00"
+    "status": "published",
+    "added_at": "2026-12-13T19:40:40.384303+00:00",
+    "used_at": "2026-12-15T11:11:30.077030+00:00",
+    "video_id": "EWxfNBwvONc"
   },
   {
     "id": "scout_1797224462_0",
