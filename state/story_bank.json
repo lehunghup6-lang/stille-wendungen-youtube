@@ -180,8 +180,10 @@
     "pillar": "nachbarschaft_alltag",
     "source": "vn_audio_motif",
     "conflict_motif": "Im Zug erster Klasse beschwert sich ein Geschäftsmann lautstark über einen schlicht gekleideten Rentner neben sich und lässt ihn umsetzen – zwei Stunden später sitzt genau dieser Rentner als Vorsitzender im Aufsichtsrat.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-15T19:41:54.191091+00:00",
+    "video_id": "f48MUO5DziI"
   },
   {
     "id": "seed_nac_05",

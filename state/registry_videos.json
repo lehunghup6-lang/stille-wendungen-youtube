@@ -1,5 +1,5 @@
 {
-  "episode_counter": 61,
+  "episode_counter": 65,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -406,6 +406,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Mein Mann hielt mich für ahnungslos, während er im Nebenzimmer Pläne schmiedete, mich mit seiner verwöhnten Adoptivschwester um mein gesamtes Erbe zu bringen.",
       "duration_sec": 1003.87,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "f48MUO5DziI",
+      "url": "https://www.youtube.com/watch?v=f48MUO5DziI",
+      "published_at": "2026-12-15T19:41:54.190316+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Er nannte mich im Zug billigen Ballast – bis zum Meeting",
+      "thumbnail_hook_de": "ER SCHICKTE MICH WEG. DER CHEF SAH ALLES.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_florian_deep",
+      "source_motif": "Im Zug erster Klasse beschwert sich ein Geschäftsmann lautstark über einen schlicht gekleideten Rentner neben sich und lässt ihn umsetzen – zwei Stunden später sitzt genau dieser Rentner als Vorsitzender im Aufsichtsrat.",
+      "duration_sec": 845.08,
       "qc_score": 100,
       "notify_subscribers": false
     }
