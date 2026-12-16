@@ -876,5 +876,27 @@
     "conflict_motif": "Meine eigene Familie lud mich zu Heiligabend aus, weil ich nach dem Tod unseres Vaters angeblich nur eine finanzielle Last sei – bis der älteste Sohn den Brief vom Nachlassgericht vorlas.",
     "status": "new",
     "added_at": "2026-12-15T05:01:16.771129+00:00"
+  },
+  {
+    "id": "scout_1797397254_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Erfolgsfuchs",
+    "source_video_id": "EJJWhA_4ERM",
+    "source_views": 108635,
+    "outlier_ratio": 11.01,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Eine alte, im Bankschließfach hinterlegte und notariell beglaubigte Schenkungsurkunde entkräftet jede unberechtigte Forderung nach Vermögensherkunft.",
+    "plot_beats_5act": [
+      "Akt 1: Die unerwartete amtliche Vorladung und der hämische Vorwurf der Schwiegereltern in Hamburg.",
+      "Akt 2: Die arrogante Selbstsicherheit der Verwandten, die mein vermeintlich lückenhaftes Einkommen öffentlich anprangern.",
+      "Akt 3: Die ruhige Fahrt zur Bank und das Sichern des jahrzehntealten, wasserdichten Dokuments.",
+      "Akt 4: Der Termin bei der zuständigen Stelle, bei dem die Urkunde alle Vorwürfe sofort entkräftet.",
+      "Akt 5: Das schweigende Verlassen des Raumes durch die Gegenseite und mein Entschluss zu innerem Frieden."
+    ],
+    "conflict_motif": "Meine Schwiegereltern in Hamburg wollten mein rechtmäßig geerbtes Haus unter dem Vorwand unklarer Einkünfte einziehen – bis der Notar die Original-Schenkungsurkunde von 1995 vorlegte.",
+    "status": "new",
+    "added_at": "2026-12-16T05:00:54.808895+00:00"
   }
 ]

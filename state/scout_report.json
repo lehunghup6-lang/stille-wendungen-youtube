@@ -1,25 +1,25 @@
 {
-  "run_at_utc": "2026-12-15T05:01:16.825687+00:00",
+  "run_at_utc": "2026-12-16T05:00:54.868876+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 12,
+  "unique_outliers_found": 64,
   "captions_mined": 0,
   "new_blueprints_added": 1,
-  "total_bank_size": 53,
+  "total_bank_size": 54,
   "unused_by_pillar": {
     "arbeitsplatz": 5,
     "familie_erbe": 17,
-    "ehe_verrat": 7,
-    "nachbarschaft_alltag": 3
+    "ehe_verrat": 6,
+    "nachbarschaft_alltag": 2
   },
   "top_added_samples": [
     {
-      "id": "scout_1797310876_0",
+      "id": "scout_1797397254_0",
       "pillar": "familie_erbe",
       "viral_score": 92,
-      "source_channel": "Oz's Vault",
-      "source_views": 117146,
-      "conflict_motif": "Meine eigene Familie lud mich zu Heiligabend aus, weil ich nach dem Tod unseres Vaters angeblich nur eine finanzielle Last sei – bis der älteste Sohn den Brief vom Nachlassgericht vorlas."
+      "source_channel": "Erfolgsfuchs",
+      "source_views": 108635,
+      "conflict_motif": "Meine Schwiegereltern in Hamburg wollten mein rechtmäßig geerbtes Haus unter dem Vorwand unklarer Einkünfte einziehen – bis der Notar die Original-Schenkungsurkunde von 1995 vorlegte."
     }
   ]
 }

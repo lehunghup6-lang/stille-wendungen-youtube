@@ -33,7 +33,7 @@
       "duration_sec": 868.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 101,
+      "views": 102,
       "likes": 0,
       "comments": 1
     },
@@ -231,7 +231,7 @@
       "duration_sec": 777.73,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 18,
+      "views": 19,
       "likes": 0,
       "comments": 1
     },
@@ -249,7 +249,7 @@
       "duration_sec": 814.41,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 56,
+      "views": 57,
       "likes": 0,
       "comments": 1
     },
@@ -285,7 +285,7 @@
       "duration_sec": 844.53,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 63,
+      "views": 73,
       "likes": 1,
       "comments": 1
     },
@@ -303,8 +303,8 @@
       "duration_sec": 881.07,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 66,
-      "likes": 1,
+      "views": 93,
+      "likes": 2,
       "comments": 2
     },
     {
@@ -321,7 +321,7 @@
       "duration_sec": 994.63,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 57,
+      "views": 84,
       "likes": 1,
       "comments": 1
     },
@@ -339,7 +339,7 @@
       "duration_sec": 732.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 1,
+      "views": 3,
       "likes": 0,
       "comments": 1
     },
@@ -375,7 +375,7 @@
       "duration_sec": 768.35,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 6,
+      "views": 30,
       "likes": 0,
       "comments": 1
     },
@@ -392,7 +392,10 @@
       "source_motif": "Meine Schwestern hielten mich für die mittellose Betreuerin unserer kranken Mutter, doch als sie bei der Testamentseröffnung über mein Nichts lachten, legte ich den Vertrag über die Eigentumsübertragung von 2012 auf den Tisch.",
       "duration_sec": 917.57,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 32,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "ZQTYB9UvDMA",
@@ -407,7 +410,10 @@
       "source_motif": "Mein Mann hielt mich für ahnungslos, während er im Nebenzimmer Pläne schmiedete, mich mit seiner verwöhnten Adoptivschwester um mein gesamtes Erbe zu bringen.",
       "duration_sec": 1003.87,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 3,
+      "likes": 1,
+      "comments": 1
     },
     {
       "video_id": "f48MUO5DziI",
@@ -422,7 +428,10 @@
       "source_motif": "Im Zug erster Klasse beschwert sich ein Geschäftsmann lautstark über einen schlicht gekleideten Rentner neben sich und lässt ihn umsetzen – zwei Stunden später sitzt genau dieser Rentner als Vorsitzender im Aufsichtsrat.",
       "duration_sec": 845.08,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 3,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }
