@@ -67,7 +67,8 @@ def _build_blueprint(
     if pillar not in PILLAR_CONFIG:
         pillar = "arbeitsplatz"
     art_style = ART_STYLES[episode_index % len(ART_STYLES)]
-    thumb_style = THUMBNAIL_STYLES[episode_index % len(THUMBNAIL_STYLES)]
+    # Offset thumbnail rotation via coprime stride so (art_style, thumb_style) pairs NEVER repeat back-to-back!
+    thumb_style = THUMBNAIL_STYLES[((episode_index // len(ART_STYLES)) + episode_index * 3 + 1) % len(THUMBNAIL_STYLES)]
     voice_cast = VOICE_CASTS[episode_index % len(VOICE_CASTS)]
     # Rotate Hook Archetype cleanly (respect scouted hook_archetype if valid, else rotate deterministically)
     hook_by_id = {h["id"]: h for h in HOOK_ARCHETYPES}

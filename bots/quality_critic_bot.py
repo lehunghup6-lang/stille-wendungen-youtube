@@ -108,12 +108,19 @@ def _deterministic_script_lint(
     first_txt = str(segs[0].get("text") or "").strip() if segs else ""
     last_txt = str(segs[-1].get("text") or "").strip() if segs else ""
     full_script_txt = " ".join(str(s.get("text") or "") for s in segs)
+    faq_txt = " ".join(
+        f"{item.get('q', '')} {item.get('a', '')}"
+        for item in (seo.get("faq_de") or [])
+        if isinstance(item, dict)
+    )
     full_all = " ".join([
         title,
         hook_thumb,
         full_script_txt,
         str(seo.get("direct_lead_de") or ""),
+        str(seo.get("theme_summary_de") or ""),
         str(seo.get("pinned_comment_de") or ""),
+        faq_txt,
         " ".join(tags),
     ])
     low_all = full_all.lower()
@@ -317,7 +324,16 @@ def audit_and_heal_script(
                     if bad in t_val.lower():
                         t_val = re.sub(re.escape(bad), "", t_val, flags=re.IGNORECASE)
                 seo_obj[k] = re.sub(r"\s+", " ", t_val).strip()
-        healed_actions.append("Scrubbed AI-slop clichés from segments & metadata")
+        for fitem in (seo_obj.get("faq_de") or []):
+            if isinstance(fitem, dict):
+                for fk in ("q", "a"):
+                    if isinstance(fitem.get(fk), str):
+                        fv = fitem[fk]
+                        for bad in all_cliches:
+                            if bad in fv.lower():
+                                fv = re.sub(re.escape(bad), "", fv, flags=re.IGNORECASE)
+                        fitem[fk] = re.sub(r"\s+", " ", fv).strip()
+        healed_actions.append("Scrubbed AI-slop clichés from segments, SEO & FAQ")
 
     if healed_actions:
         det = _deterministic_script_lint(script, recent_videos)
