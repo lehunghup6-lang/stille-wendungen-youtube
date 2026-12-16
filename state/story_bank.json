@@ -104,8 +104,10 @@
     "pillar": "ehe_verrat",
     "source": "vn_audio_motif",
     "conflict_motif": "Meine Schwiegermutter verlangt, dass ich meine Wohnung verkaufe, um die Schulden ihres Sohnes zu begleichen – doch beim Termin bei der Bank stellt sich heraus, auf wessen Namen das geheime Sparkonto wirklich läuft.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-16T16:19:08.328244+00:00",
+    "video_id": "RJ-GrQqn2N8"
   },
   {
     "id": "seed_ehe_02",

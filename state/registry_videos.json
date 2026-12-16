@@ -1,5 +1,5 @@
 {
-  "episode_counter": 66,
+  "episode_counter": 69,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -445,6 +445,21 @@
       "voice_cast": "de_katja_intimate",
       "source_motif": "Mein Abteilungsleiter präsentiert meinen sechs Monate lang ausgearbeiteten Jahresbericht als seine eigene Idee vor dem Kunden – während ich still die Live-Daten im Anhang korrigiere, die nur ich erklären kann.",
       "duration_sec": 843.47,
+      "qc_score": 97,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "RJ-GrQqn2N8",
+      "url": "https://www.youtube.com/watch?v=RJ-GrQqn2N8",
+      "published_at": "2026-12-16T16:19:08.327446+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Schwiegermutter forderte mein Haus für seine Schulden – bis die Bank sprach",
+      "thumbnail_hook_de": "SIE WOLLTE MEIN HAUS. DANN SAH SIE DAS KONTO.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Meine Schwiegermutter verlangt, dass ich meine Wohnung verkaufe, um die Schulden ihres Sohnes zu begleichen – doch beim Termin bei der Bank stellt sich heraus, auf wessen Namen das geheime Sparkonto wirklich läuft.",
+      "duration_sec": 1100.97,
       "qc_score": 97,
       "notify_subscribers": false
     }
