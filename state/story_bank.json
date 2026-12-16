@@ -194,8 +194,10 @@
     "pillar": "nachbarschaft_alltag",
     "source": "vn_audio_motif",
     "conflict_motif": "Die Nachbarin parkt wochenlang absichtlich unsere Hofeinfahrt zu und lacht über unsere höflichen Zettel – bis der Lieferdienst einer Baufirma und das Ordnungsamt gleichzeitig vor der Tür stehen.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-16T19:42:04.780764+00:00",
+    "video_id": "Byo0nvtZexA"
   },
   {
     "id": "seed_nac_06",

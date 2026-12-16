@@ -1,5 +1,5 @@
 {
-  "episode_counter": 69,
+  "episode_counter": 73,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -461,6 +461,21 @@
       "source_motif": "Meine Schwiegermutter verlangt, dass ich meine Wohnung verkaufe, um die Schulden ihres Sohnes zu begleichen – doch beim Termin bei der Bank stellt sich heraus, auf wessen Namen das geheime Sparkonto wirklich läuft.",
       "duration_sec": 1100.97,
       "qc_score": 97,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "Byo0nvtZexA",
+      "url": "https://www.youtube.com/watch?v=Byo0nvtZexA",
+      "published_at": "2026-12-16T19:42:04.779898+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Sie blockierte meine Einfahrt – bis der Abschleppdienst kam",
+      "thumbnail_hook_de": "SIE LACHTE ÜBER MICH. BIS DER KRAN KAM.",
+      "art_style": "oil_european",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Die Nachbarin parkt wochenlang absichtlich unsere Hofeinfahrt zu und lacht über unsere höflichen Zettel – bis der Lieferdienst einer Baufirma und das Ordnungsamt gleichzeitig vor der Tür stehen.",
+      "duration_sec": 888.37,
+      "qc_score": 100,
       "notify_subscribers": false
     }
   ]
