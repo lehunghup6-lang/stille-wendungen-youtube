@@ -14,8 +14,10 @@
     "pillar": "arbeitsplatz",
     "source": "vn_audio_motif",
     "conflict_motif": "Mein Abteilungsleiter präsentiert meinen sechs Monate lang ausgearbeiteten Jahresbericht als seine eigene Idee vor dem Kunden – während ich still die Live-Daten im Anhang korrigiere, die nur ich erklären kann.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-16T06:43:10.328984+00:00",
+    "video_id": "Ywnn29Jls0k"
   },
   {
     "id": "seed_arb_03",
