@@ -1,25 +1,33 @@
 {
-  "run_at_utc": "2026-12-16T05:00:54.868876+00:00",
+  "run_at_utc": "2026-12-17T05:00:57.814066+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 64,
+  "unique_outliers_found": 10,
   "captions_mined": 0,
-  "new_blueprints_added": 1,
-  "total_bank_size": 54,
+  "new_blueprints_added": 2,
+  "total_bank_size": 56,
   "unused_by_pillar": {
     "arbeitsplatz": 5,
-    "familie_erbe": 17,
-    "ehe_verrat": 6,
-    "nachbarschaft_alltag": 2
+    "familie_erbe": 18,
+    "ehe_verrat": 5,
+    "nachbarschaft_alltag": 1
   },
   "top_added_samples": [
     {
-      "id": "scout_1797397254_0",
+      "id": "scout_1797483657_0",
       "pillar": "familie_erbe",
       "viral_score": 92,
-      "source_channel": "Erfolgsfuchs",
-      "source_views": 108635,
-      "conflict_motif": "Meine Schwiegereltern in Hamburg wollten mein rechtmäßig geerbtes Haus unter dem Vorwand unklarer Einkünfte einziehen – bis der Notar die Original-Schenkungsurkunde von 1995 vorlegte."
+      "source_channel": "Mưa Hạ Audio",
+      "source_views": 22649,
+      "conflict_motif": "Meine Eltern forderten plötzlich Miete für mein Elternhaus, das sie meinem jüngeren Bruder überschrieben hatten, während ich die Sanierungskosten über Jahre stillschweigend getragen hatte."
+    },
+    {
+      "id": "scout_1797483657_1",
+      "pillar": "arbeitsplatz",
+      "viral_score": 95,
+      "source_channel": "Corporate Karma DE",
+      "source_views": 9016,
+      "conflict_motif": "Nachdem ich das erfolgreichste Projekt unserer Hamburger Werbeagentur abgeliefert hatte, strich man mir den Bonus, während mein Vorgesetzter sich mit meinem Erfolg brüstete."
     }
   ]
 }

@@ -1,51 +1,51 @@
 {
-  "audited_at_utc": "2026-12-16T05:00:55.907345+00:00",
+  "audited_at_utc": "2026-12-17T05:00:58.833083+00:00",
   "channel_health_score": 80,
-  "total_published_videos": 24,
+  "total_published_videos": 27,
   "recent_window": 16,
-  "avg_recent_qc_score": 99.1,
+  "avg_recent_qc_score": 98.8,
   "watchlist_active_channels": 48,
-  "story_bank_unused_total": 30,
+  "story_bank_unused_total": 29,
   "story_bank_unused_by_pillar": {
     "arbeitsplatz": 5,
-    "familie_erbe": 17,
-    "ehe_verrat": 6,
-    "nachbarschaft_alltag": 2
+    "familie_erbe": 18,
+    "ehe_verrat": 5,
+    "nachbarschaft_alltag": 1
   },
   "diversity_check": {
     "pillars": {
       "ehe_verrat": 5,
       "nachbarschaft_alltag": 6,
-      "familie_erbe": 3,
-      "arbeitsplatz": 2
+      "arbeitsplatz": 3,
+      "familie_erbe": 2
     },
     "art_styles": {
-      "oil_european": 4,
-      "watercolor_ink": 4,
-      "noir_cinema": 5,
-      "film_35mm": 3
+      "noir_cinema": 6,
+      "watercolor_ink": 3,
+      "film_35mm": 3,
+      "oil_european": 4
     },
     "thumbnail_styles": {
-      "cinema_gradient": 4,
-      "magazine_left": 4,
-      "vox_highlight": 5,
-      "clean_duo": 3
+      "vox_highlight": 6,
+      "magazine_left": 3,
+      "clean_duo": 4,
+      "cinema_gradient": 3
     },
     "voice_casts": {
-      "de_seraphina_warm": 6,
-      "de_katja_intimate": 5,
+      "de_katja_intimate": 6,
       "de_conrad_story": 3,
-      "de_florian_deep": 2
+      "de_florian_deep": 2,
+      "de_seraphina_warm": 5
     },
-    "back_to_back_template_repeats": 6
+    "back_to_back_template_repeats": 5
   },
   "top_analytics_pillar": {
     "key": "familie_erbe",
     "count": 5,
-    "avg_composite": 178.4
+    "avg_composite": 185.0
   },
   "flags": [
-    "Detected 6 back-to-back Art+Thumb style repeats (anti-template risk).",
-    "Pillar 'nachbarschaft_alltag' low on unused story blueprints (2)."
+    "Detected 5 back-to-back Art+Thumb style repeats (anti-template risk).",
+    "Pillar 'nachbarschaft_alltag' low on unused story blueprints (1)."
   ]
 }

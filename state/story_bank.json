@@ -904,5 +904,49 @@
     "conflict_motif": "Meine Schwiegereltern in Hamburg wollten mein rechtmäßig geerbtes Haus unter dem Vorwand unklarer Einkünfte einziehen – bis der Notar die Original-Schenkungsurkunde von 1995 vorlegte.",
     "status": "new",
     "added_at": "2026-12-16T05:00:54.808895+00:00"
+  },
+  {
+    "id": "scout_1797483657_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Mưa Hạ Audio",
+    "source_video_id": "jpdGuJ9hLWY",
+    "source_views": 22649,
+    "outlier_ratio": 1.37,
+    "viral_score": 92,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Ein notariell beglaubigter Nießbrauchvertrag und die lückenlosen Rechnungsbelege der Sanierung, die den Bruder als bloßen Strohmann ohne Verfügungsgewalt entlarven.",
+    "plot_beats_5act": [
+      "Akt 1: Die Familie versammelt sich zum Abendessen und präsentiert mir den Mietvertrag für mein eigenes Zuhause.",
+      "Akt 2: Mein Bruder prahlt mit seinem neuen Eigentum und verlangt die erste Mietzahlung unter dem hämischen Blick unserer Eltern.",
+      "Akt 3: Ich bewahre absolute Ruhe, während ich meine Unterlagen aus dem Arbeitszimmer hole, die ich für einen Notartermin vorbereitet hatte.",
+      "Akt 4: Ich verlese die Klauseln des Nießbrauchvertrags und präsentiere die Zahlungsbelege der Sanierung, die den Bruder bei Zahlungsverzug sofort schadenersatzpflichtig machen.",
+      "Akt 5: Der Auszug aus dem Haus, das Zurücklassen einer völlig überforderten Familie und mein Neuanfang in einer eigenen, freien Wohnung."
+    ],
+    "conflict_motif": "Meine Eltern forderten plötzlich Miete für mein Elternhaus, das sie meinem jüngeren Bruder überschrieben hatten, während ich die Sanierungskosten über Jahre stillschweigend getragen hatte.",
+    "status": "new",
+    "added_at": "2026-12-17T05:00:57.723342+00:00"
+  },
+  {
+    "id": "scout_1797483657_1",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Corporate Karma DE",
+    "source_video_id": "8yNY0ydD9Ho",
+    "source_views": 9016,
+    "outlier_ratio": 1.61,
+    "viral_score": 95,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Die Aktivierung einer vertraglich fixierten Urheberrechtsklausel, die jegliche kommerzielle Nutzung der Kampagne ohne meine explizite Freigabe untersagt.",
+    "plot_beats_5act": [
+      "Akt 1: Feierliche Präsentation des Projekts vor den Kunden, bei der mein Chef alle Lorbeeren erntet, während ich ignoriert werde.",
+      "Akt 2: Die Gehaltsabrechnung erreicht mich: Null Euro Bonus, stattdessen eine Kürzung aufgrund angeblicher 'Effizienzmaßnahmen'.",
+      "Akt 3: Ich reiche am nächsten Morgen lautlos meine Kündigung ein und lösche den Zugriff auf die finalen Kampagnen-Assets auf dem zentralen Server.",
+      "Akt 4: Der verzweifelte Anruf des Chefs, als der Kunde die Kampagne live schalten will, diese aber durch meine Sperre rechtlich blockiert ist.",
+      "Akt 5: Die Genugtuung, den Rechtsstreit zu gewinnen und die Agentur an den Rand des finanziellen Ruins durch Vertragsbruch zu sehen."
+    ],
+    "conflict_motif": "Nachdem ich das erfolgreichste Projekt unserer Hamburger Werbeagentur abgeliefert hatte, strich man mir den Bonus, während mein Vorgesetzter sich mit meinem Erfolg brüstete.",
+    "status": "new",
+    "added_at": "2026-12-17T05:00:57.723342+00:00"
   }
 ]

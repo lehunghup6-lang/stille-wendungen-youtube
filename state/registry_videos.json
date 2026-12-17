@@ -141,7 +141,7 @@
       "duration_sec": 727.53,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -285,7 +285,7 @@
       "duration_sec": 844.53,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 73,
+      "views": 74,
       "likes": 1,
       "comments": 1
     },
@@ -303,7 +303,7 @@
       "duration_sec": 881.07,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 93,
+      "views": 98,
       "likes": 2,
       "comments": 2
     },
@@ -321,7 +321,7 @@
       "duration_sec": 994.63,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 84,
+      "views": 92,
       "likes": 1,
       "comments": 1
     },
@@ -375,7 +375,7 @@
       "duration_sec": 768.35,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 30,
+      "views": 46,
       "likes": 0,
       "comments": 1
     },
@@ -393,7 +393,7 @@
       "duration_sec": 917.57,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 32,
+      "views": 60,
       "likes": 0,
       "comments": 1
     },
@@ -411,7 +411,7 @@
       "duration_sec": 1003.87,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 3,
+      "views": 4,
       "likes": 1,
       "comments": 1
     },
@@ -429,7 +429,7 @@
       "duration_sec": 845.08,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 3,
+      "views": 13,
       "likes": 0,
       "comments": 1
     },
@@ -446,7 +446,10 @@
       "source_motif": "Mein Abteilungsleiter präsentiert meinen sechs Monate lang ausgearbeiteten Jahresbericht als seine eigene Idee vor dem Kunden – während ich still die Live-Daten im Anhang korrigiere, die nur ich erklären kann.",
       "duration_sec": 843.47,
       "qc_score": 97,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 23,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "RJ-GrQqn2N8",
@@ -461,7 +464,10 @@
       "source_motif": "Meine Schwiegermutter verlangt, dass ich meine Wohnung verkaufe, um die Schulden ihres Sohnes zu begleichen – doch beim Termin bei der Bank stellt sich heraus, auf wessen Namen das geheime Sparkonto wirklich läuft.",
       "duration_sec": 1100.97,
       "qc_score": 97,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 19,
+      "likes": 1,
+      "comments": 2
     },
     {
       "video_id": "Byo0nvtZexA",
@@ -476,7 +482,10 @@
       "source_motif": "Die Nachbarin parkt wochenlang absichtlich unsere Hofeinfahrt zu und lacht über unsere höflichen Zettel – bis der Lieferdienst einer Baufirma und das Ordnungsamt gleichzeitig vor der Tür stehen.",
       "duration_sec": 888.37,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 11,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }
