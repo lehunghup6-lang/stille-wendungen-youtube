@@ -114,8 +114,10 @@
     "pillar": "ehe_verrat",
     "source": "vn_audio_motif",
     "conflict_motif": "Mein Mann reicht kurz nach dem Verkauf unserer gemeinsamen Firma die Scheidung ein und behauptet vor Gericht, ich hätte nie zum Erfolg beigetragen – bis mein Anwalt die Original-Patente vorlegt.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-17T16:14:57.692284+00:00",
+    "video_id": "xo-4meThDak"
   },
   {
     "id": "seed_ehe_03",
