@@ -206,8 +206,10 @@
     "pillar": "nachbarschaft_alltag",
     "source": "vn_audio_motif",
     "conflict_motif": "Ein Autohändler versucht, einer älteren Witwe einen versteckten Unfallwagen zum Neupreis anzudrehen – er bemerkt zu spät, dass ihr stiller Begleiter ein vereidigter Kfz-Gutachter ist.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-17T19:40:07.053641+00:00",
+    "video_id": "W2x1rV1OsVM"
   },
   {
     "id": "scout_1796537687_0",
