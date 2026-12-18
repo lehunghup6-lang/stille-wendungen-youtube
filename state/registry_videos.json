@@ -1,5 +1,5 @@
 {
-  "episode_counter": 82,
+  "episode_counter": 83,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -540,6 +540,21 @@
       "views": 2,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "pW9Q6PGRrMo",
+      "url": "https://www.youtube.com/watch?v=pW9Q6PGRrMo",
+      "published_at": "2026-12-18T06:44:41.538471+00:00",
+      "pillar": "arbeitsplatz",
+      "title_de": "Elf Jahre ausgebeutet – bis er meinen Namen im Vertrag las",
+      "thumbnail_hook_de": "ER KASSIERTE DIE PRÄMIE. DANN KAM DIE URHEBERREC",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Nachdem ich das erfolgreichste Projekt unserer Hamburger Werbeagentur abgeliefert hatte, strich man mir den Bonus, während mein Vorgesetzter sich mit meinem Erfolg brüstete.",
+      "duration_sec": 897.03,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }

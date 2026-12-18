@@ -952,8 +952,10 @@
       "Akt 5: Die Genugtuung, den Rechtsstreit zu gewinnen und die Agentur an den Rand des finanziellen Ruins durch Vertragsbruch zu sehen."
     ],
     "conflict_motif": "Nachdem ich das erfolgreichste Projekt unserer Hamburger Werbeagentur abgeliefert hatte, strich man mir den Bonus, während mein Vorgesetzter sich mit meinem Erfolg brüstete.",
-    "status": "new",
-    "added_at": "2026-12-17T05:00:57.723342+00:00"
+    "status": "published",
+    "added_at": "2026-12-17T05:00:57.723342+00:00",
+    "used_at": "2026-12-18T06:44:41.539856+00:00",
+    "video_id": "pW9Q6PGRrMo"
   },
   {
     "id": "scout_1797570076_0",
