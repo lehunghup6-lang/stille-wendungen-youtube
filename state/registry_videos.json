@@ -357,7 +357,7 @@
       "duration_sec": 877.3,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "comments": 1
     },
@@ -375,7 +375,7 @@
       "duration_sec": 768.35,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 46,
+      "views": 51,
       "likes": 0,
       "comments": 1
     },
@@ -393,7 +393,7 @@
       "duration_sec": 917.57,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 60,
+      "views": 89,
       "likes": 0,
       "comments": 1
     },
@@ -429,7 +429,7 @@
       "duration_sec": 845.08,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 13,
+      "views": 22,
       "likes": 0,
       "comments": 1
     },
@@ -447,7 +447,7 @@
       "duration_sec": 843.47,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 23,
+      "views": 50,
       "likes": 0,
       "comments": 1
     },
@@ -465,7 +465,7 @@
       "duration_sec": 1100.97,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 19,
+      "views": 51,
       "likes": 1,
       "comments": 2
     },
@@ -483,9 +483,9 @@
       "duration_sec": 888.37,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 11,
-      "likes": 0,
-      "comments": 1
+      "views": 29,
+      "likes": 1,
+      "comments": 2
     },
     {
       "video_id": "r6Qppdn3x8M",
@@ -500,7 +500,10 @@
       "source_motif": "Vor zehn Jahren von der Familie verstoßen, treffe ich auf der goldenen Hochzeit meiner Eltern ein – und erkenne, dass mein heimlich aufgebautes Lebenswerk das einzig Rettende für ihr insolientes Anwesen ist.",
       "duration_sec": 963.97,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 44,
+      "likes": 2,
+      "comments": 1
     },
     {
       "video_id": "xo-4meThDak",
@@ -515,7 +518,10 @@
       "source_motif": "Mein Mann reicht kurz nach dem Verkauf unserer gemeinsamen Firma die Scheidung ein und behauptet vor Gericht, ich hätte nie zum Erfolg beigetragen – bis mein Anwalt die Original-Patente vorlegt.",
       "duration_sec": 940.27,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 16,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "W2x1rV1OsVM",
@@ -530,7 +536,10 @@
       "source_motif": "Ein Autohändler versucht, einer älteren Witwe einen versteckten Unfallwagen zum Neupreis anzudrehen – er bemerkt zu spät, dass ihr stiller Begleiter ein vereidigter Kfz-Gutachter ist.",
       "duration_sec": 692.93,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 2,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }

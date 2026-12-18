@@ -1,11 +1,11 @@
 {
-  "run_at_utc": "2026-12-17T05:00:57.814066+00:00",
+  "run_at_utc": "2026-12-18T05:01:16.128235+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 10,
+  "unique_outliers_found": 139,
   "captions_mined": 0,
-  "new_blueprints_added": 2,
-  "total_bank_size": 56,
+  "new_blueprints_added": 3,
+  "total_bank_size": 59,
   "unused_by_pillar": {
     "arbeitsplatz": 5,
     "familie_erbe": 18,
@@ -14,20 +14,28 @@
   },
   "top_added_samples": [
     {
-      "id": "scout_1797483657_0",
+      "id": "scout_1797570076_0",
       "pillar": "familie_erbe",
       "viral_score": 92,
-      "source_channel": "Mưa Hạ Audio",
-      "source_views": 22649,
-      "conflict_motif": "Meine Eltern forderten plötzlich Miete für mein Elternhaus, das sie meinem jüngeren Bruder überschrieben hatten, während ich die Sanierungskosten über Jahre stillschweigend getragen hatte."
+      "source_channel": "Erfolgsfuchs",
+      "source_views": 38851,
+      "conflict_motif": "Mein Bruder verspottete meine 150.000 Euro Abfindung als armselig, während sein geerbtes Hamburger Haus wegen versteckter Altlasten zwangsversteigert wurde."
     },
     {
-      "id": "scout_1797483657_1",
-      "pillar": "arbeitsplatz",
-      "viral_score": 95,
-      "source_channel": "Corporate Karma DE",
-      "source_views": 9016,
-      "conflict_motif": "Nachdem ich das erfolgreichste Projekt unserer Hamburger Werbeagentur abgeliefert hatte, strich man mir den Bonus, während mein Vorgesetzter sich mit meinem Erfolg brüstete."
+      "id": "scout_1797570076_1",
+      "pillar": "ehe_verrat",
+      "viral_score": 94,
+      "source_channel": "Kể Chuyện Làng Xưa",
+      "source_views": 18195,
+      "conflict_motif": "Mein Mann hielt mich für eine naive Hausfrau, bis ich auf dem Balkon in München jedes Wort seines Scheidungsplans mit seiner neuen Partnerin hörte."
+    },
+    {
+      "id": "scout_1797570076_2",
+      "pillar": "nachbarschaft_alltag",
+      "viral_score": 90,
+      "source_channel": "Nornwerk",
+      "source_views": 80455,
+      "conflict_motif": "Die neuen Nachbarn lachten über mein altes, verlassenes Gartenhaus in Stuttgart, bis das Katasteramt den wahren Grenzverlauf bestätigte."
     }
   ]
 }

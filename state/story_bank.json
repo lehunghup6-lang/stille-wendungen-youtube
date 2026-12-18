@@ -954,5 +954,71 @@
     "conflict_motif": "Nachdem ich das erfolgreichste Projekt unserer Hamburger Werbeagentur abgeliefert hatte, strich man mir den Bonus, während mein Vorgesetzter sich mit meinem Erfolg brüstete.",
     "status": "new",
     "added_at": "2026-12-17T05:00:57.723342+00:00"
+  },
+  {
+    "id": "scout_1797570076_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Erfolgsfuchs",
+    "source_video_id": "EMdNp5eiZd4",
+    "source_views": 38851,
+    "outlier_ratio": 25.9,
+    "viral_score": 92,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Ein unterschriebener Notarvertrag aus dem Jahr 2004, der die Erbbaurechte und Lasten exakt aufteilte, ohne dass der arrogante Bruder es wusste.",
+    "plot_beats_5act": [
+      "Akt 1: Die herablassende Familienfeier in Hamburg-Blankenese, bei der mein Bruder mein bescheidenes Startkapital öffentlich verspottet.",
+      "Akt 2: Die vermeintliche Überlegenheit meiner Verwandten, die im Luxus leben und mich als wirtschaftlichen Versager abstempeln.",
+      "Akt 3: Das Auftauchen des alten Treuhandvertrags in einem verschlossenen Bankschließfach unseres verstorbenen Onkels.",
+      "Akt 4: Das entscheidende Treffen beim Hamburger Notar, bei dem die wahren Besitzverhältnisse und die Schuldenlast offengelegt werden.",
+      "Akt 5: Die Genugtuung, mein eigenes Leben in ruhigen Bahnen aufzubauen, während die Familie die Scherben ihrer Arroganz zusammenkehrt."
+    ],
+    "conflict_motif": "Mein Bruder verspottete meine 150.000 Euro Abfindung als armselig, während sein geerbtes Hamburger Haus wegen versteckter Altlasten zwangsversteigert wurde.",
+    "status": "new",
+    "added_at": "2026-12-18T05:01:15.958279+00:00"
+  },
+  {
+    "id": "scout_1797570076_1",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Kể Chuyện Làng Xưa",
+    "source_video_id": "sMp2kigWQjE",
+    "source_views": 18195,
+    "outlier_ratio": 11.3,
+    "viral_score": 94,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Ein lückenloser, digital signierter Ehevertrag und Kontoauszüge, die belegen, dass alle Immobilien auf meinen Namen laufen.",
+    "plot_beats_5act": [
+      "Akt 1: Ein vermeintlich harmonischer Abend in unserer Münchner Stadtwohnung, gefolgt von heimlich getuschelten Worten im Nebenzimmer.",
+      "Akt 2: Die kalte Entlarvung: Mein Ehemann plant bereits die Übernahme meines gesamten Vermögens und tut so, als hätte ich nichts beigetragen.",
+      "Akt 3: Die ruhige Vorbereitung: Ich kontaktiere meine Anwältin und sichere alle geschäftlichen Dokumente der gemeinsamen Jahre.",
+      "Akt 4: Der offizielle Termin beim Familiengericht, bei dem mein Mann siegessicher auftritt und mein Anwalt die harten Fakten vorlegt.",
+      "Akt 5: Die schmerzhafte, aber befreiende Einsicht, dass Loyalität ohne Respekt wertlos ist, und mein Neubeginn in den Alpen."
+    ],
+    "conflict_motif": "Mein Mann hielt mich für eine naive Hausfrau, bis ich auf dem Balkon in München jedes Wort seines Scheidungsplans mit seiner neuen Partnerin hörte.",
+    "status": "new",
+    "added_at": "2026-12-18T05:01:15.958279+00:00"
+  },
+  {
+    "id": "scout_1797570076_2",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Nornwerk",
+    "source_video_id": "XnjHdyacts8",
+    "source_views": 80455,
+    "outlier_ratio": 4.46,
+    "viral_score": 90,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Historische Urkunden des Grundbuchamts Stuttgart, die beweisen, dass die teure Auffahrt der Nachbarn auf meinem Grund und Boden liegt.",
+    "plot_beats_5act": [
+      "Akt 1: Die arroganten Zuwanderer aus der Großstadt lassen mein vermeintlich wertloses Grundstück ungefragt mit schwerem Gerät einebnen.",
+      "Akt 2: Meine höflichen Bitten werden mit Spott, Gelächter und dem Verweis auf ihre finanzielle Überlegenheit abgetan.",
+      "Akt 3: Der Gang zum Stuttgarter Vermessungsamt und das Heben alter Bauakten aus den fünfziger Jahren.",
+      "Akt 4: Der offizielle Ortstermin mit dem amtlichen Vermessungsingenieur und die sofortige Aufforderung zum Rückbau.",
+      "Akt 5: Die ruhige Genugtuung, während die Nachbarn die teure Wiederherstellung ihres eigenen Pflasters bezahlen müssen."
+    ],
+    "conflict_motif": "Die neuen Nachbarn lachten über mein altes, verlassenes Gartenhaus in Stuttgart, bis das Katasteramt den wahren Grenzverlauf bestätigte.",
+    "status": "new",
+    "added_at": "2026-12-18T05:01:15.958279+00:00"
   }
 ]
