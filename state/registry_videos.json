@@ -1,5 +1,5 @@
 {
-  "episode_counter": 83,
+  "episode_counter": 86,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -553,6 +553,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Nachdem ich das erfolgreichste Projekt unserer Hamburger Werbeagentur abgeliefert hatte, strich man mir den Bonus, während mein Vorgesetzter sich mit meinem Erfolg brüstete.",
       "duration_sec": 897.03,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "Ou9g8xGudKU",
+      "url": "https://www.youtube.com/watch?v=Ou9g8xGudKU",
+      "published_at": "2026-12-18T16:13:47.016494+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Mein Mann wollte mich enteignen – bis mein Anwalt ihn ruinierte",
+      "thumbnail_hook_de": "ER WOLLTE ALLES. DANN KAM DER NOTAR.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Mein Mann hielt mich für eine naive Hausfrau, bis ich auf dem Balkon in München jedes Wort seines Scheidungsplans mit seiner neuen Partnerin hörte.",
+      "duration_sec": 1030.44,
       "qc_score": 100,
       "notify_subscribers": false
     }
