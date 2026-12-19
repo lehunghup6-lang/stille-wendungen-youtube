@@ -1,5 +1,5 @@
 {
-  "episode_counter": 95,
+  "episode_counter": 99,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -623,6 +623,21 @@
       "source_motif": "Mein Mann wollte mich beim Notar mit einem lächerlichen Unterhalt abspeisen, weil er mich für naiv hielt – bis mein Anwalt den Gesellschaftsvertrag vorlegte.",
       "duration_sec": 887.77,
       "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "LIwsksTJbzQ",
+      "url": "https://www.youtube.com/watch?v=LIwsksTJbzQ",
+      "published_at": "2026-12-19T19:46:36.219319+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Mein neuer Nachbar schnitt heimlich unsere Eibenhecke ab – bis der Grenzstein sprach",
+      "thumbnail_hook_de": "ER SCHNITT ALLES AB. BIS DER GRENZSTEIN KAM.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Mein neuer Nachbar schnitt heimlich die alten Eibenhecken unseres Grundstücks ab – bis der amtliche Grenzstein wiederentdeckt wurde.",
+      "duration_sec": 942.83,
+      "qc_score": 96,
       "notify_subscribers": false
     }
   ]

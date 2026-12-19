@@ -1096,5 +1096,71 @@
     "conflict_motif": "Sollte an Weihnachten im Hotel übernachten, weil das Gästezimmer für den Lieblingssohn gebraucht wurde – bis die Handwerker am nächsten Morgen anrückten.",
     "status": "new",
     "added_at": "2026-12-19T05:01:18.421302+00:00"
+  },
+  {
+    "id": "radar_1797708659_0",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Mein neuer Nachbar schnitt heimlich die alten Eibenhecken unseres Grundstücks ab – bis der amtliche Grenzstein wiederentdeckt wurde.",
+    "status": "published",
+    "added_at": "2026-12-19T19:30:59.071826+00:00",
+    "used_at": "2026-12-19T19:46:36.220424+00:00",
+    "video_id": "LIwsksTJbzQ"
+  },
+  {
+    "id": "radar_1797708659_1",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Die Eigentümergemeinschaft wollte meinen Balkon im Münchner Vorort verbieten – bis ich die historische Baugenehmigung von 1920 vorlegte.",
+    "status": "new",
+    "added_at": "2026-12-19T19:30:59.071826+00:00"
+  },
+  {
+    "id": "radar_1797708659_2",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Jeden Morgen stellte der Obermieter seinen lauten Müll in unseren Hausflur, bis die Protokolle der Lärmschutzfirma vorlagen.",
+    "status": "new",
+    "added_at": "2026-12-19T19:30:59.071826+00:00"
+  },
+  {
+    "id": "radar_1797708659_3",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Die Hausverwaltung wollte mir die Untervermietung unseres Hobbyraums untersagen – bis das deutsche Mietrecht das Gegenteil bewies.",
+    "status": "new",
+    "added_at": "2026-12-19T19:30:59.071826+00:00"
+  },
+  {
+    "id": "radar_1797708659_4",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Mein Nachbar behauptete steif und fest, mein Kirschbaum stehe zu nah an seinem Zaun – bis das offizielle Baumgutachten eintraf.",
+    "status": "new",
+    "added_at": "2026-12-19T19:30:59.071826+00:00"
+  },
+  {
+    "id": "radar_1797708659_5",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Im Zürcher Mehrfamilienhaus strich der Hausmeister meinen Namen vom Klingelschild – bis die Genossenschaftsleitung eingriff.",
+    "status": "new",
+    "added_at": "2026-12-19T19:30:59.071826+00:00"
+  },
+  {
+    "id": "radar_1797708659_6",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Der Schrebergarten-Vorstand wollte mich wegen angeblicher Verwahrlosung ausschließen – bis die Vorher-Nachher-Bilder sprachen.",
+    "status": "new",
+    "added_at": "2026-12-19T19:30:59.071826+00:00"
+  },
+  {
+    "id": "radar_1797708659_7",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Unsere Nachbarn beschwerten sich permanent über den angeblichen Baulärm aus unserer Wohnung – bis sie erfuhren, dass wir längst ausgezogen waren.",
+    "status": "new",
+    "added_at": "2026-12-19T19:30:59.071826+00:00"
   }
 ]
