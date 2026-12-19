@@ -1026,5 +1026,71 @@
     "added_at": "2026-12-18T05:01:15.958279+00:00",
     "used_at": "2026-12-18T19:41:56.757032+00:00",
     "video_id": "BzXRcXIZ4mo"
+  },
+  {
+    "id": "scout_1797656478_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Hidden Family Revenge",
+    "source_video_id": "4tNXAb3cw7g",
+    "source_views": 32581,
+    "outlier_ratio": 4.78,
+    "viral_score": 92,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Eine alte, im Grundbuch verankerte Rückauflassungsvormerkung der Großmutter macht die Übertragung sofort hinfällig.",
+    "plot_beats_5act": [
+      "Akt 1: Die schockierende Entdeckung am Kaffeetisch und das offene Lächeln meines Bruders.",
+      "Akt 2: Die jahrelange Ausnutzung meiner Hilfsbereitschaft bei den Pflegekosten.",
+      "Akt 3: Der Gang zum Notariat und das Auffinden der alten Grundakte.",
+      "Akt 4: Das Familientreffen zur Schlüsselübergabe und der Moment, als der Notar das Dokument verliest.",
+      "Akt 5: Die rechtliche Klärung und mein endgültiger Abschied von einem toxischen Familienkreis in Hamburg."
+    ],
+    "conflict_motif": "Meine Eltern übertrugen das Familienhaus heimlich an meinen Bruder, während ich jahrelang für die Pflege zahlte – bis das Grundbuchamt eine historische Grundschuld offenbarte.",
+    "status": "new",
+    "added_at": "2026-12-19T05:01:18.421302+00:00"
+  },
+  {
+    "id": "scout_1797656478_1",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Die Rache im Verborgenen",
+    "source_video_id": "r3UP50ZR9AM",
+    "source_views": 12172,
+    "outlier_ratio": 8.11,
+    "viral_score": 94,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Die stille Alleingesellschafter-Einlage der Ehefrau, von der der Mann zehn Jahre lang nichts wusste.",
+    "plot_beats_5act": [
+      "Akt 1: Die herablassende Belehrung meines Mannes vor dem Notar in Frankfurt am Main.",
+      "Akt 2: Die jahrelange Verharmlosung meiner Arbeit hinter den Kulissen der gemeinsamen Firma.",
+      "Akt 3: Die Vorbereitung des entscheidenden juristischen Schlags durch meinen Fachanwalt.",
+      "Akt 4: Das Öffnen der Mappe und das Entsetzen im Gesicht meines Noch-Ehemanns.",
+      "Akt 5: Die gerechte Neuaufteilung und mein friedlicher Neuanfang an der Ostsee."
+    ],
+    "conflict_motif": "Mein Mann wollte mich beim Notar mit einem lächerlichen Unterhalt abspeisen, weil er mich für naiv hielt – bis mein Anwalt den Gesellschaftsvertrag vorlegte.",
+    "status": "new",
+    "added_at": "2026-12-19T05:01:18.421302+00:00"
+  },
+  {
+    "id": "scout_1797656478_2",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Nếp Xưa Kể Chuyện ",
+    "source_video_id": "Gvs7vxFyF8o",
+    "source_views": 24262,
+    "outlier_ratio": 6.04,
+    "viral_score": 90,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Das Haus gehört laut Schenkungsvertrag längst der Erzählerin, die Schwiegereltern hatten nur ein lebenslanges Wohnrecht mit strengen Auflagen.",
+    "plot_beats_5act": [
+      "Akt 1: Die kalte Verabschiedung vor der Haustür in Stuttgart und die Fahrt ins teure Hotel.",
+      "Akt 2: Das triumphierende Telefonat der Schwiegermutter am Weihnachtsmorgen wegen der Festvorbereitungen.",
+      "Akt 3: Mein Anruf beim Handwerksbetrieb und die Durchsetzung der Hausordnung.",
+      "Akt 4: Die panischen Anrufe der gesamten Familie vor dem verschlossenen Wohnzimmer.",
+      "Akt 5: Die Durchsetzung meiner Bedingungen und die neue, klare Distanz."
+    ],
+    "conflict_motif": "Sollte an Weihnachten im Hotel übernachten, weil das Gästezimmer für den Lieblingssohn gebraucht wurde – bis die Handwerker am nächsten Morgen anrückten.",
+    "status": "new",
+    "added_at": "2026-12-19T05:01:18.421302+00:00"
   }
 ]
