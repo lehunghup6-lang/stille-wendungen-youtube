@@ -29,6 +29,7 @@ import numpy as np
 from scipy.io import wavfile
 
 from config.settings import FONTS_DIR, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH
+from engine.ambient_cinema_engine import render_ambient_act_clip
 from engine.physics_asmr_engine import render_physics_act_clip
 
 _LOG_LOCK = threading.Lock()
@@ -89,6 +90,23 @@ def _render_chapter_card_clip(card_png: Path, dur_sec: float, out_mp4: Path, log
     return out_mp4
 
 
+def _ambient_worker_task(args: tuple[str, str, float, int, str, list[float], str | None]) -> str:
+    """Top-level picklable worker for 1080p Living Atmospheric European Cinema acts (spawn-safe)."""
+    t0 = time.time()
+    photo_str, pillar, dur_sec, seed, out_mp4_str, env_slice, hud_str = args
+    render_ambient_act_clip(
+        photo_path=Path(photo_str),
+        pillar=pillar,
+        dur_sec=dur_sec,
+        seed=seed,
+        out_mp4=Path(out_mp4_str),
+        audio_env=env_slice,
+        hud_png=Path(hud_str) if hud_str else None,
+    )
+    print(f"    [Render/Ambient] Done {Path(out_mp4_str).name} ({pillar}, {dur_sec:.0f}s) in {time.time() - t0:.1f}s", flush=True)
+    return out_mp4_str
+
+
 def _physics_worker_task(args: tuple[str, str, float, int, str, list[float], str | None]) -> str:
     """Top-level picklable worker for ProcessPoolExecutor (spawn-safe on Linux & Windows)."""
     t0 = time.time()
@@ -127,12 +145,14 @@ def render_story_video_16x9(
     ep_idx = int(script.get("episode_index", 0))
 
     full_env = _extract_audio_envelope(master_wav, fps=VIDEO_FPS)
+    vis_mode = str(visuals.get("visual_mode") or "physics_asmr_hud")
     chapters = timeline.get("chapters") or []
     chapter_cards = visuals.get("chapter_cards") or {}
     chapter_worlds = visuals.get("chapter_worlds") or {}
+    chapter_photos = visuals.get("chapter_photos") or {}
     chapter_huds = visuals.get("chapter_huds") or {}
 
-    # Build exact ordered timeline of Prestige Chapter Cards + 30fps Living Physics Acts
+    # Build exact ordered timeline of Prestige Chapter Cards + 30fps Living Acts
     ordered_pieces: list[dict[str, Any]] = []
     for i, ch in enumerate(chapters):
         cidx = int(ch["chapter_idx"])
@@ -154,26 +174,40 @@ def render_story_video_16x9(
             body_start = float(c_card_e)
 
         body_dur = max(1.0, ch_end - body_start)
-        w_meta = chapter_worlds.get(str(cidx)) or chapter_worlds.get(cidx) or {"id": "neon_territory_clash"}
-        ordered_pieces.append(
-            {
-                "kind": "physics",
-                "chapter_idx": cidx,
-                "world_id": str(w_meta.get("id", "neon_territory_clash")),
-                "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
-                "start_sec": body_start,
-                "dur": body_dur,
-                "seed": 1000 + ep_idx * 97 + cidx * 17,
-            }
-        )
+        if vis_mode == "ambient_cinema_hud":
+            ordered_pieces.append(
+                {
+                    "kind": "ambient",
+                    "chapter_idx": cidx,
+                    "photo_path": str(chapter_photos.get(str(cidx)) or chapter_photos.get(cidx) or ""),
+                    "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
+                    "start_sec": body_start,
+                    "dur": body_dur,
+                    "seed": 2000 + ep_idx * 97 + cidx * 17,
+                }
+            )
+        else:
+            w_meta = chapter_worlds.get(str(cidx)) or chapter_worlds.get(cidx) or {"id": "neon_territory_clash"}
+            ordered_pieces.append(
+                {
+                    "kind": "physics",
+                    "chapter_idx": cidx,
+                    "world_id": str(w_meta.get("id", "neon_territory_clash")),
+                    "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
+                    "start_sec": body_start,
+                    "dur": body_dur,
+                    "seed": 1000 + ep_idx * 97 + cidx * 17,
+                }
+            )
 
     # Reconcile exact total length with master audio duration
     sum_dur = sum(p["dur"] for p in ordered_pieces)
     if ordered_pieces and abs(sum_dur - total_dur) > 0.05:
         ordered_pieces[-1]["dur"] = max(1.0, ordered_pieces[-1]["dur"] + (total_dur - sum_dur))
 
-    # Render Chapter Cards quickly via threads, and all heavy 30fps Physics Acts in parallel CPU processes!
+    # Render Chapter Cards quickly via threads, and all 30fps Living Acts in parallel CPU processes!
     physics_jobs: list[tuple[int, tuple[str, str, float, int, str, list[float], str | None]]] = []
+    ambient_jobs: list[tuple[int, tuple[str, str, float, int, str, list[float], str | None]]] = []
     card_jobs: list[tuple[int, Path, float, Path]] = []
     part_paths: dict[int, Path] = {}
 
@@ -186,10 +220,26 @@ def render_story_video_16x9(
             if c_img.exists():
                 card_jobs.append((idx, c_img, float(piece["dur"]), clip_p))
             else:
-                # Fallback to physics if card missing
                 f0 = max(0, int(piece["start_sec"] * VIDEO_FPS))
                 f1 = max(f0 + 2, min(len(full_env), int((piece["start_sec"] + piece["dur"]) * VIDEO_FPS)))
-                physics_jobs.append((idx, ("cyber_pendulum_harmony", pillar, float(piece["dur"]), 777 + idx, str(clip_p), full_env[f0:f1].tolist(), None)))
+                ambient_jobs.append((idx, ("", pillar, float(piece["dur"]), 777 + idx, str(clip_p), full_env[f0:f1].tolist(), None)))
+        elif piece["kind"] == "ambient":
+            f0 = max(0, int(piece["start_sec"] * VIDEO_FPS))
+            f1 = max(f0 + 2, min(len(full_env), int((piece["start_sec"] + piece["dur"]) * VIDEO_FPS)))
+            ambient_jobs.append(
+                (
+                    idx,
+                    (
+                        str(piece.get("photo_path") or ""),
+                        pillar,
+                        float(piece["dur"]),
+                        int(piece["seed"]),
+                        str(clip_p),
+                        full_env[f0:f1].tolist(),
+                        str(piece["hud_png"]) if piece.get("hud_png") else None,
+                    ),
+                )
+            )
         else:
             f0 = max(0, int(piece["start_sec"] * VIDEO_FPS))
             f1 = max(f0 + 2, min(len(full_env), int((piece["start_sec"] + piece["dur"]) * VIDEO_FPS)))
@@ -212,9 +262,13 @@ def render_story_video_16x9(
         with ThreadPoolExecutor(max_workers=min(4, len(card_jobs))) as tpool:
             list(tpool.map(lambda j: _render_chapter_card_clip(j[1], j[2], j[3], log_path), card_jobs))
 
-    max_procs = max(1, min(4, os.cpu_count() or 2, len(physics_jobs)))
+    active_jobs = ambient_jobs if ambient_jobs else physics_jobs
+    worker_fn = _ambient_worker_task if ambient_jobs else _physics_worker_task
+    label_str = "Living 1080p Atmospheric Cinema Acts" if ambient_jobs else "Living 30fps Physics Acts"
+
+    max_procs = max(1, min(4, os.cpu_count() or 2, len(active_jobs)))
     print(
-        f"  [Render] Simulating {len(physics_jobs)} Living 30fps Physics Acts in parallel "
+        f"  [Render] Simulating {len(active_jobs)} {label_str} in parallel "
         f"({max_procs} CPU processes, {total_dur / 60:.2f} min total)...",
         flush=True,
     )
@@ -223,11 +277,11 @@ def render_story_video_16x9(
         # CRITICAL: Always use 'spawn' on Linux so OpenCV TBB/pthread locks from thumbnail_maker NEVER deadlock workers!
         mp_ctx = multiprocessing.get_context("spawn")
         with ProcessPoolExecutor(max_workers=max_procs, mp_context=mp_ctx) as ppool:
-            list(ppool.map(_physics_worker_task, [j[1] for j in physics_jobs]))
+            list(ppool.map(worker_fn, [j[1] for j in active_jobs]))
     else:
-        for _idx, arg_t in physics_jobs:
-            _physics_worker_task(arg_t)
-    print(f"  [Render] Physics simulation & HD encode done in {time.time() - t_sim:.1f}s!", flush=True)
+        for _idx, arg_t in active_jobs:
+            worker_fn(arg_t)
+    print(f"  [Render] Living 1080p acts encoded in {time.time() - t_sim:.1f}s!", flush=True)
 
     # Stream-copy concat all ordered clips
     concat_lines = []

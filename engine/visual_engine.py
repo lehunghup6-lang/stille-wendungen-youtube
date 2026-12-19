@@ -492,7 +492,92 @@ def prepare_all_visuals(script: dict[str, Any], timeline: dict[str, Any], job_di
     ep_idx = int(script.get("episode_index", 0))
 
     # ZERO-SLIDESHOW LIVING MOTION MODE (Default): Native 1080p 30fps OpenCV HDR-Bloom Physics Worlds + Story HUD!
-    # Spends ONLY 1 Cloudflare Flux image per video (~173 neurons) strictly on the 16:9 Editorial Thumbnail!
+    # ==========================================================================
+    # MODE A (DEFAULT): 1080p 30fps Living Atmospheric European Cinema + Story HUD!
+    # Uses 5 real European CC0 photographs (Wikimedia/Openverse, 0 Flux neurons)
+    # animated with real-time 30fps camera drift + pillar weather (rain/hearth/bokeh).
+    # Spends ONLY 1 Cloudflare Flux image per video (~173 neurons) strictly on Thumbnail!
+    # ==========================================================================
+    if VISUAL_MODE == "ambient_cinema_hud":
+        chapters = timeline.get("chapters") or []
+        total_ch = max(1, len(chapters))
+        real_queries = PILLAR_REAL_PHOTO_QUERIES.get(pillar, PILLAR_REAL_PHOTO_QUERIES["familie_erbe"])
+        used_cc0_urls: set[str] = set()
+        chapter_photos: dict[str, str] = {}
+        chapter_huds: dict[str, str] = {}
+        chapter_cards: dict[int, str] = {}
+        cc0_used = 0
+
+        for ch in chapters:
+            cidx = int(ch["chapter_idx"])
+            photo_p = vis_dir / f"ambient_ch_{cidx + 1:02d}.jpg"
+            src_url = ""
+            for tries in range(3):
+                q = real_queries[(ep_idx * 3 + cidx + tries * 2) % len(real_queries)]
+                src_url = fetch_wikimedia_cc0_photo(q, photo_p, used_cc0_urls) or fetch_openverse_cc0_photo(q, photo_p, used_cc0_urls)
+                if src_url and photo_p.exists():
+                    cc0_used += 1
+                    break
+            if not photo_p.exists():
+                _render_procedural_mood_backdrop(photo_p, pcfg["tint"], seed=700 + ep_idx * 13 + cidx)
+            chapter_photos[str(cidx)] = str(photo_p)
+
+            hud_p = vis_dir / f"hud_ch_{cidx + 1:02d}.png"
+            build_chapter_hud_png(
+                cidx,
+                total_ch,
+                str(ch.get("title_de", f"Kapitel {cidx + 1}")),
+                pillar,
+                "Atmospheric Cinema",
+                hud_p,
+                is_light_world=False,
+            )
+            chapter_huds[str(cidx)] = str(hud_p)
+            if cidx > 0:
+                cp = vis_dir / f"chapter_{cidx + 1:02d}.png"
+                build_chapter_card(cidx + 1, str(ch["title_de"]), pillar, cp)
+                chapter_cards[cidx] = str(cp)
+
+        # Build 1 crisp Flux hero image strictly for Editorial v7.2 Thumbnail (~173 neurons total!)
+        thumb_raw = vis_dir / "thumbnail_raw.jpg"
+        thumb_prompt = (
+            f"{script.get('thumbnail_prompt_en', (scenes[0].get('prompt_en', '') if scenes else ''))}, "
+            "single dramatic close-up portrait of one protagonist positioned strictly on the right third of a wide 16:9 frame, "
+            "dark moody out-of-focus atmospheric background filling the entire left half, "
+            "full-bleed edge-to-edge European prestige cinema photography, high-contrast warm and cool rim lighting, "
+            "strictly NO split screen, NO second face, NO white border, NO frame, NO comic panel, strictly zero text, no letters, no watermark"
+        )
+        flux_used = 0
+        thumb_src = "cloudflare_flux"
+        if generate_cloudflare_flux(thumb_prompt, thumb_raw, steps=4):
+            flux_used = 1
+        elif fetch_pollinations_fallback(thumb_prompt, thumb_raw, seed=900 + ep_idx):
+            thumb_src = "pollinations_flux"
+        else:
+            _render_procedural_mood_backdrop(thumb_raw, pcfg["tint"], seed=900 + ep_idx)
+            thumb_src = "procedural_backdrop"
+
+        manifest = {
+            "visual_mode": "ambient_cinema_hud",
+            "chapter_photos": chapter_photos,
+            "chapter_huds": chapter_huds,
+            "chapter_cards": chapter_cards,
+            "flux_images_used": flux_used,
+            "cc0_photos_used": cc0_used,
+            "estimated_cf_neurons": flux_used * 173,
+            "thumbnail_raw": str(thumb_raw),
+            "thumbnail_raw_source": thumb_src,
+            "scenes": {},
+        }
+        (vis_dir / "visuals_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(
+            f"  [Visual] Ready (1080p 30fps Living Atmospheric Cinema + Story HUD)! CC0 European Photos={cc0_used}/{total_ch} | "
+            f"Flux={flux_used} (~{flux_used * 173} neurons, Thumbnail-only!).",
+            flush=True,
+        )
+        return manifest
+
+    # MODE B (OPTIONAL): 30fps Living Physics/Arcade ASMR + Frosted Story HUD!
     if VISUAL_MODE == "physics_asmr_hud":
         chapters = timeline.get("chapters") or []
         total_ch = max(1, len(chapters))
