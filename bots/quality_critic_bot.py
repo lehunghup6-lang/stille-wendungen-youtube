@@ -538,7 +538,7 @@ def audit_final_video(
     if qc_sheet_path.exists():
         prompt = f"""
 You are a YouTube YPP Broadcast Quality & Anti-AI Slop Inspector reviewing a 3x3 Contact Sheet of 9 evenly spaced frames from a 16:9 30fps German Audio-Storytelling video titled "{script.get('title_de')}".
-NOTE: This studio intentionally uses calm 1080p 30fps Living Atmospheric European Cinema (real European CC0 locations with smooth camera drift + living rain/fireplace/twilight bokeh weather) paired with prestige Chapter Cards, a frosted-glass Story Chapter HUD, and crisp bottom German subtitles — tailored specifically for calm 35-65 audiobook listening!
+NOTE: This studio uses 1080p 30fps Multi-Scene Real-Life European Stock Cinema (Pexels real-world footage matching each story beat) paired with prestige Chapter Cards, a frosted-glass Story Chapter HUD, and crisp bottom German subtitles — tailored specifically for calm 35-65 audiobook listening!
 
 Inspect ALL 9 tiles carefully and return EXACT JSON:
 {{

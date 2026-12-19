@@ -493,7 +493,108 @@ def prepare_all_visuals(script: dict[str, Any], timeline: dict[str, Any], job_di
 
     # ZERO-SLIDESHOW LIVING MOTION MODE (Default): Native 1080p 30fps OpenCV HDR-Bloom Physics Worlds + Story HUD!
     # ==========================================================================
-    # MODE A (DEFAULT): 1080p 30fps Living Atmospheric European Cinema + Story HUD!
+    # MODE 0 (DEFAULT): Multi-Scene Pexels 1080p Real Video + Story HUD!
+    # Downloads 10-13 real-life 1080p landscape Pexels MP4 clips matching EVERY
+    # story scene (`scenes[0..N]`), with automatic CC0 ambient fallback per scene!
+    # Spends ONLY 1 Cloudflare Flux image per video (~173 neurons) on Thumbnail!
+    # ==========================================================================
+    if VISUAL_MODE == "pexels_cinema_hud":
+        from engine.pexels_cinema_engine import (
+            _load_history,
+            _save_history,
+            extract_scene_query,
+            fetch_pexels_video_for_scene,
+            get_pexels_api_key,
+        )
+
+        if get_pexels_api_key():
+            chapters = timeline.get("chapters") or []
+            total_ch = max(1, len(chapters))
+            chapter_huds: dict[str, str] = {}
+            chapter_cards: dict[int, str] = {}
+            for ch in chapters:
+                cidx = int(ch["chapter_idx"])
+                hud_p = vis_dir / f"hud_ch_{cidx + 1:02d}.png"
+                build_chapter_hud_png(
+                    cidx,
+                    total_ch,
+                    str(ch.get("title_de", f"Kapitel {cidx + 1}")),
+                    pillar,
+                    "Pexels Cinema",
+                    hud_p,
+                    is_light_world=False,
+                )
+                chapter_huds[str(cidx)] = str(hud_p)
+                if cidx > 0:
+                    cp = vis_dir / f"chapter_{cidx + 1:02d}.png"
+                    build_chapter_card(cidx + 1, str(ch["title_de"]), pillar, cp)
+                    chapter_cards[cidx] = str(cp)
+
+            history_ids = _load_history()
+            used_in_ep: set[int] = set()
+            pexels_scenes: dict[str, dict[str, Any]] = {}
+            pexels_ok = 0
+            print(f"  [Visual] Fetching {len(scenes)} story-matched 1080p Pexels real video clips...", flush=True)
+            for sc in scenes:
+                s_idx = int(sc["scene_idx"])
+                q = extract_scene_query(str(sc.get("prompt_en") or ""), pillar, s_idx)
+                raw_mp4 = vis_dir / f"pexels_scene_{s_idx:02d}.mp4"
+                vid = fetch_pexels_video_for_scene(
+                    q,
+                    pillar,
+                    s_idx,
+                    raw_mp4,
+                    used_in_ep=used_in_ep,
+                    history_ids=history_ids,
+                )
+                if vid and raw_mp4.exists():
+                    pexels_scenes[str(s_idx)] = {"scene_idx": s_idx, "pexels_id": vid, "query": q, "path": str(raw_mp4)}
+                    pexels_ok += 1
+            if pexels_ok > 0:
+                _save_history(history_ids)
+
+            # Build 1 crisp Flux hero image strictly for Editorial v7.2 Thumbnail (~173 neurons total!)
+            thumb_raw = vis_dir / "thumbnail_raw.jpg"
+            thumb_prompt = (
+                f"{script.get('thumbnail_prompt_en', (scenes[0].get('prompt_en', '') if scenes else ''))}, "
+                "single dramatic close-up portrait of one protagonist positioned strictly on the right third of a wide 16:9 frame, "
+                "dark moody out-of-focus atmospheric background filling the entire left half, "
+                "full-bleed edge-to-edge European prestige cinema photography, high-contrast warm and cool rim lighting, "
+                "strictly NO split screen, NO second face, NO white border, NO frame, NO comic panel, strictly zero text, no letters, no watermark"
+            )
+            flux_used = 0
+            thumb_src = "cloudflare_flux"
+            if generate_cloudflare_flux(thumb_prompt, thumb_raw, steps=4):
+                flux_used = 1
+            elif fetch_pollinations_fallback(thumb_prompt, thumb_raw, seed=900 + ep_idx):
+                thumb_src = "pollinations_flux"
+            else:
+                _render_procedural_mood_backdrop(thumb_raw, pcfg["tint"], seed=900 + ep_idx)
+                thumb_src = "procedural_backdrop"
+
+            manifest = {
+                "visual_mode": "pexels_cinema_hud",
+                "pexels_scenes": pexels_scenes,
+                "chapter_huds": chapter_huds,
+                "chapter_cards": chapter_cards,
+                "flux_images_used": flux_used,
+                "pexels_clips_used": pexels_ok,
+                "estimated_cf_neurons": flux_used * 173,
+                "thumbnail_raw": str(thumb_raw),
+                "thumbnail_raw_source": thumb_src,
+                "scenes": {},
+            }
+            (vis_dir / "visuals_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(
+                f"  [Visual] Ready (1080p Multi-Scene Pexels Real Video + Story HUD)! Pexels Clips={pexels_ok}/{len(scenes)} | "
+                f"Flux={flux_used} (~{flux_used * 173} neurons, Thumbnail-only!).",
+                flush=True,
+            )
+            return manifest
+        print("  [Visual] PEXELS_API_KEY not found; falling back gracefully to ambient_cinema_hud.", flush=True)
+
+    # ==========================================================================
+    # MODE A (FALLBACK): 1080p 30fps Living Atmospheric European Cinema + Story HUD!
     # Uses 5 real European CC0 photographs (Wikimedia/Openverse, 0 Flux neurons)
     # animated with real-time 30fps camera drift + pillar weather (rain/hearth/bokeh).
     # Spends ONLY 1 Cloudflare Flux image per video (~173 neurons) strictly on Thumbnail!

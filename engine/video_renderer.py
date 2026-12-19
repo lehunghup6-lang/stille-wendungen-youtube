@@ -30,6 +30,7 @@ from scipy.io import wavfile
 
 from config.settings import FONTS_DIR, VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH
 from engine.ambient_cinema_engine import render_ambient_act_clip
+from engine.pexels_cinema_engine import render_pexels_scene_clip
 from engine.physics_asmr_engine import render_physics_act_clip
 
 _LOG_LOCK = threading.Lock()
@@ -147,67 +148,111 @@ def render_story_video_16x9(
     full_env = _extract_audio_envelope(master_wav, fps=VIDEO_FPS)
     vis_mode = str(visuals.get("visual_mode") or "physics_asmr_hud")
     chapters = timeline.get("chapters") or []
+    scene_spans = timeline.get("scene_spans") or []
     chapter_cards = visuals.get("chapter_cards") or {}
     chapter_worlds = visuals.get("chapter_worlds") or {}
     chapter_photos = visuals.get("chapter_photos") or {}
+    pexels_scenes = visuals.get("pexels_scenes") or {}
     chapter_huds = visuals.get("chapter_huds") or {}
 
-    # Build exact ordered timeline of Prestige Chapter Cards + 30fps Living Acts
+    # Build exact ordered timeline of Prestige Chapter Cards + 30fps Living Acts / Multi-Scene Pexels Clips
     ordered_pieces: list[dict[str, Any]] = []
-    for i, ch in enumerate(chapters):
-        cidx = int(ch["chapter_idx"])
-        ch_start = float(ch["start_sec"])
-        ch_end = float(chapters[i + 1]["start_sec"]) if (i + 1 < len(chapters)) else total_dur
+    if vis_mode == "pexels_cinema_hud" and pexels_scenes and scene_spans:
+        # Interleave Chapter Cards with exact story-beat Pexels 1080p real video clips!
+        fallback_clip = next(iter(pexels_scenes.values()))["path"]
+        for i, ch in enumerate(chapters):
+            cidx = int(ch["chapter_idx"])
+            ch_start = float(ch["start_sec"])
+            ch_end = float(chapters[i + 1]["start_sec"]) if (i + 1 < len(chapters)) else total_dur
+            c_card_s = ch.get("card_start_sec")
+            c_card_e = ch.get("card_end_sec")
+            body_start = ch_start
+            if c_card_s is not None and c_card_e is not None and float(c_card_e) > float(c_card_s) + 0.2:
+                ordered_pieces.append(
+                    {"kind": "card", "chapter_idx": cidx, "start_sec": float(c_card_s), "dur": float(c_card_e) - float(c_card_s)}
+                )
+                body_start = float(c_card_e)
 
-        c_card_s = ch.get("card_start_sec")
-        c_card_e = ch.get("card_end_sec")
-        body_start = ch_start
-        if c_card_s is not None and c_card_e is not None and float(c_card_e) > float(c_card_s) + 0.2:
-            ordered_pieces.append(
-                {
-                    "kind": "card",
-                    "chapter_idx": cidx,
-                    "start_sec": float(c_card_s),
-                    "dur": float(c_card_e) - float(c_card_s),
-                }
-            )
-            body_start = float(c_card_e)
+            # Find all scene_spans falling inside this chapter's body window
+            ch_spans = [
+                sp for sp in scene_spans
+                if float(sp["end_sec"]) > body_start + 0.2 and float(sp["start_sec"]) < ch_end - 0.2
+            ]
+            if not ch_spans:
+                ch_spans = [{"scene_idx": cidx, "start_sec": body_start, "end_sec": ch_end}]
+            for k, sp in enumerate(ch_spans):
+                s0 = body_start if k == 0 else max(body_start, float(sp["start_sec"]))
+                s1 = ch_end if k == len(ch_spans) - 1 else min(ch_end, float(sp["end_sec"]))
+                sdur = max(1.0, s1 - s0)
+                s_idx = int(sp.get("scene_idx", cidx))
+                p_meta = pexels_scenes.get(str(s_idx)) or pexels_scenes.get(s_idx)
+                ordered_pieces.append(
+                    {
+                        "kind": "pexels",
+                        "chapter_idx": cidx,
+                        "scene_idx": s_idx,
+                        "raw_mp4": str((p_meta or {}).get("path") or fallback_clip),
+                        "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
+                        "start_sec": s0,
+                        "dur": sdur,
+                    }
+                )
+    else:
+        for i, ch in enumerate(chapters):
+            cidx = int(ch["chapter_idx"])
+            ch_start = float(ch["start_sec"])
+            ch_end = float(chapters[i + 1]["start_sec"]) if (i + 1 < len(chapters)) else total_dur
 
-        body_dur = max(1.0, ch_end - body_start)
-        if vis_mode == "ambient_cinema_hud":
-            ordered_pieces.append(
-                {
-                    "kind": "ambient",
-                    "chapter_idx": cidx,
-                    "photo_path": str(chapter_photos.get(str(cidx)) or chapter_photos.get(cidx) or ""),
-                    "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
-                    "start_sec": body_start,
-                    "dur": body_dur,
-                    "seed": 2000 + ep_idx * 97 + cidx * 17,
-                }
-            )
-        else:
-            w_meta = chapter_worlds.get(str(cidx)) or chapter_worlds.get(cidx) or {"id": "neon_territory_clash"}
-            ordered_pieces.append(
-                {
-                    "kind": "physics",
-                    "chapter_idx": cidx,
-                    "world_id": str(w_meta.get("id", "neon_territory_clash")),
-                    "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
-                    "start_sec": body_start,
-                    "dur": body_dur,
-                    "seed": 1000 + ep_idx * 97 + cidx * 17,
-                }
-            )
+            c_card_s = ch.get("card_start_sec")
+            c_card_e = ch.get("card_end_sec")
+            body_start = ch_start
+            if c_card_s is not None and c_card_e is not None and float(c_card_e) > float(c_card_s) + 0.2:
+                ordered_pieces.append(
+                    {
+                        "kind": "card",
+                        "chapter_idx": cidx,
+                        "start_sec": float(c_card_s),
+                        "dur": float(c_card_e) - float(c_card_s),
+                    }
+                )
+                body_start = float(c_card_e)
+
+            body_dur = max(1.0, ch_end - body_start)
+            if vis_mode == "ambient_cinema_hud":
+                ordered_pieces.append(
+                    {
+                        "kind": "ambient",
+                        "chapter_idx": cidx,
+                        "photo_path": str(chapter_photos.get(str(cidx)) or chapter_photos.get(cidx) or ""),
+                        "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
+                        "start_sec": body_start,
+                        "dur": body_dur,
+                        "seed": 2000 + ep_idx * 97 + cidx * 17,
+                    }
+                )
+            else:
+                w_meta = chapter_worlds.get(str(cidx)) or chapter_worlds.get(cidx) or {"id": "neon_territory_clash"}
+                ordered_pieces.append(
+                    {
+                        "kind": "physics",
+                        "chapter_idx": cidx,
+                        "world_id": str(w_meta.get("id", "neon_territory_clash")),
+                        "hud_png": chapter_huds.get(str(cidx)) or chapter_huds.get(cidx),
+                        "start_sec": body_start,
+                        "dur": body_dur,
+                        "seed": 1000 + ep_idx * 97 + cidx * 17,
+                    }
+                )
 
     # Reconcile exact total length with master audio duration
     sum_dur = sum(p["dur"] for p in ordered_pieces)
     if ordered_pieces and abs(sum_dur - total_dur) > 0.05:
         ordered_pieces[-1]["dur"] = max(1.0, ordered_pieces[-1]["dur"] + (total_dur - sum_dur))
 
-    # Render Chapter Cards quickly via threads, and all 30fps Living Acts in parallel CPU processes!
+    # Render Chapter Cards & Pexels Scenes via threads (native C FFmpeg!), or Living Acts via spawn processes!
     physics_jobs: list[tuple[int, tuple[str, str, float, int, str, list[float], str | None]]] = []
     ambient_jobs: list[tuple[int, tuple[str, str, float, int, str, list[float], str | None]]] = []
+    pexels_jobs: list[tuple[int, Path, float, Path, Path | None]] = []
     card_jobs: list[tuple[int, Path, float, Path]] = []
     part_paths: dict[int, Path] = {}
 
@@ -223,6 +268,9 @@ def render_story_video_16x9(
                 f0 = max(0, int(piece["start_sec"] * VIDEO_FPS))
                 f1 = max(f0 + 2, min(len(full_env), int((piece["start_sec"] + piece["dur"]) * VIDEO_FPS)))
                 ambient_jobs.append((idx, ("", pillar, float(piece["dur"]), 777 + idx, str(clip_p), full_env[f0:f1].tolist(), None)))
+        elif piece["kind"] == "pexels":
+            hud_p = Path(piece["hud_png"]) if piece.get("hud_png") else None
+            pexels_jobs.append((idx, Path(piece["raw_mp4"]), float(piece["dur"]), clip_p, hud_p))
         elif piece["kind"] == "ambient":
             f0 = max(0, int(piece["start_sec"] * VIDEO_FPS))
             f1 = max(f0 + 2, min(len(full_env), int((piece["start_sec"] + piece["dur"]) * VIDEO_FPS)))
@@ -262,26 +310,36 @@ def render_story_video_16x9(
         with ThreadPoolExecutor(max_workers=min(4, len(card_jobs))) as tpool:
             list(tpool.map(lambda j: _render_chapter_card_clip(j[1], j[2], j[3], log_path), card_jobs))
 
-    active_jobs = ambient_jobs if ambient_jobs else physics_jobs
-    worker_fn = _ambient_worker_task if ambient_jobs else _physics_worker_task
-    label_str = "Living 1080p Atmospheric Cinema Acts" if ambient_jobs else "Living 30fps Physics Acts"
+    if pexels_jobs:
+        print(
+            f"  [Render] Rendering {len(pexels_jobs)} story-matched 1080p Pexels real video scenes in parallel ({total_dur / 60:.2f} min total)...",
+            flush=True,
+        )
+        t_px = time.time()
+        with ThreadPoolExecutor(max_workers=min(3, len(pexels_jobs))) as tpool:
+            list(tpool.map(lambda j: render_pexels_scene_clip(j[1], j[2], j[3], hud_png=j[4]), pexels_jobs))
+        print(f"  [Render] All {len(pexels_jobs)} Pexels 1080p scenes encoded in {time.time() - t_px:.1f}s!", flush=True)
 
-    max_procs = max(1, min(4, os.cpu_count() or 2, len(active_jobs)))
-    print(
-        f"  [Render] Simulating {len(active_jobs)} {label_str} in parallel "
-        f"({max_procs} CPU processes, {total_dur / 60:.2f} min total)...",
-        flush=True,
-    )
-    t_sim = time.time()
-    if max_procs > 1:
-        # CRITICAL: Always use 'spawn' on Linux so OpenCV TBB/pthread locks from thumbnail_maker NEVER deadlock workers!
-        mp_ctx = multiprocessing.get_context("spawn")
-        with ProcessPoolExecutor(max_workers=max_procs, mp_context=mp_ctx) as ppool:
-            list(ppool.map(worker_fn, [j[1] for j in active_jobs]))
-    else:
-        for _idx, arg_t in active_jobs:
-            worker_fn(arg_t)
-    print(f"  [Render] Living 1080p acts encoded in {time.time() - t_sim:.1f}s!", flush=True)
+    active_jobs = ambient_jobs if ambient_jobs else physics_jobs
+    if active_jobs:
+        worker_fn = _ambient_worker_task if ambient_jobs else _physics_worker_task
+        label_str = "Living 1080p Atmospheric Cinema Acts" if ambient_jobs else "Living 30fps Physics Acts"
+
+        max_procs = max(1, min(4, os.cpu_count() or 2, len(active_jobs)))
+        print(
+            f"  [Render] Simulating {len(active_jobs)} {label_str} in parallel "
+            f"({max_procs} CPU processes, {total_dur / 60:.2f} min total)...",
+            flush=True,
+        )
+        t_sim = time.time()
+        if max_procs > 1:
+            mp_ctx = multiprocessing.get_context("spawn")
+            with ProcessPoolExecutor(max_workers=max_procs, mp_context=mp_ctx) as ppool:
+                list(ppool.map(worker_fn, [j[1] for j in active_jobs]))
+        else:
+            for _idx, arg_t in active_jobs:
+                worker_fn(arg_t)
+        print(f"  [Render] Living 1080p acts encoded in {time.time() - t_sim:.1f}s!", flush=True)
 
     # Stream-copy concat all ordered clips
     concat_lines = []
