@@ -1,5 +1,5 @@
 {
-  "episode_counter": 90,
+  "episode_counter": 92,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -594,6 +594,21 @@
       "views": 9,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "NAQpiUb3tVk",
+      "url": "https://www.youtube.com/watch?v=NAQpiUb3tVk",
+      "published_at": "2026-12-19T11:17:58.938090+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Meine Geschwister strichen mich von der Gästeliste – bis der Notar auftauchte",
+      "thumbnail_hook_de": "SIE NANNTEN MICH BALLAST. DANN KAM DER ANWALT.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Meine eigene Familie lud mich zu Heiligabend aus, weil ich nach dem Tod unseres Vaters angeblich nur eine finanzielle Last sei – bis der älteste Sohn den Brief vom Nachlassgericht vorlas.",
+      "duration_sec": 929.27,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
