@@ -1,5 +1,5 @@
 {
-  "episode_counter": 92,
+  "episode_counter": 95,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -607,6 +607,21 @@
       "voice_cast": "de_katja_intimate",
       "source_motif": "Meine eigene Familie lud mich zu Heiligabend aus, weil ich nach dem Tod unseres Vaters angeblich nur eine finanzielle Last sei – bis der älteste Sohn den Brief vom Nachlassgericht vorlas.",
       "duration_sec": 929.27,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "D6DYfeaVUrM",
+      "url": "https://www.youtube.com/watch?v=D6DYfeaVUrM",
+      "published_at": "2026-12-19T16:18:38.989577+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Mein Ex wollte mich beim Notar mit Cent-Beträgen abspeisen",
+      "thumbnail_hook_de": "ER WOLLTE ALLES. DANN KAM DIE KLAGE.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Mein Mann wollte mich beim Notar mit einem lächerlichen Unterhalt abspeisen, weil er mich für naiv hielt – bis mein Anwalt den Gesellschaftsvertrag vorlegte.",
+      "duration_sec": 887.77,
       "qc_score": 100,
       "notify_subscribers": false
     }
