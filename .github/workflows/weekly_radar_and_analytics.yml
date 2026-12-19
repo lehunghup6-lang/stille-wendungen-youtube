@@ -69,11 +69,19 @@ jobs:
       - name: BOT #2 — Weekly Channel-Wide Anti-AI & Anti-Template Quality Audit
         run: python -m bots.quality_critic_bot --audit-channel
 
+      - name: BOT #3 — Auto-Reply Genuine Viewer Comments & Track Feedback
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
+        run: python -m bots.comment_reply_bot --max-replies 10 || true
+
       - name: Commit updated watchlist, story bank & audit reports [skip ci]
         run: |
           git config user.name "stille-wendungen-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in state/story_bank.json state/channel_watchlist.json state/scout_report.json state/channel_audit_report.json state/registry_videos.json state/growth_insights.json; do
+          for f in state/story_bank.json state/channel_watchlist.json state/scout_report.json state/channel_audit_report.json state/registry_videos.json state/growth_insights.json state/replied_comments.json state/viewer_feedback.json; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then

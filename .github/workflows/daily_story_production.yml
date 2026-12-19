@@ -140,11 +140,20 @@ jobs:
           retention-days: 3
           if-no-files-found: ignore
 
+      - name: BOT #3 — Auto-Reply Genuine Viewer Comments (Quota-Safe)
+        if: github.event.inputs.backend == 'api'
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
+        run: python -m bots.comment_reply_bot --max-replies 6 || true
+
       - name: Sync registry & story bank state [skip ci]
         run: |
           git config user.name "stille-wendungen-bot"
           git config user.email "bot@users.noreply.github.com"
-          for f in state/registry_videos.json state/story_bank.json state/playlist_cache.json state/growth_insights.json; do
+          for f in state/registry_videos.json state/story_bank.json state/playlist_cache.json state/growth_insights.json state/replied_comments.json state/viewer_feedback.json; do
             [ -f "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then

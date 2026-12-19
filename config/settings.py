@@ -29,6 +29,8 @@ CHANNEL_AUDIT_REPORT_JSON = STATE_DIR / "channel_audit_report.json"
 REGISTRY_VIDEOS_JSON = STATE_DIR / "registry_videos.json"
 PLAYLIST_CACHE_JSON = STATE_DIR / "playlist_cache.json"
 GROWTH_INSIGHTS_JSON = STATE_DIR / "growth_insights.json"
+REPLIED_COMMENTS_JSON = STATE_DIR / "replied_comments.json"
+VIEWER_FEEDBACK_JSON = STATE_DIR / "viewer_feedback.json"
 
 # Rotating Story Hook Archetypes (adapted from youtube-channel-factory 21 Hooks — never repeat back-to-back!)
 HOOK_ARCHETYPES: list[dict[str, str]] = [
