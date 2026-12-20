@@ -1,41 +1,33 @@
 {
-  "run_at_utc": "2026-12-19T05:01:18.573769+00:00",
+  "run_at_utc": "2026-12-20T05:00:51.469044+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 129,
+  "unique_outliers_found": 10,
   "captions_mined": 0,
-  "new_blueprints_added": 3,
-  "total_bank_size": 62,
+  "new_blueprints_added": 2,
+  "total_bank_size": 72,
   "unused_by_pillar": {
     "arbeitsplatz": 4,
     "familie_erbe": 20,
-    "ehe_verrat": 5,
-    "nachbarschaft_alltag": 0
+    "ehe_verrat": 4,
+    "nachbarschaft_alltag": 8
   },
   "top_added_samples": [
     {
-      "id": "scout_1797656478_0",
+      "id": "scout_1797742851_0",
       "pillar": "familie_erbe",
       "viral_score": 92,
-      "source_channel": "Hidden Family Revenge",
-      "source_views": 32581,
-      "conflict_motif": "Meine Eltern übertrugen das Familienhaus heimlich an meinen Bruder, während ich jahrelang für die Pflege zahlte – bis das Grundbuchamt eine historische Grundschuld offenbarte."
+      "source_channel": "Im Namen der Gerechtigkeit",
+      "source_views": 103000,
+      "conflict_motif": "Meine Stiefgeschwister erklärten mich nach dem Tod unseres Vaters für enterbt, doch sie wussten nichts von dem handschriftlichen Zusatz im alten Familien-Stammbuch."
     },
     {
-      "id": "scout_1797656478_1",
-      "pillar": "ehe_verrat",
-      "viral_score": 94,
-      "source_channel": "Die Rache im Verborgenen",
-      "source_views": 12172,
-      "conflict_motif": "Mein Mann wollte mich beim Notar mit einem lächerlichen Unterhalt abspeisen, weil er mich für naiv hielt – bis mein Anwalt den Gesellschaftsvertrag vorlegte."
-    },
-    {
-      "id": "scout_1797656478_2",
-      "pillar": "familie_erbe",
-      "viral_score": 90,
-      "source_channel": "Nếp Xưa Kể Chuyện ",
-      "source_views": 24262,
-      "conflict_motif": "Sollte an Weihnachten im Hotel übernachten, weil das Gästezimmer für den Lieblingssohn gebraucht wurde – bis die Handwerker am nächsten Morgen anrückten."
+      "id": "scout_1797742851_1",
+      "pillar": "nachbarschaft_alltag",
+      "viral_score": 88,
+      "source_channel": "DarkFluff",
+      "source_views": 52000,
+      "conflict_motif": "Mein neuer Nachbar wollte meinen alten Obstgarten als Privatparkplatz für seine Luxuskarossen nutzen und versuchte, mich mit Lärm und Druck zu vertreiben."
     }
   ]
 }

@@ -1162,5 +1162,49 @@
     "conflict_motif": "Unsere Nachbarn beschwerten sich permanent über den angeblichen Baulärm aus unserer Wohnung – bis sie erfuhren, dass wir längst ausgezogen waren.",
     "status": "new",
     "added_at": "2026-12-19T19:30:59.071826+00:00"
+  },
+  {
+    "id": "scout_1797742851_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Im Namen der Gerechtigkeit",
+    "source_video_id": "ViWYT3JvJFE",
+    "source_views": 103000,
+    "outlier_ratio": 4.29,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Ein notariell beglaubigter, aber unbekannter Zusatz zum Testament, der durch eine alte Geburtsurkunde erst rechtlich wirksam wurde.",
+    "plot_beats_5act": [
+      "Akt 1: Die Testamentseröffnung, bei der ich von meinen Stiefgeschwistern als 'mittellose Außenseiterin' öffentlich gedemütigt werde.",
+      "Akt 2: Die Geschwister räumen das elterliche Haus in München leer und behandeln mich, als hätte ich keinerlei Anspruch auf den Familienbesitz.",
+      "Akt 3: Ich entdecke in einem alten, versteckten Fach des Sekretärs meines Vaters ein Dokument, das eine bisher unbekannte Schenkungsauflage beweist.",
+      "Akt 4: Beim Notartermin präsentiere ich das Dokument, das die bisherige Erbverteilung sofort nichtig macht und die Geschwister zur Auszahlung zwingt.",
+      "Akt 5: Die Geschwister müssen ausziehen; ich behalte das Haus als Erinnerungsort und beende den Kontakt zu meiner toxischen Familie."
+    ],
+    "conflict_motif": "Meine Stiefgeschwister erklärten mich nach dem Tod unseres Vaters für enterbt, doch sie wussten nichts von dem handschriftlichen Zusatz im alten Familien-Stammbuch.",
+    "status": "new",
+    "added_at": "2026-12-20T05:00:51.348114+00:00"
+  },
+  {
+    "id": "scout_1797742851_1",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:en_story",
+    "source_channel": "DarkFluff",
+    "source_video_id": "YLWY54Vr-ys",
+    "source_views": 52000,
+    "outlier_ratio": 1.3,
+    "viral_score": 88,
+    "hook_archetype": "unpopular_quiet_choice",
+    "twist_mechanism": "Ein alter, im Grundbuch eingetragener 'Wegerechts-Ausschluss' und eine geschützte Biotop-Auflage der Stadtverwaltung.",
+    "plot_beats_5act": [
+      "Akt 1: Der arrogante Nachbar parkt demonstrativ auf meinem privaten Grundstück und lacht über meine höflichen Bitten, es zu unterlassen.",
+      "Akt 2: Er lässt ohne Erlaubnis einen Teil meiner alten Hecke entfernen, um mehr Platz für seine Autos zu schaffen, und droht mir mit rechtlichen Konsequenzen.",
+      "Akt 3: Ich recherchiere im städtischen Archiv und finde heraus, dass mein Garten als ökologisch wertvolles Privatbiotop unter Schutz steht.",
+      "Akt 4: Das Bauamt stellt eine sofortige Unterlassungsverfügung aus und verpflichtet ihn zur Renaturierung auf seine eigenen Kosten.",
+      "Akt 5: Der Nachbar muss den Garten wieder in den Ursprungszustand versetzen, während ich in aller Ruhe meinen Apfelbaum bewässere."
+    ],
+    "conflict_motif": "Mein neuer Nachbar wollte meinen alten Obstgarten als Privatparkplatz für seine Luxuskarossen nutzen und versuchte, mich mit Lärm und Druck zu vertreiben.",
+    "status": "new",
+    "added_at": "2026-12-20T05:00:51.348114+00:00"
   }
 ]

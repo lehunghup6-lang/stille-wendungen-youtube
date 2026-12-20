@@ -35,13 +35,22 @@
       "category": "complaint_audio",
       "text": "Was für eine grauenhafte Stimme. Kein Like und kein Abo für so einen Müll. Kanal sperren.",
       "published_at": "2026-12-19T17:14:58Z"
+    },
+    {
+      "comment_id": "UgznYXTAHdi3A5--HSl4AaABAg",
+      "video_id": "RjRdbXBtWuk",
+      "video_title": "Meine Geschwister planten Weihnachten ohne mich – bis der Notar anrief",
+      "author": "@DieStilleStaerke",
+      "category": "positive_story",
+      "text": "Als Clara in der versehentlich geöffneten Familiengruppe lesen musste, dass Markus und Sabine Heiligabend ohne sie planen und Oma Sophies Haus schon unter sich aufteilen wollten, ist mir richtig das Herz schwer geworden. Gerade weil sie sich jahrelang um ihre Großmutter gekümmert hat. Dass sie dann still an der alten Teetasse festhielt, statt ihnen hinterherzulaufen, fand ich sehr stark. Danke für",
+      "published_at": "2026-12-19T23:36:19Z"
     }
   ],
   "counts": {
     "plot_question": 1,
-    "positive_story": 1,
+    "positive_story": 2,
     "complaint_visual": 1,
     "complaint_audio": 1
   },
-  "updated_at": "2026-12-19T19:46:37.918459+00:00"
+  "updated_at": "2026-12-20T05:00:55.280717+00:00"
 }
