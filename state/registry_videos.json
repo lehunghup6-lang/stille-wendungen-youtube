@@ -1,5 +1,5 @@
 {
-  "episode_counter": 100,
+  "episode_counter": 103,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -666,6 +666,21 @@
       "views": 4,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "lg4PVKo8c2A",
+      "url": "https://www.youtube.com/watch?v=lg4PVKo8c2A",
+      "published_at": "2026-12-20T16:15:47.630940+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Sie lachten über meinen Auszug – bis ich die Anwältin anrief",
+      "thumbnail_hook_de": "SIE LACHTEN ÜBER MICH. ICH RIEF DIE ANWÄLTIN.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Am Abend vor unserem zehnten Hochzeitstag höre ich zufällig über die Babyphone-App, wie mein Partner und seine beste Freundin über meinen bevorstehenden Auszug lachen – ich packe nicht, sondern rufe meine Anwältin an.",
+      "duration_sec": 877.23,
+      "qc_score": 96,
+      "notify_subscribers": false
     }
   ]
 }

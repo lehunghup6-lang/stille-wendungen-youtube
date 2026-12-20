@@ -126,8 +126,10 @@
     "pillar": "ehe_verrat",
     "source": "vn_audio_motif",
     "conflict_motif": "Am Abend vor unserem zehnten Hochzeitstag höre ich zufällig über die Babyphone-App, wie mein Partner und seine beste Freundin über meinen bevorstehenden Auszug lachen – ich packe nicht, sondern rufe meine Anwältin an.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-20T16:15:47.631937+00:00",
+    "video_id": "lg4PVKo8c2A"
   },
   {
     "id": "seed_ehe_04",
