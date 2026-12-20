@@ -1208,8 +1208,10 @@
       "Akt 5: Der Nachbar muss den Garten wieder in den Ursprungszustand versetzen, während ich in aller Ruhe meinen Apfelbaum bewässere."
     ],
     "conflict_motif": "Mein neuer Nachbar wollte meinen alten Obstgarten als Privatparkplatz für seine Luxuskarossen nutzen und versuchte, mich mit Lärm und Druck zu vertreiben.",
-    "status": "new",
-    "added_at": "2026-12-20T05:00:51.348114+00:00"
+    "status": "published",
+    "added_at": "2026-12-20T05:00:51.348114+00:00",
+    "used_at": "2026-12-20T19:55:22.751663+00:00",
+    "video_id": "jV6w3-beYeU"
   },
   {
     "id": "scout_1797762744_0",

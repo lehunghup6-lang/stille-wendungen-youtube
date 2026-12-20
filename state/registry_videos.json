@@ -1,5 +1,5 @@
 {
-  "episode_counter": 103,
+  "episode_counter": 107,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -680,6 +680,21 @@
       "source_motif": "Am Abend vor unserem zehnten Hochzeitstag höre ich zufällig über die Babyphone-App, wie mein Partner und seine beste Freundin über meinen bevorstehenden Auszug lachen – ich packe nicht, sondern rufe meine Anwältin an.",
       "duration_sec": 877.23,
       "qc_score": 96,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "jV6w3-beYeU",
+      "url": "https://www.youtube.com/watch?v=jV6w3-beYeU",
+      "published_at": "2026-12-20T19:55:22.750197+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Mein Nachbar wollte meinen Garten als Parkplatz",
+      "thumbnail_hook_de": "ER WOLLTE MEINEN GARTEN. DANN KAM DAS AMT.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Mein neuer Nachbar wollte meinen alten Obstgarten als Privatparkplatz für seine Luxuskarossen nutzen und versuchte, mich mit Lärm und Druck zu vertreiben.",
+      "duration_sec": 1068.23,
+      "qc_score": 100,
       "notify_subscribers": false
     }
   ]
