@@ -24,8 +24,10 @@
     "pillar": "arbeitsplatz",
     "source": "vn_audio_motif",
     "conflict_motif": "Nach acht Jahren Überstunden werde ich wegen der Nichte des Chefs ohne Abfindung vor die Tür gesetzt – drei Wochen später ruft mich der größte Stammkunde an, der nur meinetwegen geblieben war.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-20T06:45:15.766684+00:00",
+    "video_id": "ST8OsIqoCwg"
   },
   {
     "id": "seed_arb_04",

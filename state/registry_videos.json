@@ -1,5 +1,5 @@
 {
-  "episode_counter": 99,
+  "episode_counter": 100,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -648,6 +648,21 @@
       "views": 7,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "ST8OsIqoCwg",
+      "url": "https://www.youtube.com/watch?v=ST8OsIqoCwg",
+      "published_at": "2026-12-20T06:45:15.765705+00:00",
+      "pillar": "arbeitsplatz",
+      "title_de": "Nach acht Jahren gefeuert – bis mein Ex-Chef plötzlich anrief",
+      "thumbnail_hook_de": "ER WARF MICH RAUS. DANN KLINGELTE ES.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Nach acht Jahren Überstunden werde ich wegen der Nichte des Chefs ohne Abfindung vor die Tür gesetzt – drei Wochen später ruft mich der größte Stammkunde an, der nur meinetwegen geblieben war.",
+      "duration_sec": 979.3,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
