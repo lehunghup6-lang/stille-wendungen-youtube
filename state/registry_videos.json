@@ -197,7 +197,7 @@
       "notify_subscribers": false,
       "views": 4,
       "likes": 1,
-      "comments": 2
+      "comments": 3
     },
     {
       "video_id": "yl4_XN1etWk",
@@ -645,7 +645,7 @@
       "duration_sec": 942.83,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 7,
+      "views": 9,
       "likes": 0,
       "comments": 1
     },
@@ -662,7 +662,10 @@
       "source_motif": "Nach acht Jahren Überstunden werde ich wegen der Nichte des Chefs ohne Abfindung vor die Tür gesetzt – drei Wochen später ruft mich der größte Stammkunde an, der nur meinetwegen geblieben war.",
       "duration_sec": 979.3,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 4,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }

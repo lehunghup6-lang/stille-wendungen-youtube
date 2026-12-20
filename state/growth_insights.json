@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-20T05:00:52.860535+00:00",
-  "total_videos": 36,
-  "total_views": 1179,
+  "updated_at": "2026-12-20T10:32:25.327411+00:00",
+  "total_videos": 37,
+  "total_views": 1185,
   "by_pillar": [
     {
       "key": "familie_erbe",
       "count": 7,
-      "avg_composite": 221.4
+      "avg_composite": 230.0
     },
     {
       "key": "ehe_verrat",
@@ -16,24 +16,24 @@
     {
       "key": "nachbarschaft_alltag",
       "count": 12,
-      "avg_composite": 152.8
+      "avg_composite": 153.0
     },
     {
       "key": "arbeitsplatz",
-      "count": 7,
-      "avg_composite": 132.4
+      "count": 8,
+      "avg_composite": 130.1
     }
   ],
   "by_thumbnail_style": [
     {
       "key": "magazine_left",
-      "count": 7,
-      "avg_composite": 188.8
+      "count": 8,
+      "avg_composite": 186.9
     },
     {
       "key": "clean_duo",
       "count": 9,
-      "avg_composite": 175.2
+      "avg_composite": 175.4
     },
     {
       "key": "vox_highlight",
@@ -48,14 +48,14 @@
   ],
   "by_art_style": [
     {
-      "key": "film_35mm",
-      "count": 6,
-      "avg_composite": 185.9
-    },
-    {
       "key": "watercolor_ink",
       "count": 9,
-      "avg_composite": 182.4
+      "avg_composite": 189.3
+    },
+    {
+      "key": "film_35mm",
+      "count": 7,
+      "avg_composite": 175.6
     },
     {
       "key": "oil_european",
@@ -72,12 +72,12 @@
     {
       "key": "de_seraphina_warm",
       "count": 15,
-      "avg_composite": 177.6
+      "avg_composite": 181.7
     },
     {
       "key": "de_katja_intimate",
-      "count": 11,
-      "avg_composite": 167.8
+      "count": 12,
+      "avg_composite": 163.3
     },
     {
       "key": "de_conrad_story",

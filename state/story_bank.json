@@ -1208,5 +1208,27 @@
     "conflict_motif": "Mein neuer Nachbar wollte meinen alten Obstgarten als Privatparkplatz für seine Luxuskarossen nutzen und versuchte, mich mit Lärm und Druck zu vertreiben.",
     "status": "new",
     "added_at": "2026-12-20T05:00:51.348114+00:00"
+  },
+  {
+    "id": "scout_1797762744_0",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Erfolgsfuchs",
+    "source_video_id": "LDZZkuBwqso",
+    "source_views": 47503,
+    "outlier_ratio": 31.67,
+    "viral_score": 92,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Der vermeintlich entlassene Angestellte besitzt durch eine vergessene Alt-Regelung die entscheidenden Sperrminoritätsrechte der GmbH.",
+    "plot_beats_5act": [
+      "Akt 1: Die öffentliche Entlassung und Demütigung im Konferenzraum durch den arroganten Jung-Manager.",
+      "Akt 2: Die arrogante Weigerung der Geschäftsführung, auch nur über eine faire Abfindung zu sprechen.",
+      "Akt 3: Das Suchen im heimischen Aktenkoffer und das Finden der notariellen Zusatzvereinbarung aus dem Jahr 2005.",
+      "Akt 4: Das plötzliche Erscheinen im Aufsichtsrat und die rechtliche Blockade aller Firmenentscheidungen des neuen Chefs.",
+      "Akt 5: Die Genugtuung, als der Geschäftsführer kleinbeigeben muss und der Erzähler auf seine Weise für Ordnung sorgt."
+    ],
+    "conflict_motif": "Nach zwanzig treuen Jahren in einem Traditionsbetrieb in Frankfurt erklärt mich mein neuer Chef vor versammelter Mannschaft zum nutzlosen Auslaufmodell – bis mein Anwalt den alten Gesellschaftervertrag vorlegt.",
+    "status": "new",
+    "added_at": "2026-12-20T10:32:24.492035+00:00"
   }
 ]

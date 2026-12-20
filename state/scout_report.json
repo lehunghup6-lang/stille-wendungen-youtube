@@ -1,11 +1,11 @@
 {
-  "run_at_utc": "2026-12-20T05:00:51.469044+00:00",
+  "run_at_utc": "2026-12-20T10:32:24.588245+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 10,
+  "unique_outliers_found": 137,
   "captions_mined": 0,
-  "new_blueprints_added": 2,
-  "total_bank_size": 72,
+  "new_blueprints_added": 1,
+  "total_bank_size": 73,
   "unused_by_pillar": {
     "arbeitsplatz": 4,
     "familie_erbe": 20,
@@ -14,20 +14,12 @@
   },
   "top_added_samples": [
     {
-      "id": "scout_1797742851_0",
-      "pillar": "familie_erbe",
+      "id": "scout_1797762744_0",
+      "pillar": "arbeitsplatz",
       "viral_score": 92,
-      "source_channel": "Im Namen der Gerechtigkeit",
-      "source_views": 103000,
-      "conflict_motif": "Meine Stiefgeschwister erklärten mich nach dem Tod unseres Vaters für enterbt, doch sie wussten nichts von dem handschriftlichen Zusatz im alten Familien-Stammbuch."
-    },
-    {
-      "id": "scout_1797742851_1",
-      "pillar": "nachbarschaft_alltag",
-      "viral_score": 88,
-      "source_channel": "DarkFluff",
-      "source_views": 52000,
-      "conflict_motif": "Mein neuer Nachbar wollte meinen alten Obstgarten als Privatparkplatz für seine Luxuskarossen nutzen und versuchte, mich mit Lärm und Druck zu vertreiben."
+      "source_channel": "Erfolgsfuchs",
+      "source_views": 47503,
+      "conflict_motif": "Nach zwanzig treuen Jahren in einem Traditionsbetrieb in Frankfurt erklärt mich mein neuer Chef vor versammelter Mannschaft zum nutzlosen Auslaufmodell – bis mein Anwalt den alten Gesellschaftervertrag vorlegt."
     }
   ]
 }
