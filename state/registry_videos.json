@@ -1,5 +1,5 @@
 {
-  "episode_counter": 112,
+  "episode_counter": 116,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -730,6 +730,21 @@
       "voice_cast": "de_katja_intimate",
       "source_motif": "Die Familie meines Verlobten schickt mir vor der Hochzeit einen demütigenden Ehevertrag – sie ahnen nicht, dass ich selbst die stille Teilhaberin des Unternehmens bin, das ihnen ihren Kredit gewährt hat.",
       "duration_sec": 787.17,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "X9sR7G2dxoI",
+      "url": "https://www.youtube.com/watch?v=X9sR7G2dxoI",
+      "published_at": "2026-12-21T19:44:32.293827+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Die Nachbarn wollten meinen Balkon abreißen: Das Dokument rettete mich",
+      "thumbnail_hook_de": "SIE WOLLTEN ALLES WEG. DA KAM DIE MAPPE.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Die Eigentümergemeinschaft wollte meinen Balkon im Münchner Vorort verbieten – bis ich die historische Baugenehmigung von 1920 vorlegte.",
+      "duration_sec": 778.9,
       "qc_score": 100,
       "notify_subscribers": false
     }
