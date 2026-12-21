@@ -1234,5 +1234,49 @@
     "conflict_motif": "Nach zwanzig treuen Jahren in einem Traditionsbetrieb in Frankfurt erklärt mich mein neuer Chef vor versammelter Mannschaft zum nutzlosen Auslaufmodell – bis mein Anwalt den alten Gesellschaftervertrag vorlegt.",
     "status": "new",
     "added_at": "2026-12-20T10:32:24.492035+00:00"
+  },
+  {
+    "id": "scout_1797829291_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Die Rache im Verborgenen",
+    "source_video_id": "stZV7z4SUUA",
+    "source_views": 14335,
+    "outlier_ratio": 6.51,
+    "viral_score": 92,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Die Vorlage des echten Grundbuchauszugs und der Schuldtilgungsurkunde durch die langjährige Hausverwalterin am selben Abend.",
+    "plot_beats_5act": [
+      "Akt 1: Das herablassende Sommerfest und die Zuweisung des isolierten Platzes an der Terrassentür (Cold Open).",
+      "Akt 2: Die offizielle Verkündung des Vaters, dass ich als angeblich brotlose Künstlerin enterbt werde.",
+      "Akt 3: Das Herausholen des echten, beim Amtsgericht hinterlegten Grundbuchauszugs aus meiner Tasche.",
+      "Akt 4: Die Verlesung der Eigentumsverhältnisse und die plötzliche Panik der Familie.",
+      "Akt 5: Das Verlassen des Anwesens und der Blick auf einen Neuanfang ohne toxische familiäre Verpflichtungen."
+    ],
+    "conflict_motif": "Beim Sommerfest auf dem Anwesen meiner Eltern in Hamburg wurde mir am Katzentisch nur Leitungswasser serviert, während meine Geschwister das Erbe aufteilten. Sie ahnten nicht, dass das gesamte Anwesen auf meinen Namen läuft.",
+    "status": "new",
+    "added_at": "2026-12-21T05:01:31.273845+00:00"
+  },
+  {
+    "id": "scout_1797829291_1",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Die Rache im Verborgenen",
+    "source_video_id": "Gs3cpFwX5WM",
+    "source_views": 9695,
+    "outlier_ratio": 4.4,
+    "viral_score": 90,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Vorspielen der Tonaufnahme des Notar-Vorgesprächs, in dem Betrug und vorsätzliche Täuschung offen besprochen wurden.",
+    "plot_beats_5act": [
+      "Akt 1: Die Unterzeichnungspresse im Konferenzraum und die abfälligen Bemerkungen meiner Schwiegereltern (Cold Open).",
+      "Akt 2: Der Druck meines Schwiegervaters, sofort und ohne Prüfung der Bilanzen zu unterschreiben.",
+      "Akt 3: Das Abspielen der Sprachnachricht über den Bluetooth-Lautsprecher des Notars.",
+      "Akt 4: Das plötzliche Erblassen des Anwalts der Gegenseite und der Rückzug des Vertretungsvertrags.",
+      "Akt 5: Die rechtliche Absicherung meiner Position und die endgültige Distanzierung von der Familie."
+    ],
+    "conflict_motif": "Meine Schwiegereltern in München hielten mich für eine naive Hausfrau und verlangten beim Notar, dass ich auf meinen Firmenanteil verzichte. Doch sie wussten nicht, dass ich das Gespräch im Flur komplett aufzeichnete.",
+    "status": "new",
+    "added_at": "2026-12-21T05:01:31.273845+00:00"
   }
 ]
