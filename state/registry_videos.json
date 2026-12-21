@@ -1,5 +1,5 @@
 {
-  "episode_counter": 109,
+  "episode_counter": 112,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -715,6 +715,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Meine Schwiegereltern in Hamburg wollten mein rechtmäßig geerbtes Haus unter dem Vorwand unklarer Einkünfte einziehen – bis der Notar die Original-Schenkungsurkunde von 1995 vorlegte.",
       "duration_sec": 932.43,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "4fUC0qGPn28",
+      "url": "https://www.youtube.com/watch?v=4fUC0qGPn28",
+      "published_at": "2026-12-21T16:26:55.054392+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Sie legten mir den Ehevertrag vor – bis sie meinen Firmenanteil erfuhren",
+      "thumbnail_hook_de": "SIE WOLLTEN MICH RUINIEREN. DANN KAM DER ANRUF.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Die Familie meines Verlobten schickt mir vor der Hochzeit einen demütigenden Ehevertrag – sie ahnen nicht, dass ich selbst die stille Teilhaberin des Unternehmens bin, das ihnen ihren Kredit gewährt hat.",
+      "duration_sec": 787.17,
       "qc_score": 100,
       "notify_subscribers": false
     }
