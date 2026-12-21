@@ -1,5 +1,5 @@
 {
-  "episode_counter": 107,
+  "episode_counter": 109,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -702,6 +702,21 @@
       "views": 1,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "vUf-YkQOYiI",
+      "url": "https://www.youtube.com/watch?v=vUf-YkQOYiI",
+      "published_at": "2026-12-21T11:17:16.121086+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Schwiegereltern wollten mein Haus – bis der Notar die Urkunde auspackte",
+      "thumbnail_hook_de": "SIE WOLLTEN ALLES. DER NOTAR SCHWIEG.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Meine Schwiegereltern in Hamburg wollten mein rechtmäßig geerbtes Haus unter dem Vorwand unklarer Einkünfte einziehen – bis der Notar die Original-Schenkungsurkunde von 1995 vorlegte.",
+      "duration_sec": 932.43,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
