@@ -1,5 +1,5 @@
 {
-  "episode_counter": 120,
+  "episode_counter": 124,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -784,6 +784,21 @@
       "voice_cast": "de_katja_intimate",
       "source_motif": "Mein Mann wollte mich nach zwanzig Jahren Ehe heimlich für seine frühere Jugendliebe aus unserem gemeinsamen Haus in Salzburg drängen – bis ich ihm beim Notartermin die Scheidungsurkunde samt Beweisen vorlegte.",
       "duration_sec": 841.8,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "AM22JeIruuc",
+      "url": "https://www.youtube.com/watch?v=AM22JeIruuc",
+      "published_at": "2026-12-22T19:48:36.428973+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Mein Nachbar stellte nachts seinen Müll vor meine Tür – bis das Gutachten sprach",
+      "thumbnail_hook_de": "ER LACHTE ÜBER MICH. DANN KAM DAS PROTOKOLL.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Jeden Morgen stellte der Obermieter seinen lauten Müll in unseren Hausflur, bis die Protokolle der Lärmschutzfirma vorlagen.",
+      "duration_sec": 897.7,
       "qc_score": 100,
       "notify_subscribers": false
     }
