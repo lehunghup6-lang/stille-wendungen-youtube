@@ -88,8 +88,8 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # [DISABLED] TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          # [DISABLED] TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           STORY_WARMUP_STAGE: ${{ vars.STORY_WARMUP_STAGE || 'warmup1' }}
           STORY_START_DATE_UTC: ${{ vars.STORY_START_DATE_UTC || '' }}
           STORY_NOTIFY_SUBSCRIBERS: ${{ vars.STORY_NOTIFY_SUBSCRIBERS || '0' }}
