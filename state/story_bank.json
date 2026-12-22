@@ -1284,5 +1284,71 @@
     "conflict_motif": "Meine Schwiegereltern in München hielten mich für eine naive Hausfrau und verlangten beim Notar, dass ich auf meinen Firmenanteil verzichte. Doch sie wussten nicht, dass ich das Gespräch im Flur komplett aufzeichnete.",
     "status": "new",
     "added_at": "2026-12-21T05:01:31.273845+00:00"
+  },
+  {
+    "id": "scout_1797915695_0",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Kể Chuyện Làng Xưa",
+    "source_video_id": "oc46lpqjecA",
+    "source_views": 13722,
+    "outlier_ratio": 9.15,
+    "viral_score": 92,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Die heimlich abgefangene Kontovollmacht und der handgeschriebene Schuldschein des Ehemanns an die Geliebte.",
+    "plot_beats_5act": [
+      "Akt 1: Die vermeintlich harmlose Bitte des Ehemanns, vorübergehend allein im Grundbuch zu stehen.",
+      "Akt 2: Heimliche Treffen und kühle Distanz im Alltag, während ich im Hintergrund die Bankunterlagen prüfe.",
+      "Akt 3: Das zufällige Abhören eines Telefonats über den geplanten Auszug auf dem Balkon.",
+      "Akt 4: Der gemeinsame Termin beim Notar, bei dem statt der Umschreibung die Scheidung und die Übertragung auf mich verkündet werden.",
+      "Akt 5: Die schockierte Gesichtsfarbe des Ex-Mannes und mein ruhiger Neuanfang in einer neuen Wohnung."
+    ],
+    "conflict_motif": "Mein Mann wollte mich nach zwanzig Jahren Ehe heimlich für seine frühere Jugendliebe aus unserem gemeinsamen Haus in Salzburg drängen – bis ich ihm beim Notartermin die Scheidungsurkunde samt Beweisen vorlegte.",
+    "status": "new",
+    "added_at": "2026-12-22T05:01:35.059378+00:00"
+  },
+  {
+    "id": "scout_1797915695_1",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Zweites Versprechen Films",
+    "source_video_id": "IjZthttMsxw",
+    "source_views": 158562,
+    "outlier_ratio": 4.87,
+    "viral_score": 90,
+    "hook_archetype": "countdown_to_notary",
+    "twist_mechanism": "Der historische Grundbucheintrag und das alte, gültige Testament des Großvaters.",
+    "plot_beats_5act": [
+      "Akt 1: Der Einzug ins Pflegeheim und die demonstrative Gleichgültigkeit meiner erwachsenen Kinder.",
+      "Akt 2: Der Versuch, mein Haus hinter meinem Rücken an einen Immobilienmakler in München zu verschachern.",
+      "Akt 3: Der Anruf beim Notar meines Vertrauens und das Vorholen der echten Eigentumsurkunde aus dem Koffer.",
+      "Akt 4: Das plötzliche Erscheinen der Kinder beim Notar mit den vermeintlichen Vollmachten – und die eiskalte Absage.",
+      "Akt 5: Mein Auszug in eine schöne Seniorenwohnung und der vollständige Kontaktabbruch zu den undankbaren Erben."
+    ],
+    "conflict_motif": "Meine Kinder wollten mich mit dem Argument der Altersdemenz ins Heim abschieben und das Haus verkaufen – doch sie wussten nicht, dass das Grundstück seit Generationen auf meinen Namen als Alleineigentum eingetragen ist.",
+    "status": "new",
+    "added_at": "2026-12-22T05:01:35.059378+00:00"
+  },
+  {
+    "id": "scout_1797915695_2",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Nếp Xưa Kể Chuyện ",
+    "source_video_id": "Nem_l3HnK5Y",
+    "source_views": 16612,
+    "outlier_ratio": 4.51,
+    "viral_score": 88,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Die originale Überweisungshistorie von meinem privaten Unternehmenskonto, die mich als alleinige Geldgeberin ausweist.",
+    "plot_beats_5act": [
+      "Akt 1: Die rosarote Euphorie um das Traumhaus und das drängelnde Verhalten meines Mannes.",
+      "Akt 2: Der Vorwurf beim Notar, dass ich ohnehin keine geschäftlichen Rechte an der Immobilie besitzen dürfe.",
+      "Akt 3: Das kühle Lächeln der Schwägerin, die sich bereits als rechtmäßige Besitzerin sieht.",
+      "Akt 4: Das Herausholen des echten Kontoauszugs und das demonstrative Zerreißen des manipulierten Vertrags.",
+      "Akt 5: Der rechtliche Alleinerwerb auf meinen Namen und der Rückzug meines beschämten Mannes."
+    ],
+    "conflict_motif": "Ich steuerte das gesamte Ersparte für das neue Familienhaus in Dresden bei, doch im Notarvertrag sollte plötzlich nur meine Schwägerin stehen – bis ich den Vertrag vor versammelter Mannschaft zerriss.",
+    "status": "new",
+    "added_at": "2026-12-22T05:01:35.059378+00:00"
   }
 ]

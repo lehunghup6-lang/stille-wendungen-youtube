@@ -1,33 +1,41 @@
 {
-  "run_at_utc": "2026-12-21T05:01:31.420558+00:00",
+  "run_at_utc": "2026-12-22T05:01:35.355458+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 33,
+  "unique_outliers_found": 114,
   "captions_mined": 0,
-  "new_blueprints_added": 2,
-  "total_bank_size": 75,
+  "new_blueprints_added": 3,
+  "total_bank_size": 78,
   "unused_by_pillar": {
     "arbeitsplatz": 4,
-    "familie_erbe": 22,
+    "familie_erbe": 23,
     "ehe_verrat": 3,
-    "nachbarschaft_alltag": 7
+    "nachbarschaft_alltag": 6
   },
   "top_added_samples": [
     {
-      "id": "scout_1797829291_0",
-      "pillar": "familie_erbe",
+      "id": "scout_1797915695_0",
+      "pillar": "ehe_verrat",
       "viral_score": 92,
-      "source_channel": "Die Rache im Verborgenen",
-      "source_views": 14335,
-      "conflict_motif": "Beim Sommerfest auf dem Anwesen meiner Eltern in Hamburg wurde mir am Katzentisch nur Leitungswasser serviert, während meine Geschwister das Erbe aufteilten. Sie ahnten nicht, dass das gesamte Anwesen auf meinen Namen läuft."
+      "source_channel": "Kể Chuyện Làng Xưa",
+      "source_views": 13722,
+      "conflict_motif": "Mein Mann wollte mich nach zwanzig Jahren Ehe heimlich für seine frühere Jugendliebe aus unserem gemeinsamen Haus in Salzburg drängen – bis ich ihm beim Notartermin die Scheidungsurkunde samt Beweisen vorlegte."
     },
     {
-      "id": "scout_1797829291_1",
+      "id": "scout_1797915695_1",
       "pillar": "familie_erbe",
       "viral_score": 90,
-      "source_channel": "Die Rache im Verborgenen",
-      "source_views": 9695,
-      "conflict_motif": "Meine Schwiegereltern in München hielten mich für eine naive Hausfrau und verlangten beim Notar, dass ich auf meinen Firmenanteil verzichte. Doch sie wussten nicht, dass ich das Gespräch im Flur komplett aufzeichnete."
+      "source_channel": "Zweites Versprechen Films",
+      "source_views": 158562,
+      "conflict_motif": "Meine Kinder wollten mich mit dem Argument der Altersdemenz ins Heim abschieben und das Haus verkaufen – doch sie wussten nicht, dass das Grundstück seit Generationen auf meinen Namen als Alleineigentum eingetragen ist."
+    },
+    {
+      "id": "scout_1797915695_2",
+      "pillar": "familie_erbe",
+      "viral_score": 88,
+      "source_channel": "Nếp Xưa Kể Chuyện ",
+      "source_views": 16612,
+      "conflict_motif": "Ich steuerte das gesamte Ersparte für das neue Familienhaus in Dresden bei, doch im Notarvertrag sollte plötzlich nur meine Schwägerin stehen – bis ich den Vertrag vor versammelter Mannschaft zerriss."
     }
   ]
 }
