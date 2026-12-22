@@ -1,5 +1,5 @@
 {
-  "episode_counter": 117,
+  "episode_counter": 120,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -769,6 +769,21 @@
       "voice_cast": "de_florian_deep",
       "source_motif": "Nach zwanzig treuen Jahren in einem Traditionsbetrieb in Frankfurt erklärt mich mein neuer Chef vor versammelter Mannschaft zum nutzlosen Auslaufmodell – bis mein Anwalt den alten Gesellschaftervertrag vorlegt.",
       "duration_sec": 906.07,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "94gXh1FYK_Q",
+      "url": "https://www.youtube.com/watch?v=94gXh1FYK_Q",
+      "published_at": "2026-12-22T16:23:51.473959+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Mein Mann wollte mich aus unserem Haus drängen – bis der Notar sprach",
+      "thumbnail_hook_de": "ER WOLLTE MICH RAUSWERFEN. BIS DER NOTAR KAM.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Mein Mann wollte mich nach zwanzig Jahren Ehe heimlich für seine frühere Jugendliebe aus unserem gemeinsamen Haus in Salzburg drängen – bis ich ihm beim Notartermin die Scheidungsurkunde samt Beweisen vorlegte.",
+      "duration_sec": 841.8,
       "qc_score": 100,
       "notify_subscribers": false
     }
