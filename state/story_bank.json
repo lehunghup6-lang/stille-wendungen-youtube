@@ -1356,5 +1356,27 @@
     "conflict_motif": "Ich steuerte das gesamte Ersparte für das neue Familienhaus in Dresden bei, doch im Notarvertrag sollte plötzlich nur meine Schwägerin stehen – bis ich den Vertrag vor versammelter Mannschaft zerriss.",
     "status": "new",
     "added_at": "2026-12-22T05:01:35.059378+00:00"
+  },
+  {
+    "id": "scout_1798002053_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Mưa Hạ Audio",
+    "source_video_id": "WZbX4RxibPo",
+    "source_views": 45000,
+    "outlier_ratio": 5.11,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Ein unwiderlegbarer, handschriftlicher Schenkungsvertrag aus dem Jahr 2012, beglaubigt durch den damaligen Notar, der die Alleinerbschaft des strittigen Objekts beweist.",
+    "plot_beats_5act": [
+      "Akt 1: Das Treffen im Münchner Notariat, bei dem meine Geschwister mich mit einer minimalen Auszahlung abspeisen wollen.",
+      "Akt 2: Die herablassende Überheblichkeit meiner Schwester und ihres Anwalts, die mich für unwissend halten.",
+      "Akt 3: Die Fahrt zur Hausbank und das Öffnen des alten Tresors, in dem der echte Originalvertrag lagert.",
+      "Akt 4: Die Rückkehr in den Verhandlungsraum und die wortlose Übergabe des Dokuments an den fassungslosen Notar.",
+      "Akt 5: Der geplatzte Vertrag, der Auszug meiner Familie aus dem umstrittenen Haus und meine neue Unabhängigkeit."
+    ],
+    "conflict_motif": "Meine Familie wollte mich nach dem Tod unseres Vaters mit einer lächerlichen Abfindung aus dem gemeinsamen Immobilienbesitz drängen, bis ich den alten Grundbuchauszug im Bankschließfach vorlegte.",
+    "status": "new",
+    "added_at": "2026-12-23T05:00:53.122518+00:00"
   }
 ]

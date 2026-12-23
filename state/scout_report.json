@@ -1,41 +1,25 @@
 {
-  "run_at_utc": "2026-12-22T05:01:35.355458+00:00",
+  "run_at_utc": "2026-12-23T05:00:53.182907+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 114,
+  "unique_outliers_found": 47,
   "captions_mined": 0,
-  "new_blueprints_added": 3,
-  "total_bank_size": 78,
+  "new_blueprints_added": 1,
+  "total_bank_size": 79,
   "unused_by_pillar": {
-    "arbeitsplatz": 4,
-    "familie_erbe": 23,
-    "ehe_verrat": 3,
-    "nachbarschaft_alltag": 6
+    "arbeitsplatz": 3,
+    "familie_erbe": 24,
+    "ehe_verrat": 2,
+    "nachbarschaft_alltag": 5
   },
   "top_added_samples": [
     {
-      "id": "scout_1797915695_0",
-      "pillar": "ehe_verrat",
+      "id": "scout_1798002053_0",
+      "pillar": "familie_erbe",
       "viral_score": 92,
-      "source_channel": "Kể Chuyện Làng Xưa",
-      "source_views": 13722,
-      "conflict_motif": "Mein Mann wollte mich nach zwanzig Jahren Ehe heimlich für seine frühere Jugendliebe aus unserem gemeinsamen Haus in Salzburg drängen – bis ich ihm beim Notartermin die Scheidungsurkunde samt Beweisen vorlegte."
-    },
-    {
-      "id": "scout_1797915695_1",
-      "pillar": "familie_erbe",
-      "viral_score": 90,
-      "source_channel": "Zweites Versprechen Films",
-      "source_views": 158562,
-      "conflict_motif": "Meine Kinder wollten mich mit dem Argument der Altersdemenz ins Heim abschieben und das Haus verkaufen – doch sie wussten nicht, dass das Grundstück seit Generationen auf meinen Namen als Alleineigentum eingetragen ist."
-    },
-    {
-      "id": "scout_1797915695_2",
-      "pillar": "familie_erbe",
-      "viral_score": 88,
-      "source_channel": "Nếp Xưa Kể Chuyện ",
-      "source_views": 16612,
-      "conflict_motif": "Ich steuerte das gesamte Ersparte für das neue Familienhaus in Dresden bei, doch im Notarvertrag sollte plötzlich nur meine Schwägerin stehen – bis ich den Vertrag vor versammelter Mannschaft zerriss."
+      "source_channel": "Mưa Hạ Audio",
+      "source_views": 45000,
+      "conflict_motif": "Meine Familie wollte mich nach dem Tod unseres Vaters mit einer lächerlichen Abfindung aus dem gemeinsamen Immobilienbesitz drängen, bis ich den alten Grundbuchauszug im Bankschließfach vorlegte."
     }
   ]
 }
