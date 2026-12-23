@@ -1142,8 +1142,10 @@
     "pillar": "nachbarschaft_alltag",
     "source": "weekly_radar_transcreated",
     "conflict_motif": "Die Hausverwaltung wollte mir die Untervermietung unseres Hobbyraums untersagen – bis das deutsche Mietrecht das Gegenteil bewies.",
-    "status": "new",
-    "added_at": "2026-12-19T19:30:59.071826+00:00"
+    "status": "published",
+    "added_at": "2026-12-19T19:30:59.071826+00:00",
+    "used_at": "2026-12-23T19:47:45.188516+00:00",
+    "video_id": "LuguH61fc_g"
   },
   {
     "id": "radar_1797708659_4",

@@ -1,5 +1,5 @@
 {
-  "episode_counter": 129,
+  "episode_counter": 133,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -838,6 +838,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Fünf Jahre lang bezahle ich still alle Rechnungen, während mein Mann behauptet, er sei kurz vor der Insolvenz – ein versehentlich geöffneter Reisebeleg aus Zürich enthüllt sein Doppelleben.",
       "duration_sec": 1027.47,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "LuguH61fc_g",
+      "url": "https://www.youtube.com/watch?v=LuguH61fc_g",
+      "published_at": "2026-12-23T19:47:45.187141+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Hausverwaltung drohte mir mit Rauswurf: Dann schlug mein Anwalt zu",
+      "thumbnail_hook_de": "SIE WOLLTEN MICH RAUSWERFEN. DANN KAM DER BRIEFE",
+      "art_style": "oil_european",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Die Hausverwaltung wollte mir die Untervermietung unseres Hobbyraums untersagen – bis das deutsche Mietrecht das Gegenteil bewies.",
+      "duration_sec": 925.3,
       "qc_score": 100,
       "notify_subscribers": false
     }
