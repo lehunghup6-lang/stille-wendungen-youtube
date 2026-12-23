@@ -146,8 +146,10 @@
     "pillar": "ehe_verrat",
     "source": "vn_audio_motif",
     "conflict_motif": "Fünf Jahre lang bezahle ich still alle Rechnungen, während mein Mann behauptet, er sei kurz vor der Insolvenz – ein versehentlich geöffneter Reisebeleg aus Zürich enthüllt sein Doppelleben.",
-    "status": "new",
-    "added_at": "2026-12-06T04:33:32.985700+00:00"
+    "status": "published",
+    "added_at": "2026-12-06T04:33:32.985700+00:00",
+    "used_at": "2026-12-23T16:18:42.519733+00:00",
+    "video_id": "mCSkQ_U1YR8"
   },
   {
     "id": "seed_ehe_06",
