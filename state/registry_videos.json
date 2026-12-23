@@ -1,5 +1,5 @@
 {
-  "episode_counter": 124,
+  "episode_counter": 126,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -810,6 +810,21 @@
       "views": 10,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "io4XAOdjcKY",
+      "url": "https://www.youtube.com/watch?v=io4XAOdjcKY",
+      "published_at": "2026-12-23T11:18:22.700392+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Sie nannten mich eine mittellose Fremde – bis ich das Stammbuch fand",
+      "thumbnail_hook_de": "SIE LACHTEN ÜBER MICH. DANN SPRACH DAS DOKUMENT.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Meine Stiefgeschwister erklärten mich nach dem Tod unseres Vaters für enterbt, doch sie wussten nichts von dem handschriftlichen Zusatz im alten Familien-Stammbuch.",
+      "duration_sec": 987.53,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
