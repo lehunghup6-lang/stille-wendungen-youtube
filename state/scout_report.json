@@ -1,25 +1,49 @@
 {
-  "run_at_utc": "2026-12-23T05:00:53.182907+00:00",
+  "run_at_utc": "2026-12-24T05:00:57.496767+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 47,
+  "unique_outliers_found": 5,
   "captions_mined": 0,
-  "new_blueprints_added": 1,
-  "total_bank_size": 79,
+  "new_blueprints_added": 4,
+  "total_bank_size": 83,
   "unused_by_pillar": {
-    "arbeitsplatz": 3,
+    "arbeitsplatz": 4,
     "familie_erbe": 24,
-    "ehe_verrat": 2,
-    "nachbarschaft_alltag": 5
+    "ehe_verrat": 3,
+    "nachbarschaft_alltag": 4
   },
   "top_added_samples": [
     {
-      "id": "scout_1798002053_0",
-      "pillar": "familie_erbe",
+      "id": "scout_1798088457_0",
+      "pillar": "ehe_verrat",
       "viral_score": 92,
-      "source_channel": "Mưa Hạ Audio",
-      "source_views": 45000,
-      "conflict_motif": "Meine Familie wollte mich nach dem Tod unseres Vaters mit einer lächerlichen Abfindung aus dem gemeinsamen Immobilienbesitz drängen, bis ich den alten Grundbuchauszug im Bankschließfach vorlegte."
+      "source_channel": "Seidenstimme",
+      "source_views": 58000,
+      "conflict_motif": "Mein Mann forderte, dass ich in unserem Haus eine Smart-Home-Kamera im Flur installiere, um angeblich unsere Pakete zu schützen – vier Tage später hörte ich über die App, wie er mit seiner neuen Partnerin meine Entlassung und unseren Auszug plante."
+    },
+    {
+      "id": "scout_1798088457_1",
+      "pillar": "familie_erbe",
+      "viral_score": 90,
+      "source_channel": "Seidenstimme",
+      "source_views": 58000,
+      "conflict_motif": "Beim Notartermin in München erfuhr ich, dass meine Eltern mir nach dem Tod keinen Cent hinterlassen hatten, während mein goldgieriger Cousin die gesamte Immobilie erben sollte – bis ich die handschriftliche Ergänzung aus dem Jahr 2021 vorlegte."
+    },
+    {
+      "id": "scout_1798088457_2",
+      "pillar": "ehe_verrat",
+      "viral_score": 88,
+      "source_channel": "Seidenstimme",
+      "source_views": 55000,
+      "conflict_motif": "Als einfache Floristin wurde ich in eine angesehene Zürcher Hoteliersfamilie eingeheiratet, doch schon in der Hochzeitsnacht erklärte man mir beim Empfang, ich sei nur eine Statistin für die Presse – bis mein Anwalt den Heiratsvertrag korrigierte."
+    },
+    {
+      "id": "scout_1798088457_3",
+      "pillar": "arbeitsplatz",
+      "viral_score": 91,
+      "source_channel": "Seidenstimme",
+      "source_views": 48000,
+      "conflict_motif": "Jahrelang wurde ich von der gesamten Chefetage unseres Wiener Traditionshauses als unfähiger Versager verlacht – bis der Hauptinvestor und Vater unserer wichtigsten Kundin mich persönlich als den wahren Retter des Unternehmens identifizierte."
     }
   ]
 }

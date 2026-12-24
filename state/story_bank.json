@@ -1384,5 +1384,93 @@
     "conflict_motif": "Meine Familie wollte mich nach dem Tod unseres Vaters mit einer lächerlichen Abfindung aus dem gemeinsamen Immobilienbesitz drängen, bis ich den alten Grundbuchauszug im Bankschließfach vorlegte.",
     "status": "new",
     "added_at": "2026-12-23T05:00:53.122518+00:00"
+  },
+  {
+    "id": "scout_1798088457_0",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Seidenstimme",
+    "source_video_id": "eEes6FYbFqc",
+    "source_views": 58000,
+    "outlier_ratio": 2.52,
+    "viral_score": 92,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Gesicherte Cloud-Audioaufnahmen des Verrats und der Nachweis, dass das gemeinsame Haus ausschließlich über mein privates Erbe finanziert wurde.",
+    "plot_beats_5act": [
+      "Akt 1: Die vermeintlich fürsorgliche Bitte meines Mannes um die Kamerainstallation im Eingangsbereich unseres Hauses in Hamburg-Blankenese.",
+      "Akt 2: Die schleichende Entfremdung und die kalte Arroganz, mit der er mich im Alltag immer weiter herabsetzt.",
+      "Akt 3: Der Moment, in dem die Push-Nachricht der App auf meinem Handy aufleuchtet und ich das Gespräch über meinen geplanten Rauswurf live miterlebe.",
+      "Akt 4: Das gemeinsame Treffen mit seinem Anwalt, bei dem ich seelenruhig die Tonaufnahme abspiele und den Grundbuchauszug meines Alleinerbes auf den Tisch lege.",
+      "Akt 5: Sein tiefer Fall, mein friedlicher Neustart im Haus und die Erkenntnis, dass wahre Stärke im stillen Bewahren liegt."
+    ],
+    "conflict_motif": "Mein Mann forderte, dass ich in unserem Haus eine Smart-Home-Kamera im Flur installiere, um angeblich unsere Pakete zu schützen – vier Tage später hörte ich über die App, wie er mit seiner neuen Partnerin meine Entlassung und unseren Auszug plante.",
+    "status": "new",
+    "added_at": "2026-12-24T05:00:57.067964+00:00"
+  },
+  {
+    "id": "scout_1798088457_1",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Seidenstimme",
+    "source_video_id": "3aAEkzmclSA",
+    "source_views": 58000,
+    "outlier_ratio": 2.52,
+    "viral_score": 90,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Vom zuständigen Nachlassgericht anerkannte privatschriftliche Testamentserweiterung nach § 2247 BGB, die den Cousin auf den Pflichtteil setzt.",
+    "plot_beats_5act": [
+      "Akt 1: Die spöttische Abreise meiner Verwandten zum Notartermin in München-Bogenhausen, bei der sie mich offen als Enttäuschte verlachen.",
+      "Akt 2: Das Verlesen des vermeintlich endgültigen Testaments durch den Notar, während mein Cousin triumphierend grinst.",
+      "Akt 3: Mein gelassenes Lächeln, als ich die versiegelte und amtlich hinterlegte Ergänzung aus meiner Aktentasche ziehe.",
+      "Akt 4: Die rechtliche Prüfung durch den Notar, die den Schock meiner Verwandten und die sofortige Korrektur der Erbfolge besiegelt.",
+      "Akt 5: Die schmerzliche Einsicht, dass Blut nicht immer dicker als Wasser ist, und mein Entschluss, das Erbe für einen sozialen Zweck in der Stadt zu nutzen."
+    ],
+    "conflict_motif": "Beim Notartermin in München erfuhr ich, dass meine Eltern mir nach dem Tod keinen Cent hinterlassen hatten, während mein goldgieriger Cousin die gesamte Immobilie erben sollte – bis ich die handschriftliche Ergänzung aus dem Jahr 2021 vorlegte.",
+    "status": "new",
+    "added_at": "2026-12-24T05:00:57.067964+00:00"
+  },
+  {
+    "id": "scout_1798088457_2",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Seidenstimme",
+    "source_video_id": "aAKSvSbDcq8",
+    "source_views": 55000,
+    "outlier_ratio": 2.39,
+    "viral_score": 88,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Eine rechtlich bindende salvatorische Klausel im vorab unterzeichneten Güterstand, die den Versuch einer heimlichen Entrechtung sofort ungültig macht.",
+    "plot_beats_5act": [
+      "Akt 1: Der glanzvolle Empfang in einem Zürcher Luxushotel und die herablassenden Worte meiner Schwiegereltern vor den versammelten Gästen.",
+      "Akt 2: Die kalte Demütigung durch meinen frisch Angetrauten, der mich plötzlich wie eine Angestellte behandelt.",
+      "Akt 3: Der nächtliche Blick in die Unterlagen, die mein treuer Rechtsanwalt kurz vor der Feier nochmals wasserdicht abgesichert hatte.",
+      "Akt 4: Die öffentliche Konfrontation am nächsten Morgen beim Frühstück, bei der ich den Spieß umkehre und meine vertraglich zugesicherten Anteile einfordere.",
+      "Akt 5: Die geordneten Bedingungen meiner sofortigen Trennung und mein Stolz, mich niemals verbogen zu haben."
+    ],
+    "conflict_motif": "Als einfache Floristin wurde ich in eine angesehene Zürcher Hoteliersfamilie eingeheiratet, doch schon in der Hochzeitsnacht erklärte man mir beim Empfang, ich sei nur eine Statistin für die Presse – bis mein Anwalt den Heiratsvertrag korrigierte.",
+    "status": "new",
+    "added_at": "2026-12-24T05:00:57.067964+00:00"
+  },
+  {
+    "id": "scout_1798088457_3",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Seidenstimme",
+    "source_video_id": "xbnzwSqCTwY",
+    "source_views": 48000,
+    "outlier_ratio": 2.09,
+    "viral_score": 91,
+    "hook_archetype": "unpopular_quiet_choice",
+    "twist_mechanism": "Der originale Patent- und Entwicklungsnachweis im Tresor, den die Geschäftsführung jahrelang unter ihrem Namen verbarg.",
+    "plot_beats_5act": [
+      "Akt 1: Die jährliche Firmenfeier in Wien, bei der man mich vor versammelter Mannschaft öffentlich für angebliche Inkompetenz verspottet.",
+      "Akt 2: Die arrogant vorgetragene Kündigung durch den Geschäftsführer, der meine langjährige Aufbauarbeit als wertlos abtut.",
+      "Akt 3: Das Eintreffen des internationalen Investors, der nach dem wahren Kopf hinter den erfolgreichen Patenten fragt.",
+      "Akt 4: Das Aufschließen des Firmenarchivs und die lückenlose Vorlage aller Originaldokumente, die meine Urheberschaft belegen.",
+      "Akt 5: Der sofortige Rauswurf der arroganten Führungsebene und mein Angebot, die Geschäftsführung im Sinne echter Fairness zu übernehmen."
+    ],
+    "conflict_motif": "Jahrelang wurde ich von der gesamten Chefetage unseres Wiener Traditionshauses als unfähiger Versager verlacht – bis der Hauptinvestor und Vater unserer wichtigsten Kundin mich persönlich als den wahren Retter des Unternehmens identifizierte.",
+    "status": "new",
+    "added_at": "2026-12-24T05:00:57.067964+00:00"
   }
 ]

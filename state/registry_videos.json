@@ -231,7 +231,7 @@
       "duration_sec": 777.73,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 19,
+      "views": 22,
       "likes": 0,
       "comments": 1
     },
@@ -519,7 +519,7 @@
       "duration_sec": 940.27,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 21,
+      "views": 26,
       "likes": 0,
       "comments": 1
     },
@@ -681,7 +681,7 @@
       "duration_sec": 877.23,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 32,
+      "views": 72,
       "likes": 0,
       "comments": 1
     },
@@ -699,7 +699,7 @@
       "duration_sec": 1068.23,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 90,
+      "views": 96,
       "likes": 0,
       "comments": 1
     },
@@ -717,9 +717,9 @@
       "duration_sec": 932.43,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 59,
-      "likes": 1,
-      "comments": 1
+      "views": 77,
+      "likes": 2,
+      "comments": 3
     },
     {
       "video_id": "4fUC0qGPn28",
@@ -789,8 +789,8 @@
       "duration_sec": 841.8,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 7,
-      "likes": 0,
+      "views": 61,
+      "likes": 1,
       "comments": 1
     },
     {
@@ -807,7 +807,7 @@
       "duration_sec": 897.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 10,
+      "views": 85,
       "likes": 0,
       "comments": 1
     },
@@ -824,7 +824,10 @@
       "source_motif": "Meine Stiefgeschwister erklärten mich nach dem Tod unseres Vaters für enterbt, doch sie wussten nichts von dem handschriftlichen Zusatz im alten Familien-Stammbuch.",
       "duration_sec": 987.53,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 31,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "mCSkQ_U1YR8",
@@ -839,7 +842,10 @@
       "source_motif": "Fünf Jahre lang bezahle ich still alle Rechnungen, während mein Mann behauptet, er sei kurz vor der Insolvenz – ein versehentlich geöffneter Reisebeleg aus Zürich enthüllt sein Doppelleben.",
       "duration_sec": 1027.47,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 12,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "LuguH61fc_g",
@@ -854,7 +860,10 @@
       "source_motif": "Die Hausverwaltung wollte mir die Untervermietung unseres Hobbyraums untersagen – bis das deutsche Mietrecht das Gegenteil bewies.",
       "duration_sec": 925.3,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 14,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }
