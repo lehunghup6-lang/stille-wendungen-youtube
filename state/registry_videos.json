@@ -1,5 +1,5 @@
 {
-  "episode_counter": 137,
+  "episode_counter": 141,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -892,6 +892,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Mein Mann forderte, dass ich in unserem Haus eine Smart-Home-Kamera im Flur installiere, um angeblich unsere Pakete zu schützen – vier Tage später hörte ich über die App, wie er mit seiner neuen Partnerin meine Entlassung und unseren Auszug plante.",
       "duration_sec": 792.13,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "hIUnP81ubW0",
+      "url": "https://www.youtube.com/watch?v=hIUnP81ubW0",
+      "published_at": "2026-12-24T19:44:30.951324+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Mein Nachbar wollte meinen Kirschbaum fällen – bis das Gutachten kam",
+      "thumbnail_hook_de": "ER DROHTE MIR. DANN KAM DAS GELD.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Mein Nachbar behauptete steif und fest, mein Kirschbaum stehe zu nah an seinem Zaun – bis das offizielle Baumgutachten eintraf.",
+      "duration_sec": 823.43,
       "qc_score": 100,
       "notify_subscribers": false
     }

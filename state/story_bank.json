@@ -1152,8 +1152,10 @@
     "pillar": "nachbarschaft_alltag",
     "source": "weekly_radar_transcreated",
     "conflict_motif": "Mein Nachbar behauptete steif und fest, mein Kirschbaum stehe zu nah an seinem Zaun – bis das offizielle Baumgutachten eintraf.",
-    "status": "new",
-    "added_at": "2026-12-19T19:30:59.071826+00:00"
+    "status": "published",
+    "added_at": "2026-12-19T19:30:59.071826+00:00",
+    "used_at": "2026-12-24T19:44:30.952507+00:00",
+    "video_id": "hIUnP81ubW0"
   },
   {
     "id": "radar_1797708659_5",
