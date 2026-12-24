@@ -1,5 +1,5 @@
 {
-  "episode_counter": 133,
+  "episode_counter": 134,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -864,6 +864,21 @@
       "views": 14,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "pWlELjuCczE",
+      "url": "https://www.youtube.com/watch?v=pWlELjuCczE",
+      "published_at": "2026-12-24T06:45:30.023217+00:00",
+      "pillar": "arbeitsplatz",
+      "title_de": "Alle lachten über meine Kündigung in Wien – bis der Investor kam",
+      "thumbnail_hook_de": "SIE LACHTEN MICH AUS. BIS DER INVESTOR KAM.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Jahrelang wurde ich von der gesamten Chefetage unseres Wiener Traditionshauses als unfähiger Versager verlacht – bis der Hauptinvestor und Vater unserer wichtigsten Kundin mich persönlich als den wahren Retter des Unternehmens identifizierte.",
+      "duration_sec": 949.13,
+      "qc_score": 96,
+      "notify_subscribers": false
     }
   ]
 }
