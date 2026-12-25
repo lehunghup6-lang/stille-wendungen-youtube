@@ -1,5 +1,5 @@
 {
-  "episode_counter": 141,
+  "episode_counter": 143,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -918,6 +918,21 @@
       "views": 15,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "0EUeC5gR0AI",
+      "url": "https://www.youtube.com/watch?v=0EUeC5gR0AI",
+      "published_at": "2026-12-25T11:14:03.038127+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Mein Schwager wollte mich beim Notar enteignen – bis ich das Dokument auspackte",
+      "thumbnail_hook_de": "„DU BIST RAUS!“ DER NOTAR SCHWIEG.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_florian_deep",
+      "source_motif": "Mein Schwager drängt mich beim Notartermin in München aus dem Familienbetrieb, doch er übersieht eine unterschriebene Vollmacht aus dem Jahr 2012.",
+      "duration_sec": 761.37,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
