@@ -1,49 +1,57 @@
 {
-  "run_at_utc": "2026-12-24T05:00:57.496767+00:00",
+  "run_at_utc": "2026-12-25T05:00:59.811095+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 5,
+  "unique_outliers_found": 8,
   "captions_mined": 0,
-  "new_blueprints_added": 4,
-  "total_bank_size": 83,
+  "new_blueprints_added": 5,
+  "total_bank_size": 88,
   "unused_by_pillar": {
     "arbeitsplatz": 4,
-    "familie_erbe": 24,
-    "ehe_verrat": 3,
+    "familie_erbe": 25,
+    "ehe_verrat": 4,
     "nachbarschaft_alltag": 4
   },
   "top_added_samples": [
     {
-      "id": "scout_1798088457_0",
+      "id": "scout_1798174859_0",
       "pillar": "ehe_verrat",
       "viral_score": 92,
-      "source_channel": "Seidenstimme",
-      "source_views": 58000,
-      "conflict_motif": "Mein Mann forderte, dass ich in unserem Haus eine Smart-Home-Kamera im Flur installiere, um angeblich unsere Pakete zu schützen – vier Tage später hörte ich über die App, wie er mit seiner neuen Partnerin meine Entlassung und unseren Auszug plante."
+      "source_channel": "Im Namen der Gerechtigkeit",
+      "source_views": 39000,
+      "conflict_motif": "Mein Mann meldet mich spurlos vermisst, um an unsere gemeinsame Berliner Immobilie zu kommen – bis die Anrufaufzeichnung vom Festnetz das Gegenteil beweist."
     },
     {
-      "id": "scout_1798088457_1",
+      "id": "scout_1798174859_1",
       "pillar": "familie_erbe",
       "viral_score": 90,
-      "source_channel": "Seidenstimme",
-      "source_views": 58000,
-      "conflict_motif": "Beim Notartermin in München erfuhr ich, dass meine Eltern mir nach dem Tod keinen Cent hinterlassen hatten, während mein goldgieriger Cousin die gesamte Immobilie erben sollte – bis ich die handschriftliche Ergänzung aus dem Jahr 2021 vorlegte."
+      "source_channel": "Im Namen der Gerechtigkeit",
+      "source_views": 37000,
+      "conflict_motif": "Mein Vater beschuldigt mich vor dem Notar in München des Erbschwindels bezüglich des Hauses meiner verstorbenen Mutter – bis das Original-Testament im Bankschließfach auftaucht."
     },
     {
-      "id": "scout_1798088457_2",
+      "id": "scout_1798174859_2",
       "pillar": "ehe_verrat",
-      "viral_score": 88,
-      "source_channel": "Seidenstimme",
-      "source_views": 55000,
-      "conflict_motif": "Als einfache Floristin wurde ich in eine angesehene Zürcher Hoteliersfamilie eingeheiratet, doch schon in der Hochzeitsnacht erklärte man mir beim Empfang, ich sei nur eine Statistin für die Presse – bis mein Anwalt den Heiratsvertrag korrigierte."
+      "viral_score": 94,
+      "source_channel": "Im Namen der Gerechtigkeit",
+      "source_views": 35000,
+      "conflict_motif": "Mein Mann bezichtigt mich vor der Verwandtschaft in Köln der häuslichen Gewalt – bis das digitale Haustagebuch und die Überwachungskamera im Flur die Wahrheit zeigen."
     },
     {
-      "id": "scout_1798088457_3",
+      "id": "scout_1798174859_3",
       "pillar": "arbeitsplatz",
       "viral_score": 91,
-      "source_channel": "Seidenstimme",
-      "source_views": 48000,
-      "conflict_motif": "Jahrelang wurde ich von der gesamten Chefetage unseres Wiener Traditionshauses als unfähiger Versager verlacht – bis der Hauptinvestor und Vater unserer wichtigsten Kundin mich persönlich als den wahren Retter des Unternehmens identifizierte."
+      "source_channel": "DarkFluff",
+      "source_views": 44000,
+      "conflict_motif": "Meine cholerische Abteilungsleiterin in Hamburg will mich wegen angeblicher Untätigkeit fristlos entlassen – bis ich ihr schriftliche Arbeitsanweisungen vorlege, die sie selbst unterschrieben hat."
+    },
+    {
+      "id": "scout_1798174859_4",
+      "pillar": "nachbarschaft_alltag",
+      "viral_score": 88,
+      "source_channel": "DarkFluff",
+      "source_views": 43000,
+      "conflict_motif": "Unsere hyperaktive Nachbarin ruft wegen angeblicher Ruhestörung jede Woche die Polizei bei uns in Stuttgart – nach dem 15. Einsatz greift das Ordnungsamt wegen Schikanierung ein."
     }
   ]
 }

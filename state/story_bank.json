@@ -1478,5 +1478,115 @@
     "added_at": "2026-12-24T05:00:57.067964+00:00",
     "used_at": "2026-12-24T06:45:30.024633+00:00",
     "video_id": "pWlELjuCczE"
+  },
+  {
+    "id": "scout_1798174859_0",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Im Namen der Gerechtigkeit",
+    "source_video_id": "tR56iQUci2o",
+    "source_views": 39000,
+    "outlier_ratio": 1.7,
+    "viral_score": 92,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Gespeicherter Telekommunikationsnachweis und automatischer Anrufbeantworter der alten Festnetz-Anlage.",
+    "plot_beats_5act": [
+      "Akt 1: Rückkehr nach einer Woche Fortbildung und Entsetzen über die Vermisstenanzeige meines Mannes.",
+      "Akt 2: Er versucht mich vor den Nachbarn als verwirrt und abwesend darzustellen, um mich entmündigen zu lassen.",
+      "Akt 3: Ich entdecke auf unserem analogen Anrufbeantworter im Flur die weggelöschte, aber automatisch zwischengespeicherte Ansage.",
+      "Akt 4: Das Treffen mit der Kriminalpolizei in Berlin-Charlottenburg, bei dem ich die Aufnahme abspiele.",
+      "Akt 5: Die Festnahme meines Mannes wegen Vortäuschung einer Straftat und mein Auszug in ein neues Leben."
+    ],
+    "conflict_motif": "Mein Mann meldet mich spurlos vermisst, um an unsere gemeinsame Berliner Immobilie zu kommen – bis die Anrufaufzeichnung vom Festnetz das Gegenteil beweist.",
+    "status": "new",
+    "added_at": "2026-12-25T05:00:59.431686+00:00"
+  },
+  {
+    "id": "scout_1798174859_1",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Im Namen der Gerechtigkeit",
+    "source_video_id": "Y1SyeUYpjp8",
+    "source_views": 37000,
+    "outlier_ratio": 1.61,
+    "viral_score": 90,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Hinterlegtes handschriftliches Testament mit notariellem Hinterlegungsschein.",
+    "plot_beats_5act": [
+      "Akt 1: Die Testamentseröffnung, bei der mein Bruder und mein Vater behaupten, ich hätte die alte Dame manipuliert.",
+      "Akt 2: Der gesellschaftliche Druck der Familie, das Haus freiwillig an meinen jüngeren Bruder zu überschreiben.",
+      "Akt 3: Der Gang zur Sparkasse München und das Öffnen des alten Bankschließfachs meiner Mutter.",
+      "Akt 4: Der zweite Notartermin, bei dem das unanfechtbare, von Zeugen beglaubigte Dokument verlesen wird.",
+      "Akt 5: Der endgültige Bruch mit der Familie und meine Entscheidung, das Haus in eine Stiftung für bedürftige Mütter umzuwandeln."
+    ],
+    "conflict_motif": "Mein Vater beschuldigt mich vor dem Notar in München des Erbschwindels bezüglich des Hauses meiner verstorbenen Mutter – bis das Original-Testament im Bankschließfach auftaucht.",
+    "status": "new",
+    "added_at": "2026-12-25T05:00:59.431686+00:00"
+  },
+  {
+    "id": "scout_1798174859_2",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Im Namen der Gerechtigkeit",
+    "source_video_id": "wGS5Ny4rEeE",
+    "source_views": 35000,
+    "outlier_ratio": 1.52,
+    "viral_score": 94,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Timestamped Smart-Home-Protokolle und unveränderbare Cloud-Aufzeichnungen des Treppenhauses.",
+    "plot_beats_5act": [
+      "Akt 1: Der plötzliche Polizeieinsatz in unserem Reihenhaus, weil mein Mann angeblich blaue Flecken anzeigt.",
+      "Akt 2: Die Isolation durch gemeinsame Bekannte, die ihm blind glauben und mich meiden.",
+      "Akt 3: Die Sicherung der digitalen Protokolle unseres zertifizierten Smart-Home-Systems.",
+      "Akt 4: Die Übergabe des unmanipulierbaren Beweismaterials an meinen Anwalt und die Staatsanwaltschaft.",
+      "Akt 5: Die Schuldbekenntnisse der Gegenseite vor Gericht und mein konsequenter Neuanfang in Düsseldorf."
+    ],
+    "conflict_motif": "Mein Mann bezichtigt mich vor der Verwandtschaft in Köln der häuslichen Gewalt – bis das digitale Haustagebuch und die Überwachungskamera im Flur die Wahrheit zeigen.",
+    "status": "new",
+    "added_at": "2026-12-25T05:00:59.431686+00:00"
+  },
+  {
+    "id": "scout_1798174859_3",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:en_story",
+    "source_channel": "DarkFluff",
+    "source_video_id": "cUMXMb8cSxA",
+    "source_views": 44000,
+    "outlier_ratio": 1.1,
+    "viral_score": 91,
+    "hook_archetype": "unpopular_quiet_choice",
+    "twist_mechanism": "Persönlich abgezeichnete Prozessvorgaben und Dienst-E-Mails mit Lesebestätigung.",
+    "plot_beats_5act": [
+      "Akt 1: Die öffentliche Zurechtweisung im Großraumbüro und die sofortige Freistellung.",
+      "Akt 2: Die Arroganz der Chefin, die meine still gesammelten Dokumente als wertlos abtut.",
+      "Akt 3: Der Gang zum Betriebsratsvorsitzenden mit exakter chronologischer Dokumentation aller Aufträge.",
+      "Akt 4: Das offizielle Personalgespräch, in dem die Geschäftsführung den Spieß umdreht und die Chefin abmahnt.",
+      "Akt 5: Meine Entschädigung, die Beförderung auf einen anderen Posten und meine innere Genugtuung."
+    ],
+    "conflict_motif": "Meine cholerische Abteilungsleiterin in Hamburg will mich wegen angeblicher Untätigkeit fristlos entlassen – bis ich ihr schriftliche Arbeitsanweisungen vorlege, die sie selbst unterschrieben hat.",
+    "status": "new",
+    "added_at": "2026-12-25T05:00:59.431686+00:00"
+  },
+  {
+    "id": "scout_1798174859_4",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:en_story",
+    "source_channel": "DarkFluff",
+    "source_video_id": "-_TrMdZid7s",
+    "source_views": 43000,
+    "outlier_ratio": 1.07,
+    "viral_score": 88,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Lückenloses Lärmprotokoll der Polizei und amtliche Einstufung als missbräuchliche Notrufe.",
+    "plot_beats_5act": [
+      "Akt 1: Wieder klopft die Polizei um 22 Uhr an unsere Tür, während wir leise Tee trinken.",
+      "Akt 2: Die Nachbarin droht im Treppenhaus mit Vertreibung und beschimpft uns wüst.",
+      "Akt 3: Wir sammeln alle Einsatzberichte und installieren eine gerichtsfeste Dezibel-Messanlage.",
+      "Akt 4: Die Anzeige wegen falscher Verdächtigung und Störung des öffentlichen Friedens beim Amtsgericht.",
+      "Akt 5: Die gerichtliche Unterlassungserklärung für die Nachbarin und friedliche Ruhe im Haus."
+    ],
+    "conflict_motif": "Unsere hyperaktive Nachbarin ruft wegen angeblicher Ruhestörung jede Woche die Polizei bei uns in Stuttgart – nach dem 15. Einsatz greift das Ordnungsamt wegen Schikanierung ein.",
+    "status": "new",
+    "added_at": "2026-12-25T05:00:59.431686+00:00"
   }
 ]
