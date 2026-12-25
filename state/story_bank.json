@@ -1590,7 +1590,9 @@
       "Akt 5: Die gerichtliche Unterlassungserklärung für die Nachbarin und friedliche Ruhe im Haus."
     ],
     "conflict_motif": "Unsere hyperaktive Nachbarin ruft wegen angeblicher Ruhestörung jede Woche die Polizei bei uns in Stuttgart – nach dem 15. Einsatz greift das Ordnungsamt wegen Schikanierung ein.",
-    "status": "new",
-    "added_at": "2026-12-25T05:00:59.431686+00:00"
+    "status": "published",
+    "added_at": "2026-12-25T05:00:59.431686+00:00",
+    "used_at": "2026-12-25T19:46:00.269761+00:00",
+    "video_id": "ptpHP8v0dfE"
   }
 ]
