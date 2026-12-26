@@ -1594,5 +1594,115 @@
     "added_at": "2026-12-25T05:00:59.431686+00:00",
     "used_at": "2026-12-25T19:46:00.269761+00:00",
     "video_id": "ptpHP8v0dfE"
+  },
+  {
+    "id": "scout_1798261258_0",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Tuyết Lộc Audio",
+    "source_video_id": "Q7Ypi22w1I8",
+    "source_views": 66000,
+    "outlier_ratio": 6.0,
+    "viral_score": 92,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Persönliche Kundenbindung und handschriftliche Exklusivklauseln in den Serviceverträgen der Stammkundschaft.",
+    "plot_beats_5act": [
+      "Akt 1: Die ungerechtfertigte Kündigung im Büro in Düsseldorf zugunsten des Neffen.",
+      "Akt 2: Die hämische Überheblichkeit des Chefs und der Versuch, mich als unfähig darzustellen.",
+      "Akt 3: Die alte Kundendatei und meine privaten Aufzeichnungen über jahrelange Sonderbetreuungen.",
+      "Akt 4: Das Krisenmeeting, bei dem die wichtigsten Firmenkunden meine Rückkehr als Bedingung fordern.",
+      "Akt 5: Der beschämte Rückzug des Chefs und mein friedlicher Neuanfang als unabhängige Beraterin."
+    ],
+    "conflict_motif": "Mein arroganter Chef entlässt mich kurz vor der Rente für seinen faulen Neffen – bis die langjährigen Großkunden geschlossen ihre Verträge kündigen.",
+    "status": "new",
+    "added_at": "2026-12-26T05:00:58.174497+00:00"
+  },
+  {
+    "id": "scout_1798261258_1",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Oz's Vault",
+    "source_video_id": "EpTgf8JUA4g",
+    "source_views": 118000,
+    "outlier_ratio": 1.3,
+    "viral_score": 90,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Das automatisierte digitale Prüfprotokoll und die gesetzliche Fristenverordnung für Zollpapiere.",
+    "plot_beats_5act": [
+      "Akt 1: Spott im Hamburger Logistikbüro über meine angeblich übertriebene Detailgenauigkeit.",
+      "Akt 2: Mein Antritt des wohlverdienten Urstands und die sofortige Nachlässigkeit der Vertretung.",
+      "Akt 3: Die Panik im Betrieb, als das Zollamt unangekündigt vor der Tür steht und Unregelmäßigkeiten rügt.",
+      "Akt 4: Der verzweifelte Anruf des Chefs und meine ruhige Bedingung für die sofortige Fernfreigabe.",
+      "Akt 5: Die offizielle Entschuldigung der Geschäftsführung und eine dauerhafte Anpassung meiner Position."
+    ],
+    "conflict_motif": "Jahrelang wurde meine unscheinbare Kontrollarbeit belächelt – bis durch mein Fehlen am ersten Urlaubstag ein massiver behördlicher Verstoß drohte.",
+    "status": "new",
+    "added_at": "2026-12-26T05:00:58.174497+00:00"
+  },
+  {
+    "id": "scout_1798261258_2",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Oz's Vault",
+    "source_video_id": "mLk-ErZd0ig",
+    "source_views": 118000,
+    "outlier_ratio": 1.3,
+    "viral_score": 88,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Die Aufdeckung eines alten Schenkungsvertrags über das historische Anwesen vor versammelter Festgesellschaft.",
+    "plot_beats_5act": [
+      "Akt 1: Die manipulative Planung der Sitzordnung und die offene Herabwürdigung durch die Familie.",
+      "Akt 2: Das zufällige belauschte Gespräch im Nebenzimmer über ihren heimlichen Plan zur Entmietung.",
+      "Akt 3: Das Heraussuchen der originalen Notariatsurkunde aus dem Tresor meines verstorbenen Großvaters.",
+      "Akt 4: Die feierliche Ansprache beim Festbankett und das Verlesen des wahren Eigentumsstatus.",
+      "Akt 5: Der Schock der Verwandten, die gerechte Neuordnung und mein unbeschwerter Auszug."
+    ],
+    "conflict_motif": "Meine gesamte Verwandtschaft drängt mich dazu, bei unserer großen Familienfeier im Allgäu im Hintergrund zu bleiben, um der arroganten Schwägerin die Bühne zu überlassen.",
+    "status": "new",
+    "added_at": "2026-12-26T05:00:58.174497+00:00"
+  },
+  {
+    "id": "scout_1798261258_3",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Oz's Vault",
+    "source_video_id": "1EQ-pwqnS6U",
+    "source_views": 107000,
+    "outlier_ratio": 1.18,
+    "viral_score": 94,
+    "hook_archetype": "countdown_to_notary",
+    "twist_mechanism": "Die rechtssichere Patientenverfügung und die Hinterlegung aller Bankvollmachten bei einem unabhängigen Notar.",
+    "plot_beats_5act": [
+      "Akt 1: Der wachsende Druck und die emotionale Kälte meines Mannes vor dem geplanten Notartermin.",
+      "Akt 2: Die heimlichen Vorbereitungen der Männer, mich finanziell und rechtlich komplett zu entmachten.",
+      "Akt 3: Der Gang zu meiner eigenen Anwältin und die Aktivierung der hinterlegten Schutzverfügungen.",
+      "Akt 4: Der Notartermin, bei dem meine plötzliche juristische Intervention den gesamten Betrugsversuch stoppt.",
+      "Akt 5: Die sofortige Trennung, der Schutz unseres Kindes und mein friedlicher Neuanfang in München."
+    ],
+    "conflict_motif": "Mein Ehemann und mein Schwiegervater drängen mich während meiner Schwangerschaft zu einer unüberlegten Grundabtretung – bis meine Vorsorgevollmacht greift.",
+    "status": "new",
+    "added_at": "2026-12-26T05:00:58.174497+00:00"
+  },
+  {
+    "id": "scout_1798261258_4",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:en_story",
+    "source_channel": "Oz's Vault",
+    "source_video_id": "OeHrVs6BhG0",
+    "source_views": 102000,
+    "outlier_ratio": 1.12,
+    "viral_score": 89,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Der originale Miet- und Wohnrechtsvertrag, der festlegt, dass das Haus allein auf meinen Namen überschrieben ist.",
+    "plot_beats_5act": [
+      "Akt 1: Die unerträglichen Grenzüberschreitungen im Alltag und das Verharmlosen durch meine Mutter.",
+      "Akt 2: Die Eskalation im Flur und die arrogante Ansage des neuen Partners, ich solle mir eine andere Wohnung suchen.",
+      "Akt 3: Mein Griff in die Unterlagen und das Auffinden der Schenkungsurkunde mit Nießbrauchrecht meiner Mutter.",
+      "Akt 4: Die klare rechtliche Ansage und das Aussprechen des Hausverbots mit polizeilicher Rückendeckung.",
+      "Akt 5: Die Einsicht meiner Mutter nach dem Auszug des Schmarotzers und unsere vorsichtige Annäherung."
+    ],
+    "conflict_motif": "Der neue Lebensgefährte meiner Mutter benimmt sich in unserem gemeinsamen Haus extrem übergriffig – und meine Mutter schaut weg.",
+    "status": "new",
+    "added_at": "2026-12-26T05:00:58.174497+00:00"
   }
 ]

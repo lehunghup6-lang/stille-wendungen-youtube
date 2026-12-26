@@ -1,57 +1,57 @@
 {
-  "run_at_utc": "2026-12-25T05:00:59.811095+00:00",
+  "run_at_utc": "2026-12-26T05:00:58.506571+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 8,
+  "unique_outliers_found": 5,
   "captions_mined": 0,
   "new_blueprints_added": 5,
-  "total_bank_size": 88,
+  "total_bank_size": 93,
   "unused_by_pillar": {
-    "arbeitsplatz": 4,
+    "arbeitsplatz": 6,
     "familie_erbe": 25,
     "ehe_verrat": 4,
     "nachbarschaft_alltag": 4
   },
   "top_added_samples": [
     {
-      "id": "scout_1798174859_0",
-      "pillar": "ehe_verrat",
+      "id": "scout_1798261258_0",
+      "pillar": "arbeitsplatz",
       "viral_score": 92,
-      "source_channel": "Im Namen der Gerechtigkeit",
-      "source_views": 39000,
-      "conflict_motif": "Mein Mann meldet mich spurlos vermisst, um an unsere gemeinsame Berliner Immobilie zu kommen – bis die Anrufaufzeichnung vom Festnetz das Gegenteil beweist."
+      "source_channel": "Tuyết Lộc Audio",
+      "source_views": 66000,
+      "conflict_motif": "Mein arroganter Chef entlässt mich kurz vor der Rente für seinen faulen Neffen – bis die langjährigen Großkunden geschlossen ihre Verträge kündigen."
     },
     {
-      "id": "scout_1798174859_1",
-      "pillar": "familie_erbe",
+      "id": "scout_1798261258_1",
+      "pillar": "arbeitsplatz",
       "viral_score": 90,
-      "source_channel": "Im Namen der Gerechtigkeit",
-      "source_views": 37000,
-      "conflict_motif": "Mein Vater beschuldigt mich vor dem Notar in München des Erbschwindels bezüglich des Hauses meiner verstorbenen Mutter – bis das Original-Testament im Bankschließfach auftaucht."
+      "source_channel": "Oz's Vault",
+      "source_views": 118000,
+      "conflict_motif": "Jahrelang wurde meine unscheinbare Kontrollarbeit belächelt – bis durch mein Fehlen am ersten Urlaubstag ein massiver behördlicher Verstoß drohte."
     },
     {
-      "id": "scout_1798174859_2",
+      "id": "scout_1798261258_2",
+      "pillar": "familie_erbe",
+      "viral_score": 88,
+      "source_channel": "Oz's Vault",
+      "source_views": 118000,
+      "conflict_motif": "Meine gesamte Verwandtschaft drängt mich dazu, bei unserer großen Familienfeier im Allgäu im Hintergrund zu bleiben, um der arroganten Schwägerin die Bühne zu überlassen."
+    },
+    {
+      "id": "scout_1798261258_3",
       "pillar": "ehe_verrat",
       "viral_score": 94,
-      "source_channel": "Im Namen der Gerechtigkeit",
-      "source_views": 35000,
-      "conflict_motif": "Mein Mann bezichtigt mich vor der Verwandtschaft in Köln der häuslichen Gewalt – bis das digitale Haustagebuch und die Überwachungskamera im Flur die Wahrheit zeigen."
+      "source_channel": "Oz's Vault",
+      "source_views": 107000,
+      "conflict_motif": "Mein Ehemann und mein Schwiegervater drängen mich während meiner Schwangerschaft zu einer unüberlegten Grundabtretung – bis meine Vorsorgevollmacht greift."
     },
     {
-      "id": "scout_1798174859_3",
-      "pillar": "arbeitsplatz",
-      "viral_score": 91,
-      "source_channel": "DarkFluff",
-      "source_views": 44000,
-      "conflict_motif": "Meine cholerische Abteilungsleiterin in Hamburg will mich wegen angeblicher Untätigkeit fristlos entlassen – bis ich ihr schriftliche Arbeitsanweisungen vorlege, die sie selbst unterschrieben hat."
-    },
-    {
-      "id": "scout_1798174859_4",
+      "id": "scout_1798261258_4",
       "pillar": "nachbarschaft_alltag",
-      "viral_score": 88,
-      "source_channel": "DarkFluff",
-      "source_views": 43000,
-      "conflict_motif": "Unsere hyperaktive Nachbarin ruft wegen angeblicher Ruhestörung jede Woche die Polizei bei uns in Stuttgart – nach dem 15. Einsatz greift das Ordnungsamt wegen Schikanierung ein."
+      "viral_score": 89,
+      "source_channel": "Oz's Vault",
+      "source_views": 102000,
+      "conflict_motif": "Der neue Lebensgefährte meiner Mutter benimmt sich in unserem gemeinsamen Haus extrem übergriffig – und meine Mutter schaut weg."
     }
   ]
 }
