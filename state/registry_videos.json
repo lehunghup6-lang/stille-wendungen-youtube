@@ -1,5 +1,5 @@
 {
-  "episode_counter": 150,
+  "episode_counter": 151,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -972,6 +972,21 @@
       "views": 15,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "vEF-AP59xII",
+      "url": "https://www.youtube.com/watch?v=vEF-AP59xII",
+      "published_at": "2026-12-26T06:45:53.592380+00:00",
+      "pillar": "arbeitsplatz",
+      "title_de": "Chef warf mich kurz vor der Rente raus – dann verlor er alle Kunden",
+      "thumbnail_hook_de": "„DU BIST JETZT WEG.“ 3 STUNDEN SPÄTER FIEL ALLES",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Mein arroganter Chef entlässt mich kurz vor der Rente für seinen faulen Neffen – bis die langjährigen Großkunden geschlossen ihre Verträge kündigen.",
+      "duration_sec": 858.83,
+      "qc_score": 97,
+      "notify_subscribers": false
     }
   ]
 }
