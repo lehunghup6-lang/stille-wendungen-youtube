@@ -1500,8 +1500,10 @@
       "Akt 5: Die Festnahme meines Mannes wegen Vortäuschung einer Straftat und mein Auszug in ein neues Leben."
     ],
     "conflict_motif": "Mein Mann meldet mich spurlos vermisst, um an unsere gemeinsame Berliner Immobilie zu kommen – bis die Anrufaufzeichnung vom Festnetz das Gegenteil beweist.",
-    "status": "new",
-    "added_at": "2026-12-25T05:00:59.431686+00:00"
+    "status": "published",
+    "added_at": "2026-12-25T05:00:59.431686+00:00",
+    "used_at": "2026-12-27T16:19:43.348401+00:00",
+    "video_id": "beEgdr_ce4Q"
   },
   {
     "id": "scout_1798174859_1",
