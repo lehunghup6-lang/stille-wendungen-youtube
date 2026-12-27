@@ -1,5 +1,5 @@
 {
-  "episode_counter": 163,
+  "episode_counter": 167,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1057,6 +1057,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Mein Mann meldet mich spurlos vermisst, um an unsere gemeinsame Berliner Immobilie zu kommen – bis die Anrufaufzeichnung vom Festnetz das Gegenteil beweist.",
       "duration_sec": 1046.6,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "gXuUVdO2HFY",
+      "url": "https://www.youtube.com/watch?v=gXuUVdO2HFY",
+      "published_at": "2026-12-27T19:49:49.875176+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Nachbarin wollte meine Einfahrt sperren – bis das Archiv geöffnet wurde",
+      "thumbnail_hook_de": "HIER IST SCHLUSS! DANN KAM DIE URKUNDE.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Die lokale Vereinigung in unserem bayerischen Wohnpark verbot mir jede private Nutzung meines Zufahrtsweges – bis ich den exklusiven Grundbucheintrag vorlegte.",
+      "duration_sec": 1054.87,
       "qc_score": 100,
       "notify_subscribers": false
     }
