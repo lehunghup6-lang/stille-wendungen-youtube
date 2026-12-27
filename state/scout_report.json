@@ -1,49 +1,41 @@
 {
-  "run_at_utc": "2026-12-27T05:00:55.699602+00:00",
+  "run_at_utc": "2026-12-27T11:35:13.620750+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 11,
+  "unique_outliers_found": 118,
   "captions_mined": 0,
-  "new_blueprints_added": 4,
-  "total_bank_size": 97,
+  "new_blueprints_added": 3,
+  "total_bank_size": 100,
   "unused_by_pillar": {
     "arbeitsplatz": 6,
     "familie_erbe": 26,
-    "ehe_verrat": 4,
-    "nachbarschaft_alltag": 4
+    "ehe_verrat": 5,
+    "nachbarschaft_alltag": 5
   },
   "top_added_samples": [
     {
-      "id": "scout_1798347655_0",
-      "pillar": "nachbarschaft_alltag",
-      "viral_score": 92,
-      "source_channel": "Ripe",
-      "source_views": 183000,
-      "conflict_motif": "Die lokale Vereinigung in unserem bayerischen Wohnpark verbot mir jede private Nutzung meines Zufahrtsweges – bis ich den exklusiven Grundbucheintrag vorlegte."
-    },
-    {
-      "id": "scout_1798347655_1",
-      "pillar": "familie_erbe",
-      "viral_score": 94,
-      "source_channel": "Geschichten der Rache",
-      "source_views": 40000,
-      "conflict_motif": "Mein Vater nannte mich am Telefon eine brotlose Künstlerin und strich meinen Namen vom Erbe – bis mein digitales Familienhotel im Schwarzwald viral ging."
-    },
-    {
-      "id": "scout_1798347655_2",
-      "pillar": "arbeitsplatz",
-      "viral_score": 90,
-      "source_channel": "Ripe",
-      "source_views": 70000,
-      "conflict_motif": "Mein Abteilungsleiter in Hamburg verweigerte mir die Beförderung und wollte meine Erfindung als seine ausgeben – bis ich die Lizenzrechte entzog."
-    },
-    {
-      "id": "scout_1798347655_3",
+      "id": "scout_1798371313_0",
       "pillar": "ehe_verrat",
+      "viral_score": 91,
+      "source_channel": "Chuyện Đời Tâm Sự",
+      "source_views": 55148,
+      "conflict_motif": "Mein Mann lachte mit seiner neuen Partnerin im Garten über meine angebliche Naivität, während ich unten im Wohnzimmer saß – bis er vergaß, dass sein Diensthandy auf die gemeinsame Stereoanlage im Haus geschaltet war."
+    },
+    {
+      "id": "scout_1798371313_1",
+      "pillar": "nachbarschaft_alltag",
       "viral_score": 88,
-      "source_channel": "Ripe",
-      "source_views": 68000,
-      "conflict_motif": "Nach dem Tod meines geschiedenen Mannes forderte seine Verwandtschaft, dass ich die Kinder seiner neuen Partnerin bei mir aufnehme – ich zog die Grenze."
+      "source_channel": "Chuyện Đời Tâm Sự",
+      "source_views": 24645,
+      "conflict_motif": "Mein Nachbar behauptete auf der Eigentümerversammlung in München steif und fest, mein privater Dachgarten sei illegal und müsse auf meine Kosten abgerissen werden – bis die historische Baugenehmigung aus dem Jahr 1974 auftauchte."
+    },
+    {
+      "id": "scout_1798371313_2",
+      "pillar": "familie_erbe",
+      "viral_score": 93,
+      "source_channel": "Zweites Versprechen Films",
+      "source_views": 156681,
+      "conflict_motif": "Jeden Monat überwies ich meiner Schwiegermutter in Stuttgart treu 400 Euro zur Unterstützung, während oben im Haus rauschende Feste gefeiert wurden – bis ich erfuhr, dass nie ein Cent bei ihr angekommen war."
     }
   ]
 }

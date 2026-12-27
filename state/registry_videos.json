@@ -321,7 +321,7 @@
       "duration_sec": 994.63,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 95,
+      "views": 96,
       "likes": 1,
       "comments": 1
     },
@@ -807,7 +807,7 @@
       "duration_sec": 897.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 113,
+      "views": 114,
       "likes": 0,
       "comments": 1
     },
@@ -879,7 +879,7 @@
       "duration_sec": 949.13,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 89,
+      "views": 92,
       "likes": 0,
       "comments": 1
     },
@@ -933,7 +933,7 @@
       "duration_sec": 761.37,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 36,
+      "views": 40,
       "likes": 0,
       "comments": 1
     },
@@ -987,8 +987,8 @@
       "duration_sec": 858.83,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 72,
-      "likes": 0,
+      "views": 87,
+      "likes": 2,
       "comments": 1
     },
     {
@@ -1005,7 +1005,7 @@
       "duration_sec": 1127.17,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 29,
+      "views": 34,
       "likes": 0,
       "comments": 1
     },
@@ -1023,7 +1023,7 @@
       "duration_sec": 867.57,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 5,
+      "views": 7,
       "likes": 1,
       "comments": 1
     },
@@ -1040,7 +1040,10 @@
       "source_motif": "Mein Vater nannte mich am Telefon eine brotlose Künstlerin und strich meinen Namen vom Erbe – bis mein digitales Familienhotel im Schwarzwald viral ging.",
       "duration_sec": 936.3,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 0,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }

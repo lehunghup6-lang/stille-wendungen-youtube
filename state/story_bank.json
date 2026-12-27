@@ -1800,5 +1800,71 @@
     "conflict_motif": "Nach dem Tod meines geschiedenen Mannes forderte seine Verwandtschaft, dass ich die Kinder seiner neuen Partnerin bei mir aufnehme – ich zog die Grenze.",
     "status": "new",
     "added_at": "2026-12-27T05:00:55.282589+00:00"
+  },
+  {
+    "id": "scout_1798371313_0",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Chuyện Đời Tâm Sự",
+    "source_video_id": "g3I_h7es7no",
+    "source_views": 55148,
+    "outlier_ratio": 30.52,
+    "viral_score": 91,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Eine versehentlich aufgenommene Audio-Nachricht und ein präzise datierter Schenkungsvertrag, den er vor Jahren eigenhändig unterschrieben hat.",
+    "plot_beats_5act": [
+      "Akt 1: Die vermeintliche Heimlichkeit im Hamburger Vorort und die hörbare Abwertung im Wohnzimmer.",
+      "Akt 2: Die eiskalte Planung der Trennung durch meinen Mann und seine neue Bekannte.",
+      "Akt 3: Das Sichern der digitalen Mitschnitte und das Wiederfinden des alten Notarvertrags im Tresor.",
+      "Akt 4: Das gemeinsame Treffen beim Notar, bei dem ich seine Forderungen nicht ablehne, sondern mit dem echten Grundbucheintrag konfrontiere.",
+      "Akt 5: Sein plötzlicher Gesichtsverlust, der Auszug ohne Abfindung und mein neuer, ruhiger Frieden im vertrauten Haus."
+    ],
+    "conflict_motif": "Mein Mann lachte mit seiner neuen Partnerin im Garten über meine angebliche Naivität, während ich unten im Wohnzimmer saß – bis er vergaß, dass sein Diensthandy auf die gemeinsame Stereoanlage im Haus geschaltet war.",
+    "status": "new",
+    "added_at": "2026-12-27T11:35:13.316542+00:00"
+  },
+  {
+    "id": "scout_1798371313_1",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Chuyện Đời Tâm Sự",
+    "source_video_id": "fayNdgch-bE",
+    "source_views": 24645,
+    "outlier_ratio": 13.64,
+    "viral_score": 88,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Die unauffindbare, aber im Stadtarchiv ausgegrabene Ausnahmegenehmigung, die im Grundbuch festgeschrieben ist.",
+    "plot_beats_5act": [
+      "Akt 1: Die öffentliche Bloßstellung im Treppenhaus vor allen Nachbarn durch den selbsternannten Haussprecher.",
+      "Akt 2: Die amtliche Fristsetzung der Hausverwaltung und die hämische Schadenfreude im Hof.",
+      "Akt 3: Der Gang ins Münchner Stadtarchiv und das Entdecken der originalen, unterzeichneten Bauakte von damals.",
+      "Akt 4: Die außerordentliche Versammlung, bei der ich das Dokument wortlos auf den Tisch lege und den Spieß umkehre.",
+      "Akt 5: Die Entschuldigung der Nachbarn, die rechtliche Niederlage des Initiators und mein ungestörter Blick über die Stadt."
+    ],
+    "conflict_motif": "Mein Nachbar behauptete auf der Eigentümerversammlung in München steif und fest, mein privater Dachgarten sei illegal und müsse auf meine Kosten abgerissen werden – bis die historische Baugenehmigung aus dem Jahr 1974 auftauchte.",
+    "status": "new",
+    "added_at": "2026-12-27T11:35:13.316542+00:00"
+  },
+  {
+    "id": "scout_1798371313_2",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Zweites Versprechen Films",
+    "source_video_id": "Esb0ZW3wvg8",
+    "source_views": 156681,
+    "outlier_ratio": 11.31,
+    "viral_score": 93,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Die lückenlosen Kontoauszüge der Bank und die gefälschten Antwort-SMS, die von einem fremden Smartphone im Haus verschickt wurden.",
+    "plot_beats_5act": [
+      "Akt 1: Ein kalter Dezemberabend im Stuttgarter Reihenhaus, während im oberen Stockwerk laut gefeiert wird.",
+      "Akt 2: Das Gespräch mit der älteren Schwiegermutter, die sich für ihre angebliche Undankbarkeit entschuldigen will.",
+      "Akt 3: Der Gang zur Hausbank und der Nachweis über elf Jahre getätigter, zweckentfremdeter Überweisungen.",
+      "Akt 4: Der geplante Notartermin im Januar, bei dem das Haus heimlich überschrieben werden sollte – und der abrupt gestoppt wird.",
+      "Akt 5: Die rechtlichen Konsequenzen für den Schwager, die Rückübereignung und ein friedliches Weihnachtsfest im kleinen Kreis."
+    ],
+    "conflict_motif": "Jeden Monat überwies ich meiner Schwiegermutter in Stuttgart treu 400 Euro zur Unterstützung, während oben im Haus rauschende Feste gefeiert wurden – bis ich erfuhr, dass nie ein Cent bei ihr angekommen war.",
+    "status": "new",
+    "added_at": "2026-12-27T11:35:13.316542+00:00"
   }
 ]
