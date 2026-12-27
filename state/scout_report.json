@@ -1,57 +1,49 @@
 {
-  "run_at_utc": "2026-12-26T05:00:58.506571+00:00",
+  "run_at_utc": "2026-12-27T05:00:55.699602+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 5,
+  "unique_outliers_found": 11,
   "captions_mined": 0,
-  "new_blueprints_added": 5,
-  "total_bank_size": 93,
+  "new_blueprints_added": 4,
+  "total_bank_size": 97,
   "unused_by_pillar": {
     "arbeitsplatz": 6,
-    "familie_erbe": 25,
+    "familie_erbe": 26,
     "ehe_verrat": 4,
     "nachbarschaft_alltag": 4
   },
   "top_added_samples": [
     {
-      "id": "scout_1798261258_0",
-      "pillar": "arbeitsplatz",
+      "id": "scout_1798347655_0",
+      "pillar": "nachbarschaft_alltag",
       "viral_score": 92,
-      "source_channel": "Tuyết Lộc Audio",
-      "source_views": 66000,
-      "conflict_motif": "Mein arroganter Chef entlässt mich kurz vor der Rente für seinen faulen Neffen – bis die langjährigen Großkunden geschlossen ihre Verträge kündigen."
+      "source_channel": "Ripe",
+      "source_views": 183000,
+      "conflict_motif": "Die lokale Vereinigung in unserem bayerischen Wohnpark verbot mir jede private Nutzung meines Zufahrtsweges – bis ich den exklusiven Grundbucheintrag vorlegte."
     },
     {
-      "id": "scout_1798261258_1",
+      "id": "scout_1798347655_1",
+      "pillar": "familie_erbe",
+      "viral_score": 94,
+      "source_channel": "Geschichten der Rache",
+      "source_views": 40000,
+      "conflict_motif": "Mein Vater nannte mich am Telefon eine brotlose Künstlerin und strich meinen Namen vom Erbe – bis mein digitales Familienhotel im Schwarzwald viral ging."
+    },
+    {
+      "id": "scout_1798347655_2",
       "pillar": "arbeitsplatz",
       "viral_score": 90,
-      "source_channel": "Oz's Vault",
-      "source_views": 118000,
-      "conflict_motif": "Jahrelang wurde meine unscheinbare Kontrollarbeit belächelt – bis durch mein Fehlen am ersten Urlaubstag ein massiver behördlicher Verstoß drohte."
+      "source_channel": "Ripe",
+      "source_views": 70000,
+      "conflict_motif": "Mein Abteilungsleiter in Hamburg verweigerte mir die Beförderung und wollte meine Erfindung als seine ausgeben – bis ich die Lizenzrechte entzog."
     },
     {
-      "id": "scout_1798261258_2",
-      "pillar": "familie_erbe",
-      "viral_score": 88,
-      "source_channel": "Oz's Vault",
-      "source_views": 118000,
-      "conflict_motif": "Meine gesamte Verwandtschaft drängt mich dazu, bei unserer großen Familienfeier im Allgäu im Hintergrund zu bleiben, um der arroganten Schwägerin die Bühne zu überlassen."
-    },
-    {
-      "id": "scout_1798261258_3",
+      "id": "scout_1798347655_3",
       "pillar": "ehe_verrat",
-      "viral_score": 94,
-      "source_channel": "Oz's Vault",
-      "source_views": 107000,
-      "conflict_motif": "Mein Ehemann und mein Schwiegervater drängen mich während meiner Schwangerschaft zu einer unüberlegten Grundabtretung – bis meine Vorsorgevollmacht greift."
-    },
-    {
-      "id": "scout_1798261258_4",
-      "pillar": "nachbarschaft_alltag",
-      "viral_score": 89,
-      "source_channel": "Oz's Vault",
-      "source_views": 102000,
-      "conflict_motif": "Der neue Lebensgefährte meiner Mutter benimmt sich in unserem gemeinsamen Haus extrem übergriffig – und meine Mutter schaut weg."
+      "viral_score": 88,
+      "source_channel": "Ripe",
+      "source_views": 68000,
+      "conflict_motif": "Nach dem Tod meines geschiedenen Mannes forderte seine Verwandtschaft, dass ich die Kinder seiner neuen Partnerin bei mir aufnehme – ich zog die Grenze."
     }
   ]
 }
