@@ -1,5 +1,5 @@
 {
-  "episode_counter": 158,
+  "episode_counter": 160,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1026,6 +1026,21 @@
       "views": 5,
       "likes": 1,
       "comments": 1
+    },
+    {
+      "video_id": "NeiK9URjrUo",
+      "url": "https://www.youtube.com/watch?v=NeiK9URjrUo",
+      "published_at": "2026-12-27T11:16:42.431279+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Mein Vater nannte mich wertlos – bis mein digitales Hotel viral ging",
+      "thumbnail_hook_de": "ER WOLLTE MICH LÖSCHEN. JETZT KOMMT DER BOOM.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Mein Vater nannte mich am Telefon eine brotlose Künstlerin und strich meinen Namen vom Erbe – bis mein digitales Familienhotel im Schwarzwald viral ging.",
+      "duration_sec": 936.3,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
