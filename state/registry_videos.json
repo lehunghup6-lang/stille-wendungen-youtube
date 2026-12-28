@@ -1,5 +1,5 @@
 {
-  "episode_counter": 168,
+  "episode_counter": 171,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1093,6 +1093,21 @@
       "voice_cast": "de_katja_intimate",
       "source_motif": "Meine cholerische Abteilungsleiterin in Hamburg will mich wegen angeblicher Untätigkeit fristlos entlassen – bis ich ihr schriftliche Arbeitsanweisungen vorlege, die sie selbst unterschrieben hat.",
       "duration_sec": 1088.7,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "eW23cSpZOrY",
+      "url": "https://www.youtube.com/watch?v=eW23cSpZOrY",
+      "published_at": "2026-12-28T16:19:45.679715+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Mein Mann hielt mich für naiv – bis seine Sprachnachricht lief",
+      "thumbnail_hook_de": "ER VERSPOCH MEIN HAUS. DANN KLICKTE ICH.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Mein Mann lachte mit seiner neuen Partnerin im Garten über meine angebliche Naivität, während ich unten im Wohnzimmer saß – bis er vergaß, dass sein Diensthandy auf die gemeinsame Stereoanlage im Haus geschaltet war.",
+      "duration_sec": 914.97,
       "qc_score": 100,
       "notify_subscribers": false
     }
