@@ -1,5 +1,5 @@
 {
-  "episode_counter": 171,
+  "episode_counter": 175,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1108,6 +1108,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Mein Mann lachte mit seiner neuen Partnerin im Garten über meine angebliche Naivität, während ich unten im Wohnzimmer saß – bis er vergaß, dass sein Diensthandy auf die gemeinsame Stereoanlage im Haus geschaltet war.",
       "duration_sec": 914.97,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "Ryvi0NXyJSg",
+      "url": "https://www.youtube.com/watch?v=Ryvi0NXyJSg",
+      "published_at": "2026-12-28T19:45:03.987291+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Mein Nachbar forderte den Abriss meines Dachgartens – bis das Archiv sprach",
+      "thumbnail_hook_de": "ER WOLLTE MEINEN GARTEN WEG. DAS ARCHIV SPRACH.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Mein Nachbar behauptete auf der Eigentümerversammlung in München steif und fest, mein privater Dachgarten sei illegal und müsse auf meine Kosten abgerissen werden – bis die historische Baugenehmigung aus dem Jahr 1974 auftauchte.",
+      "duration_sec": 884.97,
       "qc_score": 100,
       "notify_subscribers": false
     }
