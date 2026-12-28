@@ -1870,5 +1870,27 @@
     "conflict_motif": "Jeden Monat überwies ich meiner Schwiegermutter in Stuttgart treu 400 Euro zur Unterstützung, während oben im Haus rauschende Feste gefeiert wurden – bis ich erfuhr, dass nie ein Cent bei ihr angekommen war.",
     "status": "new",
     "added_at": "2026-12-27T11:35:13.316542+00:00"
+  },
+  {
+    "id": "scout_1798434055_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Claudias Geschichtenstube",
+    "source_video_id": "6Hj4VHvn_Xo",
+    "source_views": 172000,
+    "outlier_ratio": 4.2,
+    "viral_score": 92,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Der vorgezeigte Erbbaurechtsvertrag und die notarielle Generalvollmacht der Gründerfamilie, die die Angestellte als Mehrheitseigentümerin ausweisen.",
+    "plot_beats_5act": [
+      "Akt 1: Die herablassende Zurechtweisung der neuen Hoteldirektion gegenüber der verdienten, mittlerweile körperlich eingeschränkten Mitarbeiterin in der Hamburger Lobby.",
+      "Akt 2: Die fristlose Kündigung im Beisein von schockierten Gästen und die arrogante Selbstsicherheit der Direktion.",
+      "Akt 3: Die betroffene Angestellte zieht eine alte, sorgfältig verwahrte Mappe aus ihrer Tasche.",
+      "Akt 4: Das Treffen im Konferenzraum mit dem herbeigerufenen Firmenanwalt, bei dem die wahren Besitzverhältnisse auf den Tisch gelegt werden.",
+      "Akt 5: Die sofortige Freistellung der arroganten Führungskraft und die friedliche, gerechte Neuausrichtung des Traditionshotels."
+    ],
+    "conflict_motif": "Die arrogante Hotelleitung in Hamburg verweigert der langjährigen Zimmerfrau im Rollstuhl den Zugang zum Aufzug – kurz darauf wird bekannt, wem das gesamte Gebäude rechtlich gehört.",
+    "status": "new",
+    "added_at": "2026-12-28T05:00:55.284403+00:00"
   }
 ]

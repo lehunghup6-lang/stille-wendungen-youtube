@@ -1,47 +1,47 @@
 {
-  "audited_at_utc": "2026-12-27T11:35:14.702269+00:00",
+  "audited_at_utc": "2026-12-28T05:00:56.380003+00:00",
   "channel_health_score": 100,
-  "total_published_videos": 58,
+  "total_published_videos": 60,
   "recent_window": 16,
   "avg_recent_qc_score": 99.6,
   "watchlist_active_channels": 48,
-  "story_bank_unused_total": 42,
+  "story_bank_unused_total": 41,
   "story_bank_unused_by_pillar": {
     "arbeitsplatz": 6,
-    "familie_erbe": 26,
-    "ehe_verrat": 5,
-    "nachbarschaft_alltag": 5
+    "familie_erbe": 27,
+    "ehe_verrat": 4,
+    "nachbarschaft_alltag": 4
   },
   "diversity_check": {
     "pillars": {
-      "arbeitsplatz": 3,
+      "nachbarschaft_alltag": 6,
+      "familie_erbe": 3,
       "ehe_verrat": 5,
-      "nachbarschaft_alltag": 5,
-      "familie_erbe": 3
+      "arbeitsplatz": 2
     },
     "art_styles": {
-      "oil_european": 5,
-      "film_35mm": 3,
+      "film_35mm": 2,
       "noir_cinema": 6,
-      "watercolor_ink": 2
+      "oil_european": 4,
+      "watercolor_ink": 4
     },
     "thumbnail_styles": {
-      "magazine_left": 4,
+      "cinema_gradient": 5,
       "clean_duo": 4,
-      "cinema_gradient": 4,
-      "vox_highlight": 4
+      "vox_highlight": 4,
+      "magazine_left": 3
     },
     "voice_casts": {
-      "de_florian_deep": 2,
-      "de_katja_intimate": 9,
-      "de_seraphina_warm": 5
+      "de_katja_intimate": 8,
+      "de_seraphina_warm": 7,
+      "de_florian_deep": 1
     },
     "back_to_back_template_repeats": 0
   },
   "top_analytics_pillar": {
     "key": "familie_erbe",
     "count": 11,
-    "avg_composite": 224.5
+    "avg_composite": 240.7
   },
   "flags": []
 }

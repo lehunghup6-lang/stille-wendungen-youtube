@@ -321,7 +321,7 @@
       "duration_sec": 994.63,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 96,
+      "views": 98,
       "likes": 1,
       "comments": 1
     },
@@ -393,7 +393,7 @@
       "duration_sec": 917.57,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 103,
+      "views": 105,
       "likes": 0,
       "comments": 1
     },
@@ -519,7 +519,7 @@
       "duration_sec": 940.27,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 26,
+      "views": 27,
       "likes": 0,
       "comments": 1
     },
@@ -807,7 +807,7 @@
       "duration_sec": 897.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 114,
+      "views": 115,
       "likes": 0,
       "comments": 1
     },
@@ -879,7 +879,7 @@
       "duration_sec": 949.13,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 92,
+      "views": 110,
       "likes": 0,
       "comments": 1
     },
@@ -897,7 +897,7 @@
       "duration_sec": 792.13,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 9,
+      "views": 10,
       "likes": 0,
       "comments": 1
     },
@@ -915,7 +915,7 @@
       "duration_sec": 823.43,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 54,
+      "views": 58,
       "likes": 0,
       "comments": 1
     },
@@ -933,7 +933,7 @@
       "duration_sec": 761.37,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 40,
+      "views": 123,
       "likes": 0,
       "comments": 1
     },
@@ -951,7 +951,7 @@
       "duration_sec": 881.47,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 23,
+      "views": 27,
       "likes": 1,
       "comments": 1
     },
@@ -969,7 +969,7 @@
       "duration_sec": 882.4,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 39,
+      "views": 41,
       "likes": 0,
       "comments": 1
     },
@@ -987,7 +987,7 @@
       "duration_sec": 858.83,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 87,
+      "views": 151,
       "likes": 2,
       "comments": 1
     },
@@ -1005,8 +1005,8 @@
       "duration_sec": 1127.17,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 34,
-      "likes": 0,
+      "views": 59,
+      "likes": 1,
       "comments": 1
     },
     {
@@ -1023,7 +1023,7 @@
       "duration_sec": 867.57,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 7,
+      "views": 18,
       "likes": 1,
       "comments": 1
     },
@@ -1041,8 +1041,8 @@
       "duration_sec": 936.3,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 0,
-      "likes": 0,
+      "views": 44,
+      "likes": 2,
       "comments": 1
     },
     {
@@ -1058,7 +1058,10 @@
       "source_motif": "Mein Mann meldet mich spurlos vermisst, um an unsere gemeinsame Berliner Immobilie zu kommen – bis die Anrufaufzeichnung vom Festnetz das Gegenteil beweist.",
       "duration_sec": 1046.6,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 26,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "gXuUVdO2HFY",
@@ -1073,7 +1076,10 @@
       "source_motif": "Die lokale Vereinigung in unserem bayerischen Wohnpark verbot mir jede private Nutzung meines Zufahrtsweges – bis ich den exklusiven Grundbucheintrag vorlegte.",
       "duration_sec": 1054.87,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 36,
+      "likes": 3,
+      "comments": 1
     }
   ]
 }
