@@ -1570,8 +1570,10 @@
       "Akt 5: Meine Entschädigung, die Beförderung auf einen anderen Posten und meine innere Genugtuung."
     ],
     "conflict_motif": "Meine cholerische Abteilungsleiterin in Hamburg will mich wegen angeblicher Untätigkeit fristlos entlassen – bis ich ihr schriftliche Arbeitsanweisungen vorlege, die sie selbst unterschrieben hat.",
-    "status": "new",
-    "added_at": "2026-12-25T05:00:59.431686+00:00"
+    "status": "published",
+    "added_at": "2026-12-25T05:00:59.431686+00:00",
+    "used_at": "2026-12-28T06:53:48.810579+00:00",
+    "video_id": "2bXdso-XYWw"
   },
   {
     "id": "scout_1798174859_4",
