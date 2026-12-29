@@ -1,5 +1,5 @@
 {
-  "episode_counter": 177,
+  "episode_counter": 180,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1147,6 +1147,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Jeden Monat überwies ich meiner Schwiegermutter in Stuttgart treu 400 Euro zur Unterstützung, während oben im Haus rauschende Feste gefeiert wurden – bis ich erfuhr, dass nie ein Cent bei ihr angekommen war.",
       "duration_sec": 1065.83,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "icpnIH2KrP8",
+      "url": "https://www.youtube.com/watch?v=icpnIH2KrP8",
+      "published_at": "2026-12-29T16:28:29.223500+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "„Du hast 24 Stunden!“ schrie sie – doch das Haus gehörte längst mir",
+      "thumbnail_hook_de": "SIE WOLLTE MICH RAUSWERFEN. DANN KAM DER NOTAR.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Nach der Unterschrift unter den schnellen Scheidungsvertrag gab mir meine Schwiegermutter in München genau 24 Stunden Zeit, um die Villa zu räumen – sie ahnte nichts von meinem Namen im Grundbuch.",
+      "duration_sec": 936.07,
       "qc_score": 100,
       "notify_subscribers": false
     }
