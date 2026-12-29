@@ -501,7 +501,7 @@
       "duration_sec": 963.97,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 92,
+      "views": 93,
       "likes": 3,
       "comments": 1
     },
@@ -591,7 +591,7 @@
       "duration_sec": 787.27,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 82,
+      "views": 83,
       "likes": 0,
       "comments": 1
     },
@@ -609,7 +609,7 @@
       "duration_sec": 929.27,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 57,
+      "views": 58,
       "likes": 2,
       "comments": 1
     },
@@ -717,7 +717,7 @@
       "duration_sec": 932.43,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 100,
+      "views": 101,
       "likes": 2,
       "comments": 3
     },
@@ -771,7 +771,7 @@
       "duration_sec": 906.07,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 5,
+      "views": 6,
       "likes": 0,
       "comments": 1
     },
@@ -789,7 +789,7 @@
       "duration_sec": 841.8,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 92,
+      "views": 93,
       "likes": 1,
       "comments": 1
     },
@@ -807,7 +807,7 @@
       "duration_sec": 897.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 115,
+      "views": 116,
       "likes": 0,
       "comments": 1
     },
@@ -879,7 +879,7 @@
       "duration_sec": 949.13,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 110,
+      "views": 113,
       "likes": 0,
       "comments": 1
     },
@@ -933,8 +933,8 @@
       "duration_sec": 761.37,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 123,
-      "likes": 0,
+      "views": 151,
+      "likes": 2,
       "comments": 1
     },
     {
@@ -951,7 +951,7 @@
       "duration_sec": 881.47,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 27,
+      "views": 33,
       "likes": 1,
       "comments": 1
     },
@@ -969,7 +969,7 @@
       "duration_sec": 882.4,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 41,
+      "views": 42,
       "likes": 0,
       "comments": 1
     },
@@ -987,7 +987,7 @@
       "duration_sec": 858.83,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 151,
+      "views": 204,
       "likes": 2,
       "comments": 1
     },
@@ -1005,7 +1005,7 @@
       "duration_sec": 1127.17,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 59,
+      "views": 70,
       "likes": 1,
       "comments": 1
     },
@@ -1023,7 +1023,7 @@
       "duration_sec": 867.57,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 18,
+      "views": 20,
       "likes": 1,
       "comments": 1
     },
@@ -1041,8 +1041,8 @@
       "duration_sec": 936.3,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 44,
-      "likes": 2,
+      "views": 81,
+      "likes": 3,
       "comments": 1
     },
     {
@@ -1059,8 +1059,8 @@
       "duration_sec": 1046.6,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 26,
-      "likes": 0,
+      "views": 45,
+      "likes": 1,
       "comments": 1
     },
     {
@@ -1077,7 +1077,7 @@
       "duration_sec": 1054.87,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 36,
+      "views": 88,
       "likes": 3,
       "comments": 1
     },
@@ -1094,7 +1094,10 @@
       "source_motif": "Meine cholerische Abteilungsleiterin in Hamburg will mich wegen angeblicher Untätigkeit fristlos entlassen – bis ich ihr schriftliche Arbeitsanweisungen vorlege, die sie selbst unterschrieben hat.",
       "duration_sec": 1088.7,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 48,
+      "likes": 1,
+      "comments": 1
     },
     {
       "video_id": "eW23cSpZOrY",
@@ -1109,7 +1112,10 @@
       "source_motif": "Mein Mann lachte mit seiner neuen Partnerin im Garten über meine angebliche Naivität, während ich unten im Wohnzimmer saß – bis er vergaß, dass sein Diensthandy auf die gemeinsame Stereoanlage im Haus geschaltet war.",
       "duration_sec": 914.97,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 28,
+      "likes": 1,
+      "comments": 1
     },
     {
       "video_id": "Ryvi0NXyJSg",
@@ -1124,7 +1130,10 @@
       "source_motif": "Mein Nachbar behauptete auf der Eigentümerversammlung in München steif und fest, mein privater Dachgarten sei illegal und müsse auf meine Kosten abgerissen werden – bis die historische Baugenehmigung aus dem Jahr 1974 auftauchte.",
       "duration_sec": 884.97,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 8,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }

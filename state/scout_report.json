@@ -1,25 +1,41 @@
 {
-  "run_at_utc": "2026-12-28T05:00:55.385527+00:00",
+  "run_at_utc": "2026-12-29T05:01:36.631574+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 9,
+  "unique_outliers_found": 81,
   "captions_mined": 0,
-  "new_blueprints_added": 1,
-  "total_bank_size": 101,
+  "new_blueprints_added": 3,
+  "total_bank_size": 104,
   "unused_by_pillar": {
-    "arbeitsplatz": 6,
-    "familie_erbe": 27,
+    "arbeitsplatz": 5,
+    "familie_erbe": 29,
     "ehe_verrat": 4,
-    "nachbarschaft_alltag": 4
+    "nachbarschaft_alltag": 3
   },
   "top_added_samples": [
     {
-      "id": "scout_1798434055_0",
+      "id": "scout_1798520496_0",
       "pillar": "familie_erbe",
       "viral_score": 92,
       "source_channel": "Claudias Geschichtenstube",
-      "source_views": 172000,
-      "conflict_motif": "Die arrogante Hotelleitung in Hamburg verweigert der langjährigen Zimmerfrau im Rollstuhl den Zugang zum Aufzug – kurz darauf wird bekannt, wem das gesamte Gebäude rechtlich gehört."
+      "source_views": 173982,
+      "conflict_motif": "Jahrelang organisierte ich als treue Schwiegertochter jede Familienfeier in Stuttgart alleine – bis man mir beim Sonntagskaffee eine detaillierte Aufstellung meiner angeblichen Unfähigkeit vorlegte."
+    },
+    {
+      "id": "scout_1798520496_1",
+      "pillar": "ehe_verrat",
+      "viral_score": 90,
+      "source_channel": "Nhất Bối Audio",
+      "source_views": 41091,
+      "conflict_motif": "Nach der Unterschrift unter den schnellen Scheidungsvertrag gab mir meine Schwiegermutter in München genau 24 Stunden Zeit, um die Villa zu räumen – sie ahnte nichts von meinem Namen im Grundbuch."
+    },
+    {
+      "id": "scout_1798520496_2",
+      "pillar": "familie_erbe",
+      "viral_score": 88,
+      "source_channel": "Zweites Versprechen Films",
+      "source_views": 59512,
+      "conflict_motif": "Acht Jahre lang pflegte ich meine bettlägerige Mutter in Hamburg, während meine Schwester sich nie blicken ließ – bis sie nach der Beerdigung mit einem handgeschriebenen Testament ankam."
     }
   ]
 }

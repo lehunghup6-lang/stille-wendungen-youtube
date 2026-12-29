@@ -1898,5 +1898,71 @@
     "conflict_motif": "Die arrogante Hotelleitung in Hamburg verweigert der langjährigen Zimmerfrau im Rollstuhl den Zugang zum Aufzug – kurz darauf wird bekannt, wem das gesamte Gebäude rechtlich gehört.",
     "status": "new",
     "added_at": "2026-12-28T05:00:55.284403+00:00"
+  },
+  {
+    "id": "scout_1798520496_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Claudias Geschichtenstube",
+    "source_video_id": "nmaWMHHbn8E",
+    "source_views": 173982,
+    "outlier_ratio": 4.1,
+    "viral_score": 92,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Ich präsentiere die unterschriebenen Bewirtungsbelege der letzten fünf Jahre, die beweisen, dass die feiernde Verwandtschaft jeden Cent aus meiner privaten Kasse ausgegeben hat.",
+    "plot_beats_5act": [
+      "Akt 1: Die jährliche Kaffeetafel im Stuttgarter Vorort und der arrogante Vorwurf der Undankbarkeit.",
+      "Akt 2: Die Verwandten fordern selbstverständlich die Ausrichtung der kommenden Goldenen Hochzeit durch mich.",
+      "Akt 3: Ich lächle ruhig, gehe in mein Arbeitszimmer und hole den blauen Ordner mit sämtlichen Kontoauszügen.",
+      "Akt 4: Am Kaffeetisch lege ich statt der Zusage eine präzise Schuldenaufstellung für jeden Einzelnen vor.",
+      "Akt 5: Das abrupte Schweigen der Familie, mein Auszug aus dem Organisationskomitee und der Gewinn inneren Friedens."
+    ],
+    "conflict_motif": "Jahrelang organisierte ich als treue Schwiegertochter jede Familienfeier in Stuttgart alleine – bis man mir beim Sonntagskaffee eine detaillierte Aufstellung meiner angeblichen Unfähigkeit vorlegte.",
+    "status": "new",
+    "added_at": "2026-12-29T05:01:36.351924+00:00"
+  },
+  {
+    "id": "scout_1798520496_1",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Nhất Bối Audio",
+    "source_video_id": "a8-CqfeTX0c",
+    "source_views": 41091,
+    "outlier_ratio": 3.78,
+    "viral_score": 90,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Der Notarvertrag aus der gemeinsamen Vorehe, den mein Exmann bei der Heirat verheimlichen wollte, aber den ich als alleinige Eigentümerin ausweise.",
+    "plot_beats_5act": [
+      "Akt 1: Die eiskalte Aufforderung zum Auszug im hellen Foyer der Münchner Stadtvilla.",
+      "Akt 2: Der Spott der Familie und das arrogante Klatschen der Schwiegermutter.",
+      "Akt 3: Mein ruhiger Gang zum Tresor und das Herausholen des echten Grundbuchauszugs.",
+      "Akt 4: Das Eintreffen meines Anwalts am nächsten Morgen genau zur angekündigten Frist.",
+      "Akt 5: Der plötzliche Rollentausch und das leere Haus, das ich nun ganz legal für mich behalte."
+    ],
+    "conflict_motif": "Nach der Unterschrift unter den schnellen Scheidungsvertrag gab mir meine Schwiegermutter in München genau 24 Stunden Zeit, um die Villa zu räumen – sie ahnte nichts von meinem Namen im Grundbuch.",
+    "status": "new",
+    "added_at": "2026-12-29T05:01:36.351924+00:00"
+  },
+  {
+    "id": "scout_1798520496_2",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Zweites Versprechen Films",
+    "source_video_id": "QInWL69uwNo",
+    "source_views": 59512,
+    "outlier_ratio": 4.09,
+    "viral_score": 88,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Die digitalen Einkaufszettel und der tägliche Medikamentenplan auf dem Smartphone, die beweisen, dass die Erblasserin seit Jahren handlungsunfähig war.",
+    "plot_beats_5act": [
+      "Akt 1: Die Testamentsverlesung am Küchentisch in Hamburg-Blankenese und die kalte Rauswurf-Drohung.",
+      "Akt 2: Die Arroganz der Schwester, die sich als Alleinerbin des Hauses fühlt.",
+      "Akt 3: Die Durchsicht der digitalen Notizen und Sprachmemos unserer verstorbenen Mutter.",
+      "Akt 4: Der Gerichtstermin, bei dem ich das digitale Protokoll der letzten Jahre vorlege.",
+      "Akt 5: Die juristische Nichtigerklärung des Testaments und mein Entschluss, das Haus zu verkaufen."
+    ],
+    "conflict_motif": "Acht Jahre lang pflegte ich meine bettlägerige Mutter in Hamburg, während meine Schwester sich nie blicken ließ – bis sie nach der Beerdigung mit einem handgeschriebenen Testament ankam.",
+    "status": "new",
+    "added_at": "2026-12-29T05:01:36.351924+00:00"
   }
 ]
