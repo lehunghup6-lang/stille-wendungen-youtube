@@ -1,5 +1,5 @@
 {
-  "episode_counter": 175,
+  "episode_counter": 177,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1134,6 +1134,21 @@
       "views": 8,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "-f4yHS3__O4",
+      "url": "https://www.youtube.com/watch?v=-f4yHS3__O4",
+      "published_at": "2026-12-29T11:22:45.650928+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "132 Monate zahlte ich für meine Schwiegermutter – bis ich die Wahrheit erfuhr",
+      "thumbnail_hook_de": "132 ÜBERWEISUNGEN. KEIN CENT KAM AN.",
+      "art_style": "oil_european",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Jeden Monat überwies ich meiner Schwiegermutter in Stuttgart treu 400 Euro zur Unterstützung, während oben im Haus rauschende Feste gefeiert wurden – bis ich erfuhr, dass nie ein Cent bei ihr angekommen war.",
+      "duration_sec": 1065.83,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
