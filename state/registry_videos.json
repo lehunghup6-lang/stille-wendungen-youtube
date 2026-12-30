@@ -1,5 +1,5 @@
 {
-  "episode_counter": 184,
+  "episode_counter": 185,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1188,6 +1188,21 @@
       "views": 0,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "zB9Pncode4c",
+      "url": "https://www.youtube.com/watch?v=zB9Pncode4c",
+      "published_at": "2026-12-30T06:50:37.068314+00:00",
+      "pillar": "arbeitsplatz",
+      "title_de": "11 Jahre Treue zerstört: Als der Zoll vor mir stand",
+      "thumbnail_hook_de": "SIE LACHTEN MICH AUS. DANN KAM DER ZOLL.",
+      "art_style": "oil_european",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Jahrelang wurde meine unscheinbare Kontrollarbeit belächelt – bis durch mein Fehlen am ersten Urlaubstag ein massiver behördlicher Verstoß drohte.",
+      "duration_sec": 1051.63,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
