@@ -1,5 +1,5 @@
 {
-  "episode_counter": 185,
+  "episode_counter": 189,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1201,6 +1201,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Jahrelang wurde meine unscheinbare Kontrollarbeit belächelt – bis durch mein Fehlen am ersten Urlaubstag ein massiver behördlicher Verstoß drohte.",
       "duration_sec": 1051.63,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "W4uCi8P2zEE",
+      "url": "https://www.youtube.com/watch?v=W4uCi8P2zEE",
+      "published_at": "2026-12-30T19:51:54.934003+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Rauswurf aus dem Gartenverein: Doch meine Fotos entlarvten sie",
+      "thumbnail_hook_de": "„RAUS HIER!“ DOCH MEINE BILDER SAGTEN NEIN.",
+      "art_style": "oil_european",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_florian_deep",
+      "source_motif": "Der Schrebergarten-Vorstand wollte mich wegen angeblicher Verwahrlosung ausschließen – bis die Vorher-Nachher-Bilder sprachen.",
+      "duration_sec": 835.07,
       "qc_score": 100,
       "notify_subscribers": false
     }
