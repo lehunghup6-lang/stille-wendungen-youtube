@@ -52,6 +52,8 @@ jobs:
       - name: BOT #1 — Multi-Channel High-View Audio Outlier Scout & Transcreator (0 YT Quota)
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
           DOW=$(date -u +%u)
           DISC=""
