@@ -1970,5 +1970,49 @@
     "conflict_motif": "Acht Jahre lang pflegte ich meine bettlägerige Mutter in Hamburg, während meine Schwester sich nie blicken ließ – bis sie nach der Beerdigung mit einem handgeschriebenen Testament ankam.",
     "status": "new",
     "added_at": "2026-12-29T05:01:36.351924+00:00"
+  },
+  {
+    "id": "scout_1798608524_0",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "DarkFluff",
+    "source_video_id": "NkU531v0mbA",
+    "source_views": 40412,
+    "outlier_ratio": 1.01,
+    "viral_score": 92,
+    "hook_archetype": "the_hidden_document",
+    "twist_mechanism": "Der ältere, rechtskräftig registrierte Schenkungsvertrag mit notarieller Beglaubigung, der das spätere, einseitig verfasste Testament rechtlich nichtig macht.",
+    "plot_beats_5act": [
+      "Akt 1: Kurz nach der Beerdigung meines Vaters taucht meine Schwägerin mit einem angeblich neuen Testament auf und verlangt meinen sofortigen Auszug aus dem Haus.",
+      "Akt 2: Die Schwägerin beginnt, meine Möbel auf den Gehweg zu stellen und engagiert einen Schlüsseldienst, während sie mich vor den Nachbarn als mittellose Eindringlingin diffamiert.",
+      "Akt 3: Ich bewahre absolute Ruhe, während ich das Haus durchsuche und in einem versteckten Fach des alten Sekretärs den Original-Schenkungsvertrag finde, den mein Vater mir vor Jahren zur Absicherung überreichte.",
+      "Akt 4: Beim gemeinsamen Termin mit ihrem Anwalt präsentiere ich das Dokument, das beweist, dass das Haus bereits seit Jahren in meinem Eigentum steht und das neue Testament gegenstandslos ist.",
+      "Akt 5: Die Schwägerin muss das Haus unverzüglich verlassen und trägt die Anwaltskosten, während ich endlich in meinem rechtmäßigen Zuhause zur Ruhe komme."
+    ],
+    "conflict_motif": "Meine Schwägerin wollte mich nach dem Tod meines Vaters mit einem gefälschten Testament aus dem Elternhaus drängen – bis ich den echten, notariell hinterlegten Schenkungsvertrag aus dem Tresor holte.",
+    "status": "new",
+    "added_at": "2026-12-30T05:28:44.734950+00:00"
+  },
+  {
+    "id": "scout_1798608524_1",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:en_story",
+    "source_channel": "DarkFluff",
+    "source_video_id": "OGpaL2749ok",
+    "source_views": 41000,
+    "outlier_ratio": 1.02,
+    "viral_score": 88,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Die vertragliche Bindungsklausel, die bei einseitiger Änderung der Service-Standards durch den Dienstleister ein sofortiges, kostenloses Sonderkündigungsrecht für den Kunden vorsieht.",
+    "plot_beats_5act": [
+      "Akt 1: Der neue Chef stellt mich vor versammelter Mannschaft als 'altmodisch' hin und erzwingt eine sofortige Umstellung meiner bewährten Arbeitsweise auf sein neues System.",
+      "Akt 2: Trotz meiner schriftlichen Warnung vor den vertraglichen Konsequenzen zwingt er mich, die alten Prozesse binnen 24 Stunden komplett zu löschen.",
+      "Akt 3: Ich dokumentiere seine Anweisungen per E-Mail und warte geduldig ab, während das System durch seine Änderungen bei den drei wichtigsten Großkunden Fehlermeldungen produziert.",
+      "Akt 4: Die Kunden kündigen aufgrund der vertraglichen Verstöße fristlos; ich lege dem Geschäftsführer das Protokoll vor, das beweist, dass ich vor genau diesen Schritten gewarnt hatte.",
+      "Akt 5: Der Chef wird aufgrund des hohen finanziellen Schadens freigestellt, während ich meine bewährte Arbeitsweise wieder aufnehmen darf."
+    ],
+    "conflict_motif": "Mein neuer Abteilungsleiter wollte meine langjährigen, bewährten Arbeitsabläufe durch eine chaotische Umstrukturierung ersetzen – bis er sah, dass er damit die exklusiven Verträge unserer wichtigsten Stammkunden kündigte.",
+    "status": "new",
+    "added_at": "2026-12-30T05:28:44.734950+00:00"
   }
 ]
