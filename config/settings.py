@@ -357,7 +357,9 @@ AD_UNSAFE_TERMS = [
     "hitler",
     "terroranschlag",
     "for kids",
-    "für kinder",
+    "made for kids",
+    "speziell für kinder",
+    "für kinder geeignet",
     "kinderlied",
 ]
 

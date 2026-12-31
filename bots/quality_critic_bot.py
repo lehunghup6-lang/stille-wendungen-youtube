@@ -61,7 +61,7 @@ WEAK_OPENERS = (
 COPPA_BANNED_TERMS = (
     "for kids", "kids song", "nursery rhyme", "nursery rhymes", "toddler", "toddlers",
     "preschool", "baby shark", "cocomelon", "kids tv", "children's song", "abc song",
-    "kindergarten songs", "lullaby for babies", "für kinder", "kinderlied", "kleinkinder",
+    "kindergarten songs", "lullaby for babies", "speziell für kinder", "für kinder geeignet", "kinderlied", "kleinkinder",
     "cho bé", "thiếu nhi", "các bé ơi", "nhạc thiếu nhi",
 )
 VN_LEAK_RX = re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỷỹỵ]")
