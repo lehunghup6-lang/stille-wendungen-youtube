@@ -1,33 +1,25 @@
 {
-  "run_at_utc": "2026-12-30T05:28:44.960229+00:00",
+  "run_at_utc": "2026-12-31T05:00:42.865439+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 14,
+  "unique_outliers_found": 1,
   "captions_mined": 0,
-  "new_blueprints_added": 2,
-  "total_bank_size": 106,
+  "new_blueprints_added": 1,
+  "total_bank_size": 107,
   "unused_by_pillar": {
     "arbeitsplatz": 6,
     "familie_erbe": 29,
     "ehe_verrat": 3,
-    "nachbarschaft_alltag": 2
+    "nachbarschaft_alltag": 1
   },
   "top_added_samples": [
     {
-      "id": "scout_1798608524_0",
-      "pillar": "familie_erbe",
-      "viral_score": 92,
-      "source_channel": "DarkFluff",
-      "source_views": 40412,
-      "conflict_motif": "Meine Schwägerin wollte mich nach dem Tod meines Vaters mit einem gefälschten Testament aus dem Elternhaus drängen – bis ich den echten, notariell hinterlegten Schenkungsvertrag aus dem Tresor holte."
-    },
-    {
-      "id": "scout_1798608524_1",
+      "id": "scout_1798693242_0",
       "pillar": "arbeitsplatz",
-      "viral_score": 88,
-      "source_channel": "DarkFluff",
-      "source_views": 41000,
-      "conflict_motif": "Mein neuer Abteilungsleiter wollte meine langjährigen, bewährten Arbeitsabläufe durch eine chaotische Umstrukturierung ersetzen – bis er sah, dass er damit die exklusiven Verträge unserer wichtigsten Stammkunden kündigte."
+      "viral_score": 91,
+      "source_channel": "Tuyết Lộc Audio",
+      "source_views": 24000,
+      "conflict_motif": "Meine neue Direktorin in Frankfurt nannte mich vor versammelter Mannschaft eine unqualifizierte Fehlbesetzung und warf mich fristlos raus – bis ich die unterschriebene Übertragung der Hauptmarke auf den Tisch legte."
     }
   ]
 }

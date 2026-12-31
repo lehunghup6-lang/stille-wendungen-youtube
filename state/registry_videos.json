@@ -123,7 +123,7 @@
       "duration_sec": 691.21,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1
     },
@@ -321,7 +321,7 @@
       "duration_sec": 994.63,
       "qc_score": 97,
       "notify_subscribers": false,
-      "views": 98,
+      "views": 99,
       "likes": 1,
       "comments": 1
     },
@@ -411,7 +411,7 @@
       "duration_sec": 1003.87,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 6,
+      "views": 7,
       "likes": 1,
       "comments": 1
     },
@@ -519,7 +519,7 @@
       "duration_sec": 940.27,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 27,
+      "views": 28,
       "likes": 0,
       "comments": 1
     },
@@ -645,7 +645,7 @@
       "duration_sec": 942.83,
       "qc_score": 96,
       "notify_subscribers": false,
-      "views": 28,
+      "views": 29,
       "likes": 1,
       "comments": 1
     },
@@ -699,7 +699,7 @@
       "duration_sec": 1068.23,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 99,
+      "views": 100,
       "likes": 1,
       "comments": 1
     },
@@ -807,7 +807,7 @@
       "duration_sec": 897.7,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 118,
+      "views": 119,
       "likes": 0,
       "comments": 1
     },
@@ -897,7 +897,7 @@
       "duration_sec": 792.13,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 10,
+      "views": 11,
       "likes": 0,
       "comments": 1
     },
@@ -933,7 +933,7 @@
       "duration_sec": 761.37,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 151,
+      "views": 153,
       "likes": 2,
       "comments": 1
     },
@@ -951,7 +951,7 @@
       "duration_sec": 881.47,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 33,
+      "views": 34,
       "likes": 1,
       "comments": 1
     },
@@ -1005,7 +1005,7 @@
       "duration_sec": 1127.17,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 77,
+      "views": 78,
       "likes": 1,
       "comments": 1
     },
@@ -1041,7 +1041,7 @@
       "duration_sec": 936.3,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 97,
+      "views": 108,
       "likes": 3,
       "comments": 1
     },
@@ -1077,7 +1077,7 @@
       "duration_sec": 1054.87,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 100,
+      "views": 120,
       "likes": 3,
       "comments": 1
     },
@@ -1113,7 +1113,7 @@
       "duration_sec": 914.97,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 37,
+      "views": 49,
       "likes": 1,
       "comments": 1
     },
@@ -1131,7 +1131,7 @@
       "duration_sec": 884.97,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 30,
+      "views": 46,
       "likes": 0,
       "comments": 1
     },
@@ -1149,7 +1149,7 @@
       "duration_sec": 1065.83,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 28,
+      "views": 39,
       "likes": 1,
       "comments": 1
     },
@@ -1167,7 +1167,7 @@
       "duration_sec": 936.07,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 29,
+      "views": 50,
       "likes": 1,
       "comments": 1
     },
@@ -1202,7 +1202,10 @@
       "source_motif": "Jahrelang wurde meine unscheinbare Kontrollarbeit belächelt – bis durch mein Fehlen am ersten Urlaubstag ein massiver behördlicher Verstoß drohte.",
       "duration_sec": 1051.63,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 26,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "W4uCi8P2zEE",
@@ -1217,7 +1220,10 @@
       "source_motif": "Der Schrebergarten-Vorstand wollte mich wegen angeblicher Verwahrlosung ausschließen – bis die Vorher-Nachher-Bilder sprachen.",
       "duration_sec": 835.07,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 11,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }

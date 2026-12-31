@@ -2018,5 +2018,27 @@
     "conflict_motif": "Mein neuer Abteilungsleiter wollte meine langjährigen, bewährten Arbeitsabläufe durch eine chaotische Umstrukturierung ersetzen – bis er sah, dass er damit die exklusiven Verträge unserer wichtigsten Stammkunden kündigte.",
     "status": "new",
     "added_at": "2026-12-30T05:28:44.734950+00:00"
+  },
+  {
+    "id": "scout_1798693242_0",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:vn_audio",
+    "source_channel": "Tuyết Lộc Audio",
+    "source_video_id": "MHiLs51bVGE",
+    "source_views": 24000,
+    "outlier_ratio": 2.0,
+    "viral_score": 91,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Die Markenrechte liefen über eine persönliche Lizenz der Erzählerin und waren nicht Teil der Konzernbilanz.",
+    "plot_beats_5act": [
+      "Akt 1: Öffentliche Entlassung in der Frankfurter Werbeagentur wegen angeblicher reiner Dekoration.",
+      "Akt 2: Die Arroganz der neuen Chefin und das arrogante Lachen der Kollegen.",
+      "Akt 3: Das Suchen nach dem Originalvertrag im heimischen Homeoffice.",
+      "Akt 4: Das plötzliche Erscheinen im Konferenzraum und das Vorlegen der Markenlizenz.",
+      "Akt 5: Der sofortige Kollaps der Agenturpläne und der Ausblick auf die eigene Selbstständigkeit."
+    ],
+    "conflict_motif": "Meine neue Direktorin in Frankfurt nannte mich vor versammelter Mannschaft eine unqualifizierte Fehlbesetzung und warf mich fristlos raus – bis ich die unterschriebene Übertragung der Hauptmarke auf den Tisch legte.",
+    "status": "new",
+    "added_at": "2026-12-31T05:00:42.694137+00:00"
   }
 ]
