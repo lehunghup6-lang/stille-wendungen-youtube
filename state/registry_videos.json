@@ -1,5 +1,5 @@
 {
-  "episode_counter": 191,
+  "episode_counter": 194,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1237,6 +1237,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Jahrelang organisierte ich als treue Schwiegertochter jede Familienfeier in Stuttgart alleine – bis man mir beim Sonntagskaffee eine detaillierte Aufstellung meiner angeblichen Unfähigkeit vorlegte.",
       "duration_sec": 901.4,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "31PTCELS0GI",
+      "url": "https://www.youtube.com/watch?v=31PTCELS0GI",
+      "published_at": "2026-12-31T16:17:41.300493+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Sie wollten meine Tränen sehen – doch ich legte das Dokument auf den Tisch",
+      "thumbnail_hook_de": "SIE LACHTEN. BIS ICH DEN ORDNER ÖFFNETE.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Nach dem Tod meines geschiedenen Mannes forderte seine Verwandtschaft, dass ich die Kinder seiner neuen Partnerin bei mir aufnehme – ich zog die Grenze.",
+      "duration_sec": 830.33,
       "qc_score": 100,
       "notify_subscribers": false
     }
