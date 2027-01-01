@@ -1,5 +1,5 @@
 {
-  "episode_counter": 199,
+  "episode_counter": 202,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1291,6 +1291,21 @@
       "voice_cast": "de_seraphina_warm",
       "source_motif": "Meine neue Direktorin in Frankfurt nannte mich vor versammelter Mannschaft eine unqualifizierte Fehlbesetzung und warf mich fristlos raus – bis ich die unterschriebene Übertragung der Hauptmarke auf den Tisch legte.",
       "duration_sec": 744.63,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "yodOWbI5LwQ",
+      "url": "https://www.youtube.com/watch?v=yodOWbI5LwQ",
+      "published_at": "2027-01-01T16:18:58.977226+00:00",
+      "pillar": "ehe_verrat",
+      "title_de": "Mein Mann hielt mich für dumm, bis meine Zwillingsschwester ihn entlarvte",
+      "thumbnail_hook_de": "ER HÖHNTE: DU KANNST NICHTS. DANN KAM SIE.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "magazine_left",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Mein Mann hielt mich jahrelang klein und schüchtern, bis meine Zwillingsschwester, eine erfahrene Kriminalkommissarin aus Wien, zu Besuch kam und den Spieß umdrehte.",
+      "duration_sec": 967.6,
       "qc_score": 100,
       "notify_subscribers": false
     }
