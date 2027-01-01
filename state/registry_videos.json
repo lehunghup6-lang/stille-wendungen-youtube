@@ -1,5 +1,5 @@
 {
-  "episode_counter": 198,
+  "episode_counter": 199,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1278,6 +1278,21 @@
       "views": 1,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "czrzv1wh1so",
+      "url": "https://www.youtube.com/watch?v=czrzv1wh1so",
+      "published_at": "2027-01-01T06:40:39.194527+00:00",
+      "pillar": "arbeitsplatz",
+      "title_de": "Meine Chefin wollte mich ruinieren – bis ich das geheime Dokument zückte",
+      "thumbnail_hook_de": "SIE FEUERTE MICH. DANN KAM DIE LIZENZ.",
+      "art_style": "watercolor_ink",
+      "thumbnail_style": "cinema_gradient",
+      "voice_cast": "de_seraphina_warm",
+      "source_motif": "Meine neue Direktorin in Frankfurt nannte mich vor versammelter Mannschaft eine unqualifizierte Fehlbesetzung und warf mich fristlos raus – bis ich die unterschriebene Übertragung der Hauptmarke auf den Tisch legte.",
+      "duration_sec": 744.63,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
