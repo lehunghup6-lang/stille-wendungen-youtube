@@ -2116,5 +2116,71 @@
     "conflict_motif": "Jahre lang schickte ich monatlich Geld an meine Eltern nach Sachsen, bis ein Schicksalsschlag mich zwang, die Zahlungen zu stoppen — woraufhin sie im Dorf verbreiteten, ich sei spurlos verschwunden.",
     "status": "new",
     "added_at": "2027-01-01T05:01:37.725220+00:00"
+  },
+  {
+    "id": "radar_1798831865_0",
+    "pillar": "ehe_verrat",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Mein Mann wollte mich nach zwanzig Jahren Ehe ohne Cent vor die Tür setzen – bis der alte Ehevertrag beim Notar auftauchte.",
+    "status": "new",
+    "added_at": "2027-01-01T19:31:05.143660+00:00"
+  },
+  {
+    "id": "radar_1798831865_1",
+    "pillar": "ehe_verrat",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Mein Lebensgefährte strich mich klammheimlich aus dem gemeinsamen Hauskauf in Köln – bis meine lückenlosen Kontoauszüge den Betrug bewiesen.",
+    "status": "new",
+    "added_at": "2027-01-01T19:31:05.143660+00:00"
+  },
+  {
+    "id": "radar_1798831865_2",
+    "pillar": "ehe_verrat",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Mein Mann behauptete vor dem Familiengericht in Frankfurt, ich hätte keinen Beitrag geleistet – bis meine säuberlich archivierten Geschäftsbücher das Gegenteil zeigten.",
+    "status": "new",
+    "added_at": "2027-01-01T19:31:05.143660+00:00"
+  },
+  {
+    "id": "radar_1798831865_3",
+    "pillar": "ehe_verrat",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Mein Partner wollte die Ferienwohnung in den Alpen allein übernehmen – bis das Grundbuchamt meinen Alleinbesitz bestätigte.",
+    "status": "new",
+    "added_at": "2027-01-01T19:31:05.143660+00:00"
+  },
+  {
+    "id": "radar_1798831865_4",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Mein Nachbar forderte die Fällung meiner jahrzehntealten Eiche – bis der städtische Baumkataster seine Absichten durchkreuzte.",
+    "status": "published",
+    "added_at": "2027-01-01T19:31:05.143660+00:00",
+    "used_at": "2027-01-01T19:46:20.205086+00:00",
+    "video_id": "OQwTlqSELLg"
+  },
+  {
+    "id": "radar_1798831865_5",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Die Eigentümergemeinschaft in Düsseldorf wollte mir die Vermietung meines Dachgeschosses untersagen – bis ich die originale Baugenehmigung vorlegte.",
+    "status": "new",
+    "added_at": "2027-01-01T19:31:05.143660+00:00"
+  },
+  {
+    "id": "radar_1798831865_6",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Mein Nachbar wollte mir das alleinige Wegerecht über seinen Hof streitig machen – bis der alte Grundbucheintrag aus dem Jahr 1920 verlas.",
+    "status": "new",
+    "added_at": "2027-01-01T19:31:05.143660+00:00"
+  },
+  {
+    "id": "radar_1798831865_7",
+    "pillar": "nachbarschaft_alltag",
+    "source": "weekly_radar_transcreated",
+    "conflict_motif": "Unsere Nachbarn beschwerten sich lautstark über angebliche Ruhestörung in unserem Reihenhaus – bis meine Schalldruckmessung ihren eigenen Lärm entlarvte.",
+    "status": "new",
+    "added_at": "2027-01-01T19:31:05.143660+00:00"
   }
 ]

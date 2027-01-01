@@ -1,5 +1,5 @@
 {
-  "episode_counter": 202,
+  "episode_counter": 206,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1306,6 +1306,21 @@
       "voice_cast": "de_katja_intimate",
       "source_motif": "Mein Mann hielt mich jahrelang klein und schüchtern, bis meine Zwillingsschwester, eine erfahrene Kriminalkommissarin aus Wien, zu Besuch kam und den Spieß umdrehte.",
       "duration_sec": 967.6,
+      "qc_score": 100,
+      "notify_subscribers": false
+    },
+    {
+      "video_id": "OQwTlqSELLg",
+      "url": "https://www.youtube.com/watch?v=OQwTlqSELLg",
+      "published_at": "2027-01-01T19:46:20.203506+00:00",
+      "pillar": "nachbarschaft_alltag",
+      "title_de": "Mein Nachbar wollte meine Eiche fällen – bis das Stadtarchiv sprach",
+      "thumbnail_hook_de": "„DER BAUM MUSS WEG!“ DANN KAM DIE AKTE.",
+      "art_style": "noir_cinema",
+      "thumbnail_style": "clean_duo",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Mein Nachbar forderte die Fällung meiner jahrzehntealten Eiche – bis der städtische Baumkataster seine Absichten durchkreuzte.",
+      "duration_sec": 899.4,
       "qc_score": 100,
       "notify_subscribers": false
     }
