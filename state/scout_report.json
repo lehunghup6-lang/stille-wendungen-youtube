@@ -1,25 +1,41 @@
 {
-  "run_at_utc": "2026-12-31T05:00:42.865439+00:00",
+  "run_at_utc": "2027-01-01T05:01:38.171785+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 1,
+  "unique_outliers_found": 12,
   "captions_mined": 0,
-  "new_blueprints_added": 1,
-  "total_bank_size": 107,
+  "new_blueprints_added": 3,
+  "total_bank_size": 110,
   "unused_by_pillar": {
     "arbeitsplatz": 6,
-    "familie_erbe": 29,
+    "familie_erbe": 30,
     "ehe_verrat": 3,
-    "nachbarschaft_alltag": 1
+    "nachbarschaft_alltag": 0
   },
   "top_added_samples": [
     {
-      "id": "scout_1798693242_0",
-      "pillar": "arbeitsplatz",
-      "viral_score": 91,
-      "source_channel": "Tuyết Lộc Audio",
-      "source_views": 24000,
-      "conflict_motif": "Meine neue Direktorin in Frankfurt nannte mich vor versammelter Mannschaft eine unqualifizierte Fehlbesetzung und warf mich fristlos raus – bis ich die unterschriebene Übertragung der Hauptmarke auf den Tisch legte."
+      "id": "scout_1798779697_0",
+      "pillar": "ehe_verrat",
+      "viral_score": 92,
+      "source_channel": "Seidenstimme",
+      "source_views": 85464,
+      "conflict_motif": "Mein Mann hielt mich jahrelang klein und schüchtern, bis meine Zwillingsschwester, eine erfahrene Kriminalkommissarin aus Wien, zu Besuch kam und den Spieß umdrehte."
+    },
+    {
+      "id": "scout_1798779698_1",
+      "pillar": "familie_erbe",
+      "viral_score": 94,
+      "source_channel": "Seidenstimme",
+      "source_views": 52935,
+      "conflict_motif": "An meinem Geburtstag schenkte mir meine Familie vor versammelter Mannschaft nur ein billiges Rubellos, während mein Bruder eine Luxusreise bekam — zwei Tage später gewann ich den Hauptgewinn."
+    },
+    {
+      "id": "scout_1798779698_2",
+      "pillar": "familie_erbe",
+      "viral_score": 90,
+      "source_channel": "Seidenstimme",
+      "source_views": 31714,
+      "conflict_motif": "Jahre lang schickte ich monatlich Geld an meine Eltern nach Sachsen, bis ein Schicksalsschlag mich zwang, die Zahlungen zu stoppen — woraufhin sie im Dorf verbreiteten, ich sei spurlos verschwunden."
     }
   ]
 }

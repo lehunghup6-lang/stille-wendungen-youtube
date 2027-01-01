@@ -1,88 +1,88 @@
 {
-  "updated_at": "2026-12-31T05:00:44.127086+00:00",
-  "total_videos": 68,
-  "total_views": 3270,
+  "updated_at": "2027-01-01T05:01:39.196990+00:00",
+  "total_videos": 71,
+  "total_views": 3540,
   "by_pillar": [
     {
       "key": "familie_erbe",
-      "count": 12,
-      "avg_composite": 249.8
+      "count": 13,
+      "avg_composite": 245.2
     },
     {
       "key": "ehe_verrat",
-      "count": 20,
-      "avg_composite": 172.6
-    },
-    {
-      "key": "nachbarschaft_alltag",
-      "count": 23,
-      "avg_composite": 167.0
+      "count": 21,
+      "avg_composite": 176.7
     },
     {
       "key": "arbeitsplatz",
       "count": 13,
-      "avg_composite": 162.4
+      "avg_composite": 172.6
+    },
+    {
+      "key": "nachbarschaft_alltag",
+      "count": 24,
+      "avg_composite": 165.5
     }
   ],
   "by_thumbnail_style": [
     {
       "key": "cinema_gradient",
-      "count": 18,
-      "avg_composite": 195.8
+      "count": 19,
+      "avg_composite": 196.8
     },
     {
       "key": "magazine_left",
-      "count": 15,
-      "avg_composite": 188.6
-    },
-    {
-      "key": "vox_highlight",
-      "count": 18,
-      "avg_composite": 174.5
+      "count": 16,
+      "avg_composite": 189.6
     },
     {
       "key": "clean_duo",
       "count": 17,
-      "avg_composite": 171.1
+      "avg_composite": 178.9
+    },
+    {
+      "key": "vox_highlight",
+      "count": 19,
+      "avg_composite": 173.6
     }
   ],
   "by_art_style": [
     {
       "key": "watercolor_ink",
-      "count": 17,
-      "avg_composite": 221.8
+      "count": 18,
+      "avg_composite": 222.6
     },
     {
       "key": "film_35mm",
       "count": 15,
-      "avg_composite": 182.4
+      "avg_composite": 183.0
     },
     {
       "key": "oil_european",
       "count": 18,
-      "avg_composite": 164.3
+      "avg_composite": 172.3
     },
     {
       "key": "noir_cinema",
-      "count": 18,
-      "avg_composite": 163.2
+      "count": 20,
+      "avg_composite": 163.0
     }
   ],
   "by_voice_cast": [
     {
       "key": "de_seraphina_warm",
-      "count": 29,
-      "avg_composite": 198.7
+      "count": 30,
+      "avg_composite": 204.5
     },
     {
       "key": "de_katja_intimate",
-      "count": 26,
-      "avg_composite": 174.8
+      "count": 28,
+      "avg_composite": 174.1
     },
     {
       "key": "de_florian_deep",
       "count": 5,
-      "avg_composite": 170.4
+      "avg_composite": 171.8
     },
     {
       "key": "de_conrad_story",

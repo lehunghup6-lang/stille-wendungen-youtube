@@ -2046,5 +2046,71 @@
     "conflict_motif": "Meine neue Direktorin in Frankfurt nannte mich vor versammelter Mannschaft eine unqualifizierte Fehlbesetzung und warf mich fristlos raus – bis ich die unterschriebene Übertragung der Hauptmarke auf den Tisch legte.",
     "status": "new",
     "added_at": "2026-12-31T05:00:42.694137+00:00"
+  },
+  {
+    "id": "scout_1798779697_0",
+    "pillar": "ehe_verrat",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Seidenstimme",
+    "source_video_id": "xC5ipMNqdrs",
+    "source_views": 85464,
+    "outlier_ratio": 3.37,
+    "viral_score": 92,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Die Zwillingsschwester übernimmt unbemerkt für einen Abend meine Rolle bei einem geschäftlichen Empfang und konfrontiert meinen Mann mit seinen eigenen Intrigen.",
+    "plot_beats_5act": [
+      "Akt 1: Die alltägliche, leise Demütigung zu Hause in München und das unerwartete Eintreffen der Zwillingsschwester.",
+      "Akt 2: Die Schwester bemerkt die Spuren der Unterdrückung und plant eine psychologische Lektion.",
+      "Akt 3: Der Rollentausch am Abend: Die resolute Schwester erscheint an meiner Stelle bei dem wichtigen gesellschaftlichen Termin.",
+      "Akt 4: Die öffentliche Entlarvung meines Mannes vor seinen wichtigsten Geschäftspartnern durch souveränes Auftreten.",
+      "Akt 5: Der Neuanfang, die Trennung und die wiedergewonnene innere Stärke."
+    ],
+    "conflict_motif": "Mein Mann hielt mich jahrelang klein und schüchtern, bis meine Zwillingsschwester, eine erfahrene Kriminalkommissarin aus Wien, zu Besuch kam und den Spieß umdrehte.",
+    "status": "new",
+    "added_at": "2027-01-01T05:01:37.725220+00:00"
+  },
+  {
+    "id": "scout_1798779698_1",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Seidenstimme",
+    "source_video_id": "-kQGWOeO7OM",
+    "source_views": 52935,
+    "outlier_ratio": 2.09,
+    "viral_score": 94,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Ein legal erworbenes Los bringt einen Millionenbetrag ein, den ich vor der geldgierigen Verwandtschaft diskret über eine Familienstiftung absichere.",
+    "plot_beats_5act": [
+      "Akt 1: Die demütigende Geburtstagsfeier in Hamburg, bei der die Verwandtschaft meine bescheidene Lebensweise verspottet.",
+      "Akt 2: Beim Aufräumen entdecke ich im Arbeitszimmer meines Vaters alte Schuldenunterlagen, die zeigen, wie man mich um mein Erbe bringen wollte.",
+      "Akt 3: Die Überprüfung des Rubelloses ergibt einen Gewinn im zweistelligen Millionenenbereich — ich bleibe vollkommen ruhig.",
+      "Akt 4: Die Verwandtschaft lädt mich zu einer großen Feier ein, um mich weiter vorzuführen, doch ich lege den Notarvertrag auf den Tisch.",
+      "Akt 5: Die gerechte Neuordnung der familiären Verhältnisse und mein endgültiger Ausstieg aus toxischen Strukturen."
+    ],
+    "conflict_motif": "An meinem Geburtstag schenkte mir meine Familie vor versammelter Mannschaft nur ein billiges Rubellos, während mein Bruder eine Luxusreise bekam — zwei Tage später gewann ich den Hauptgewinn.",
+    "status": "new",
+    "added_at": "2027-01-01T05:01:37.725220+00:00"
+  },
+  {
+    "id": "scout_1798779698_2",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:de_story",
+    "source_channel": "Seidenstimme",
+    "source_video_id": "b1Fq3OygXf4",
+    "source_views": 31714,
+    "outlier_ratio": 1.25,
+    "viral_score": 90,
+    "hook_archetype": "unpopular_quiet_choice",
+    "twist_mechanism": "Der jüngere Bruder taucht plötzlich auf, um die angebliche 'Verschwundene' zu suchen, und erlebt die überraschende Wahrheit in meinem eigenen, unabhängigen Zuhause.",
+    "plot_beats_5act": [
+      "Akt 1: Jahrelange finanzielle Opfer für die Familie, gefolgt von einem abrupten Stopp nach einem schweren persönlichen Verlust.",
+      "Akt 2: Die Reaktion der Mutter: Aus Stolz und Enttäuschung wird im Heimatort das Gerücht in die Welt gesetzt, ich sei unauffindbar.",
+      "Akt 3: Vier Jahre später steht mein Bruder unerwartet vor meiner Haustür in Köln und hält mich für eine Vermisste.",
+      "Akt 4: Die Mutter plant medienwirksam eine große 'Wiedersehens- und Versöhnungsfeier' in der örtlichen Gemeindehalle.",
+      "Akt 5: Ich erscheine auf dem Fest und kläre die Dorfgemeinschaft vor versammelter Mannschaft über die wahren Motive meiner Familie auf."
+    ],
+    "conflict_motif": "Jahre lang schickte ich monatlich Geld an meine Eltern nach Sachsen, bis ein Schicksalsschlag mich zwang, die Zahlungen zu stoppen — woraufhin sie im Dorf verbreiteten, ich sei spurlos verschwunden.",
+    "status": "new",
+    "added_at": "2027-01-01T05:01:37.725220+00:00"
   }
 ]

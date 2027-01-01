@@ -1023,7 +1023,7 @@
       "duration_sec": 867.57,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 20,
+      "views": 21,
       "likes": 1,
       "comments": 1
     },
@@ -1077,7 +1077,7 @@
       "duration_sec": 1054.87,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 120,
+      "views": 119,
       "likes": 3,
       "comments": 1
     },
@@ -1113,8 +1113,8 @@
       "duration_sec": 914.97,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 49,
-      "likes": 1,
+      "views": 65,
+      "likes": 2,
       "comments": 1
     },
     {
@@ -1131,7 +1131,7 @@
       "duration_sec": 884.97,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 46,
+      "views": 58,
       "likes": 0,
       "comments": 1
     },
@@ -1149,7 +1149,7 @@
       "duration_sec": 1065.83,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 39,
+      "views": 44,
       "likes": 1,
       "comments": 1
     },
@@ -1167,7 +1167,7 @@
       "duration_sec": 936.07,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 50,
+      "views": 58,
       "likes": 1,
       "comments": 1
     },
@@ -1203,7 +1203,7 @@
       "duration_sec": 1051.63,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 26,
+      "views": 158,
       "likes": 0,
       "comments": 1
     },
@@ -1221,7 +1221,7 @@
       "duration_sec": 835.07,
       "qc_score": 100,
       "notify_subscribers": false,
-      "views": 11,
+      "views": 18,
       "likes": 0,
       "comments": 1
     },
@@ -1238,7 +1238,10 @@
       "source_motif": "Jahrelang organisierte ich als treue Schwiegertochter jede Familienfeier in Stuttgart alleine – bis man mir beim Sonntagskaffee eine detaillierte Aufstellung meiner angeblichen Unfähigkeit vorlegte.",
       "duration_sec": 901.4,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 74,
+      "likes": 0,
+      "comments": 1
     },
     {
       "video_id": "31PTCELS0GI",
@@ -1253,7 +1256,10 @@
       "source_motif": "Nach dem Tod meines geschiedenen Mannes forderte seine Verwandtschaft, dass ich die Kinder seiner neuen Partnerin bei mir aufnehme – ich zog die Grenze.",
       "duration_sec": 830.33,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 15,
+      "likes": 1,
+      "comments": 2
     },
     {
       "video_id": "PVxtwLeKkTw",
@@ -1268,7 +1274,10 @@
       "source_motif": "Unsere Nachbarn beschwerten sich permanent über den angeblichen Baulärm aus unserer Wohnung – bis sie erfuhren, dass wir längst ausgezogen waren.",
       "duration_sec": 846.93,
       "qc_score": 100,
-      "notify_subscribers": false
+      "notify_subscribers": false,
+      "views": 1,
+      "likes": 0,
+      "comments": 1
     }
   ]
 }
