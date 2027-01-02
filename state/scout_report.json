@@ -1,41 +1,49 @@
 {
-  "run_at_utc": "2027-01-01T05:01:38.171785+00:00",
+  "run_at_utc": "2027-01-02T05:01:25.900455+00:00",
   "watchlist_channels": 48,
   "new_channels_promoted": [],
-  "unique_outliers_found": 12,
+  "unique_outliers_found": 9,
   "captions_mined": 0,
-  "new_blueprints_added": 3,
-  "total_bank_size": 110,
+  "new_blueprints_added": 4,
+  "total_bank_size": 122,
   "unused_by_pillar": {
-    "arbeitsplatz": 6,
-    "familie_erbe": 30,
-    "ehe_verrat": 3,
-    "nachbarschaft_alltag": 0
+    "arbeitsplatz": 7,
+    "familie_erbe": 31,
+    "ehe_verrat": 6,
+    "nachbarschaft_alltag": 4
   },
   "top_added_samples": [
     {
-      "id": "scout_1798779697_0",
-      "pillar": "ehe_verrat",
+      "id": "scout_1798866085_0",
+      "pillar": "nachbarschaft_alltag",
       "viral_score": 92,
-      "source_channel": "Seidenstimme",
-      "source_views": 85464,
-      "conflict_motif": "Mein Mann hielt mich jahrelang klein und schüchtern, bis meine Zwillingsschwester, eine erfahrene Kriminalkommissarin aus Wien, zu Besuch kam und den Spieß umdrehte."
+      "source_channel": "DarkFluff",
+      "source_views": 43973,
+      "conflict_motif": "Unsere neue Nachbarin in Hamburg belästigte uns täglich mit völlig absurden Lärmbeschwerden, nur um uns aus dem Haus zu drängen – bis wir eine versteckte Kamera installierten."
     },
     {
-      "id": "scout_1798779698_1",
-      "pillar": "familie_erbe",
+      "id": "scout_1798866085_1",
+      "pillar": "arbeitsplatz",
       "viral_score": 94,
-      "source_channel": "Seidenstimme",
-      "source_views": 52935,
-      "conflict_motif": "An meinem Geburtstag schenkte mir meine Familie vor versammelter Mannschaft nur ein billiges Rubellos, während mein Bruder eine Luxusreise bekam — zwei Tage später gewann ich den Hauptgewinn."
+      "source_channel": "DarkFluff",
+      "source_views": 41615,
+      "conflict_motif": "Mein arroganter Filialleiter in einer Kölner Buchhandlung wollte mich unbedingt loswerden und verlangte kurz vor Weihnachten die Stornierung einer riesigen, fehlerfreien Vorbestellung – auf seine schriftliche Anweisung."
     },
     {
-      "id": "scout_1798779698_2",
+      "id": "scout_1798866085_2",
+      "pillar": "arbeitsplatz",
+      "viral_score": 91,
+      "source_channel": "DarkFluff",
+      "source_views": 41601,
+      "conflict_motif": "Unsere neue Abteilungsleiterin in Frankfurt strich allen Mitarbeitern jegliche Überstunden und verlangte perfiderweise unbezahlte Wochenendarbeit für ein wichtiges Audit."
+    },
+    {
+      "id": "scout_1798866085_3",
       "pillar": "familie_erbe",
-      "viral_score": 90,
-      "source_channel": "Seidenstimme",
-      "source_views": 31714,
-      "conflict_motif": "Jahre lang schickte ich monatlich Geld an meine Eltern nach Sachsen, bis ein Schicksalsschlag mich zwang, die Zahlungen zu stoppen — woraufhin sie im Dorf verbreiteten, ich sei spurlos verschwunden."
+      "viral_score": 95,
+      "source_channel": "DarkFluff",
+      "source_views": 40706,
+      "conflict_motif": "Mein dominanter Schwiegervater, der gleichzeitig Vorstand unseres regionalen Sportvereins in München ist, versuchte seit Monaten, mich aus dem Familienunternehmen zu drängen – bis ich ein vertrauliches Gespräch aufzeichnete."
     }
   ]
 }

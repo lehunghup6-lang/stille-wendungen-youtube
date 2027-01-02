@@ -2182,5 +2182,93 @@
     "conflict_motif": "Unsere Nachbarn beschwerten sich lautstark über angebliche Ruhestörung in unserem Reihenhaus – bis meine Schalldruckmessung ihren eigenen Lärm entlarvte.",
     "status": "new",
     "added_at": "2027-01-01T19:31:05.143660+00:00"
+  },
+  {
+    "id": "scout_1798866085_0",
+    "pillar": "nachbarschaft_alltag",
+    "source": "scout_outlier:en_story",
+    "source_channel": "DarkFluff",
+    "source_video_id": "5T0pcDZxLLU",
+    "source_views": 43973,
+    "outlier_ratio": 1.08,
+    "viral_score": 92,
+    "hook_archetype": "in_medias_res_humiliation",
+    "twist_mechanism": "Die Überwachungskamera zeigte nicht nur, dass wir komplett unschuldig waren, sondern filmte sie dabei, wie sie nachts absichtlich selbst den Lärm erzeugte und Beweise manipulierte.",
+    "plot_beats_5act": [
+      "Akt 1: Die ständigen, unberechtigten Beschwerden und Vorwürfe im Treppenhaus.",
+      "Akt 2: Die Eskalation, bei der die Nachbarin mit der Polizei vor unserer Tür steht.",
+      "Akt 3: Die ruhige Installation einer legalen Dashcam am Fenster zur Beweissicherung.",
+      "Akt 4: Die Vorlage des Videomaterials bei der Hausverwaltung und Polizei mit sofortiger Konsequenz.",
+      "Akt 5: Das Aufatmen im Alltag und der Auszug der Nachbarin."
+    ],
+    "conflict_motif": "Unsere neue Nachbarin in Hamburg belästigte uns täglich mit völlig absurden Lärmbeschwerden, nur um uns aus dem Haus zu drängen – bis wir eine versteckte Kamera installierten.",
+    "status": "new",
+    "added_at": "2027-01-02T05:01:25.439628+00:00"
+  },
+  {
+    "id": "scout_1798866085_1",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:en_story",
+    "source_channel": "DarkFluff",
+    "source_video_id": "6tk7iczPlGE",
+    "source_views": 41615,
+    "outlier_ratio": 1.02,
+    "viral_score": 94,
+    "hook_archetype": "countdown_to_notary",
+    "twist_mechanism": "Die genaue Befolgung seiner schriftlichen Anweisung führte zu einem verheerenden Umsatzausbruch für den Konzern, während ich durch seine unterschriebene Mail komplett abgesichert war.",
+    "plot_beats_5act": [
+      "Akt 1: Der cholerische Chef verlangt kurz vor dem Weihnachtsgeschäft unvernünftige Maßnahmen.",
+      "Akt 2: Die mündliche Anweisung wird von mir schriftlich per E-Mail zur Bestätigung eingefordert.",
+      "Akt 3: Die strikte Ausführung der Anweisung führt zum befürchteten Chaos im Lager.",
+      "Akt 4: Die Geschäftsführung greift ein, sieht die Unterschrift des Chefs und entlässt ihn fristlos.",
+      "Akt 5: Meine Rehabilitierung und ein ruhiges Weihnachtsfest ohne den Tyrannen."
+    ],
+    "conflict_motif": "Mein arroganter Filialleiter in einer Kölner Buchhandlung wollte mich unbedingt loswerden und verlangte kurz vor Weihnachten die Stornierung einer riesigen, fehlerfreien Vorbestellung – auf seine schriftliche Anweisung.",
+    "status": "new",
+    "added_at": "2027-01-02T05:01:25.439628+00:00"
+  },
+  {
+    "id": "scout_1798866085_2",
+    "pillar": "arbeitsplatz",
+    "source": "scout_outlier:en_story",
+    "source_channel": "DarkFluff",
+    "source_video_id": "SdSC4nO1bM4",
+    "source_views": 41601,
+    "outlier_ratio": 1.02,
+    "viral_score": 91,
+    "hook_archetype": "calm_contrast_number",
+    "twist_mechanism": "Dank ihrer unbedachten schriftlichen Formulierung 'Jede Extrastunde wird ohne Limit für den Erfolg erfasst' erhielten alle Mitarbeiter ein unwiderrufliches, vom System bestätigtes Überstunden-Guthaben.",
+    "plot_beats_5act": [
+      "Akt 1: Die Ansage der neuen Chefin, dass Einsatz im Unternehmen selbstverständlich unbezahlt ist.",
+      "Akt 2: Die Überarbeitung des internen Schichtplans durch die Chefin mit fatalen Formulierungsfehlern.",
+      "Akt 3: Das Team arbeitet exakt nach ihren Vorgaben und dokumentiert jede Minute rechtssicher.",
+      "Akt 4: Die Abrechnung überrascht die Personalabteilung, die der Chefin die Mehrkosten komplett anlastet.",
+      "Akt 5: Die Chefin wird versetzt, während das Team eine wohlverdiente Auszeit genießt."
+    ],
+    "conflict_motif": "Unsere neue Abteilungsleiterin in Frankfurt strich allen Mitarbeitern jegliche Überstunden und verlangte perfiderweise unbezahlte Wochenendarbeit für ein wichtiges Audit.",
+    "status": "new",
+    "added_at": "2027-01-02T05:01:25.439628+00:00"
+  },
+  {
+    "id": "scout_1798866085_3",
+    "pillar": "familie_erbe",
+    "source": "scout_outlier:en_story",
+    "source_channel": "DarkFluff",
+    "source_video_id": "4X1k24ZAh2o",
+    "source_views": 40706,
+    "outlier_ratio": 1.0,
+    "viral_score": 95,
+    "hook_archetype": "overheard_truth",
+    "twist_mechanism": "Die Aufnahme bewies den gezielten Plan zur Veruntreuung von Firmenanteilen, den ich direkt dem zuständigen Anwalt und den anderen Gesellschaftern vorlegte.",
+    "plot_beats_5act": [
+      "Akt 1: Die schleichende Ausgrenzung bei wichtigen geschäftlichen Entscheidungen durch den Schwiegervater.",
+      "Akt 2: Der öffentliche Vorwurf mangelnder Eignung vor der gesamten Familie beim Sonntagsessen.",
+      "Akt 3: Das zufällige belauschte und aufgenommene Gespräch im Nebenraum über den fingierten Rauswurf.",
+      "Akt 4: Die außerordentliche Gesellschafterversammlung, bei der das Band vorgespielt wird.",
+      "Akt 5: Der schmachvolle Rücktritt des Schwiegervaters und die gerechte Neuordnung im Betrieb."
+    ],
+    "conflict_motif": "Mein dominanter Schwiegervater, der gleichzeitig Vorstand unseres regionalen Sportvereins in München ist, versuchte seit Monaten, mich aus dem Familienunternehmen zu drängen – bis ich ein vertrauliches Gespräch aufzeichnete.",
+    "status": "new",
+    "added_at": "2027-01-02T05:01:25.439628+00:00"
   }
 ]

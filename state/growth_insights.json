@@ -1,83 +1,83 @@
 {
-  "updated_at": "2027-01-01T05:01:39.196990+00:00",
-  "total_videos": 71,
-  "total_views": 3540,
+  "updated_at": "2027-01-02T05:01:26.726013+00:00",
+  "total_videos": 74,
+  "total_views": 3723,
   "by_pillar": [
     {
       "key": "familie_erbe",
       "count": 13,
-      "avg_composite": 245.2
-    },
-    {
-      "key": "ehe_verrat",
-      "count": 21,
-      "avg_composite": 176.7
+      "avg_composite": 253.0
     },
     {
       "key": "arbeitsplatz",
-      "count": 13,
-      "avg_composite": 172.6
+      "count": 14,
+      "avg_composite": 183.1
+    },
+    {
+      "key": "ehe_verrat",
+      "count": 22,
+      "avg_composite": 181.5
     },
     {
       "key": "nachbarschaft_alltag",
-      "count": 24,
-      "avg_composite": 165.5
+      "count": 25,
+      "avg_composite": 163.8
     }
   ],
   "by_thumbnail_style": [
     {
       "key": "cinema_gradient",
-      "count": 19,
-      "avg_composite": 196.8
+      "count": 20,
+      "avg_composite": 208.0
     },
     {
       "key": "magazine_left",
-      "count": 16,
-      "avg_composite": 189.6
-    },
-    {
-      "key": "clean_duo",
       "count": 17,
-      "avg_composite": 178.9
+      "avg_composite": 188.4
     },
     {
       "key": "vox_highlight",
       "count": 19,
-      "avg_composite": 173.6
+      "avg_composite": 178.6
+    },
+    {
+      "key": "clean_duo",
+      "count": 18,
+      "avg_composite": 177.0
     }
   ],
   "by_art_style": [
     {
       "key": "watercolor_ink",
-      "count": 18,
-      "avg_composite": 222.6
+      "count": 19,
+      "avg_composite": 227.0
     },
     {
       "key": "film_35mm",
       "count": 15,
-      "avg_composite": 183.0
+      "avg_composite": 183.1
     },
     {
       "key": "oil_european",
       "count": 18,
-      "avg_composite": 172.3
+      "avg_composite": 178.9
     },
     {
       "key": "noir_cinema",
-      "count": 20,
-      "avg_composite": 163.0
+      "count": 22,
+      "avg_composite": 166.4
     }
   ],
   "by_voice_cast": [
     {
       "key": "de_seraphina_warm",
-      "count": 30,
-      "avg_composite": 204.5
+      "count": 31,
+      "avg_composite": 211.7
     },
     {
       "key": "de_katja_intimate",
-      "count": 28,
-      "avg_composite": 174.1
+      "count": 30,
+      "avg_composite": 175.9
     },
     {
       "key": "de_florian_deep",

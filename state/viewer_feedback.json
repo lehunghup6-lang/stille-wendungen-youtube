@@ -71,13 +71,23 @@
       "category": "positive_story",
       "text": "WOW diese  „Eiskalte Chefin“  !!  😵‍💫🤥😳🙈 !!  Das Chefchen hat sich verkalkuliert !!  😮👍🙈🤥 !!  Tja die restliche Situation schlägt voll zu !!!🍀💕🍀",
       "published_at": "2027-01-01T15:43:33Z"
+    },
+    {
+      "comment_id": "UgyAjJkTEuWkglOoU4F4AaABAg",
+      "video_id": "-f4yHS3__O4",
+      "video_title": "132 Monate zahlte ich für meine Schwiegermutter – bis ich die Wahrheit erfuhr",
+      "author": "@SantanaBlue-b3m",
+      "category": "complaint_story",
+      "text": "Sehr schlechte KI Qualität und die ganze Geschichte ist eine Folge von gar nichts. Das Zuhören reine Zeitverschwendung. Macht Alles keinen Sinn und ist ein völliges Durcheinander. Jedes Abo ein Abo zuviel und unverdient.",
+      "published_at": "2027-01-01T21:26:55Z"
     }
   ],
   "counts": {
     "plot_question": 1,
     "positive_story": 5,
     "complaint_visual": 1,
-    "complaint_audio": 1
+    "complaint_audio": 1,
+    "complaint_story": 1
   },
-  "updated_at": "2027-01-01T19:46:22.632788+00:00"
+  "updated_at": "2027-01-02T05:01:27.656881+00:00"
 }
