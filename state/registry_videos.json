@@ -1,5 +1,5 @@
 {
-  "episode_counter": 206,
+  "episode_counter": 208,
   "videos": [
     {
       "video_id": "lkwpPlzaBug",
@@ -1332,6 +1332,21 @@
       "views": 10,
       "likes": 0,
       "comments": 1
+    },
+    {
+      "video_id": "MNG2wEPD9v8",
+      "url": "https://www.youtube.com/watch?v=MNG2wEPD9v8",
+      "published_at": "2027-01-02T11:27:52.979773+00:00",
+      "pillar": "familie_erbe",
+      "title_de": "Mein Schwiegervater wollte mich aus dem Betrieb werfen – bis mein Tonband lief",
+      "thumbnail_hook_de": "ER LOG VOR ALLEN. DANN LIEF DAS TONBAND.",
+      "art_style": "film_35mm",
+      "thumbnail_style": "vox_highlight",
+      "voice_cast": "de_katja_intimate",
+      "source_motif": "Mein dominanter Schwiegervater, der gleichzeitig Vorstand unseres regionalen Sportvereins in München ist, versuchte seit Monaten, mich aus dem Familienunternehmen zu drängen – bis ich ein vertrauliches Gespräch aufzeichnete.",
+      "duration_sec": 862.49,
+      "qc_score": 100,
+      "notify_subscribers": false
     }
   ]
 }
